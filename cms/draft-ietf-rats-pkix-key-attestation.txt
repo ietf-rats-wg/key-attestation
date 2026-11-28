@@ -5,7 +5,7 @@
 RATS                                                         J.-P. Fiset
 Internet-Draft                                                  Crypto4A
 Intended status: Standards Track                            M. Ounsworth
-Expires: 31 May 2027                                      Cryptic Forest
+Expires: 1 June 2027                                      Cryptic Forest
                                                            H. Tschofenig
                                                                 UniBw M.
                                                              H. Birkholz
@@ -13,7 +13,7 @@ Expires: 31 May 2027                                      Cryptic Forest
                                                               M. Wiseman
                                                                         
                                                                 N. Smith
-                                                        27 November 2026
+                                                        28 November 2026
 
 
             Evidence Encoding for Hardware Security Modules
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 31 May 2027.
+   This Internet-Draft will expire on 1 June 2027.
 
 Copyright Notice
 
@@ -706,11 +706,11 @@ Table of Contents
 
    Evidence is conveyed using the Cryptographic Message Syntax (CMS)
    [RFC5652].  The Evidence description is defined as a new CMS content
-   type, which is then signed using a profile of CMS SignedData.  The
-   profile is expressed as restricted, encoding-compatible versions of
-   the CMS ContentInfo, SignedData, EncapsulatedContentInfo and
-   SignerInfo types (see Section 5.2).  All other CMS ASN.1 types are
-   imported from [RFC6268].
+   type, which is then signed using a profile of CMS SignedData (see
+   Section 5.2).  The CMS structures themselves, such as ContentInfo,
+   SignedData, EncapsulatedContentInfo and SignerInfo, are used as
+   defined in [RFC5652]; this document only specifies how their fields
+   are populated.
 
 5.1.  Evidence Content Type
 
@@ -744,70 +744,57 @@ Table of Contents
 
    This section provides a profile of CMS in which to carry
    PkixEvidence.  The intention is to allow producers and consumers of
-   this Evidence operating within constrained environments to operate
-   with a self-contained ASN.1 module and parser; i.e., it is an
-   explicit design goal that parsers producers and parsers do not
-   require a full-featured CMS library.  Producers MUST NOT use any CMS
-   features that are not explicitly allowed by this profile.  Parsers
-   MAY reject any Evidence that does not conform to this profile, but
-   also MAY silently ignore any unrecognized attributes and parse as if
-   the profile was respected.
+   this Evidence operating within constrained environments to implement
+   only the small subset of CMS described here; i.e., it is an explicit
+   design goal that producers and parsers do not require a full-featured
+   CMS library.  Producers MUST NOT use any CMS features that are not
+   explicitly allowed by this profile.  Parsers MAY reject any Evidence
+   that does not conform to this profile, but also MAY silently ignore
+   any unrecognized attributes and parse as if the profile was
+   respected.
 
-   Evidence is carried within a ContentInfo [RFC5652] with contentType
-   equal to id-signedData and content equal to a SignedData value.  The
-   complete ContentInfo MUST be DER encoded.
+   The CMS ContentInfo content type MUST always be present, and it MUST
+   encapsulate the CMS SignedData content type.  The SignedData content
+   type MUST encapsulate the PkixEvidence content type defined in
+   Section 5.1.  The complete ContentInfo MUST be DER encoded.
 
-   The profile is expressed by the following ASN.1 types.  Each is a
-   restriction of the correspondingly-named CMS type from [RFC6268] that
-   keeps the same tags, so a DER-encoded PkixEvidenceContentInfo is also
-   a valid DER-encoded CMS ContentInfo.  A general-purpose CMS
-   implementation can therefore process the Evidence unchanged, while a
-   constrained implementation needs only the types below.
+   The Evidence protection is summarized as follows (see [RFC5652] for
+   the full syntax):
 
-   PkixEvidenceContentInfo ::= SEQUENCE {
-       contentType       OBJECT IDENTIFIER (id-signedData),
-       content           [0] EXPLICIT PkixEvidenceSignedData }
+   ContentInfo {
+     contentType          id-signedData, -- (1.2.840.113549.1.7.2)
+     content              SignedData
+   }
 
-   PkixEvidenceSignedData ::= SEQUENCE {
-       version           CMSVersion (v3),
-       digestAlgorithms  SET OF DigestAlgorithmIdentifier,
-       encapContentInfo  PkixEvidenceEncapContentInfo,
-       certificates      [0] IMPLICIT SET OF Certificate OPTIONAL,
-       -- crls [1] is not permitted
-       signerInfos       SET SIZE (1..MAX) OF PkixEvidenceSignerInfo }
+   SignedData {
+     version              CMSVersion, -- always set to 3
+     digestAlgorithms     DigestAlgorithmIdentifiers, -- One per signer
+     encapContentInfo     EncapsulatedContentInfo,
+     certificates         CertificateSet, -- AK cert. and path
+     crls                 RevocationInfoChoices, -- MUST be absent
+     signerInfos          SET OF SignerInfo -- One or more
+   }
 
-   PkixEvidenceEncapContentInfo ::= SEQUENCE {
-       eContentType      OBJECT IDENTIFIER (id-ct-pkixEvidence),
-       eContent          [0] EXPLICIT OCTET STRING
-                             (CONTAINING PkixEvidence) }
+   SignerInfo {
+     version              CMSVersion, -- 1 or 3, depending on sid
+     sid                  SignerIdentifier,
+     digestAlgorithm      DigestAlgorithmIdentifier,
+     signedAttrs          SignedAttributes, -- Required
+     signatureAlgorithm   SignatureAlgorithmIdentifier,
+     signature            SignatureValue,
+     unsignedAttrs        UnsignedAttributes -- Optional
+   }
 
-   PkixEvidenceSignerInfo ::= SEQUENCE {
-       version             CMSVersion (v1 | v3),
-       sid                 SignerIdentifier,
-       digestAlgorithm     DigestAlgorithmIdentifier,
-       signedAttrs         [0] IMPLICIT Attributes
-                               {{ PkixEvidenceSignedAttributes }},
-       signatureAlgorithm  SignatureAlgorithmIdentifier,
-       signature           SignatureValue,
-       unsignedAttrs       [1] IMPLICIT Attributes
-                               {{ PkixEvidenceUnsignedAttributes }}
-                               OPTIONAL }
-     ( WITH COMPONENTS { ..., version (v1),
-         sid (WITH COMPONENTS {
-             ..., issuerAndSerialNumber PRESENT }) } |
-       WITH COMPONENTS { ..., version (v3),
-         sid (WITH COMPONENTS {
-             ..., subjectKeyIdentifier PRESENT }) } )
+   EncapsulatedContentInfo {
+     eContentType         id-ct-pkixEvidence,
+     eContent             OCTET STRING -- Contains PkixEvidence
+   }
 
-   PkixEvidenceSignedAttributes ATTRIBUTE ::= {
-       aa-contentType | aa-messageDigest | aa-signingCertificateV2,
-       ... }
+   The following restrictions apply to the ContentInfo:
 
-   PkixEvidenceUnsignedAttributes ATTRIBUTE ::= {
-       aa-countersignature, ... }
+   *  contentType MUST be id-signedData (1.2.840.113549.1.7.2).
 
-   Some restrictions cannot be expressed in the ASN.1.  These, and the
-   restrictions above, are stated in the text below.
+   *  content MUST contain a SignedData.
 
    The following restrictions apply to the SignedData:
 
@@ -1846,30 +1833,16 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    EXPORTS ALL ;
 
    IMPORTS
-     SubjectPublicKeyInfo, Certificate
+     SubjectPublicKeyInfo
        FROM PKIX1Explicit-2009 -- in [RFC5912]
      { iso(1) identified-organization(3) dod(6) internet(1)
        security(5) mechanisms(5) pkix(7) id-mod(0)
        id-mod-pkix1-explicit-02(51) }
 
-     ATTRIBUTE
-       FROM PKIX-CommonTypes-2009 -- in [RFC5912]
-     { iso(1) identified-organization(3) dod(6) internet(1)
-       security(5) mechanisms(5) pkix(7) id-mod(0)
-       id-mod-pkixCommon-02(57) }
-
-     CONTENT-TYPE, CMSVersion, DigestAlgorithmIdentifier,
-     SignatureAlgorithmIdentifier, SignatureValue, SignerIdentifier,
-     Attributes{}, id-signedData, aa-contentType, aa-messageDigest,
-     aa-countersignature
+     CONTENT-TYPE
        FROM CryptographicMessageSyntax-2010 -- in [RFC6268]
      { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
        smime(16) modules(0) id-mod-cms-2009(58) }
-
-     aa-signingCertificateV2
-       FROM ExtendedSecurityServices-2009 -- in [RFC5911]
-     { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
-       smime(16) modules(0) id-mod-ess-2006-02(42) }
    ;
 
    -- OID Arc
@@ -1884,12 +1857,10 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 
    -- Evidence --
 
-   -- Evidence is a ContentInfo with contentType id-signedData whose
-   -- SignedData encapsulates a PkixEvidence. The CMS profile is
-   -- expressed by the PkixEvidence* types below, each of which is an
-   -- encoding-compatible restriction of the corresponding CMS type.
-   -- Restrictions that cannot be expressed in ASN.1 are specified in
-   -- the text of this document.
+   -- Evidence is a CMS ContentInfo with contentType id-signedData
+   -- whose SignedData encapsulates a PkixEvidence. The CMS structures
+   -- are used as defined in [RFC5652]; the profile of their fields is
+   -- specified in the text of this document.
 
    id-ct-pkixEvidence OBJECT IDENTIFIER ::= {
        iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
@@ -1904,48 +1875,6 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    PkixEvidence ::= SEQUENCE {
        version           INTEGER (1),
        reportedElements  SEQUENCE SIZE (1..MAX) OF ReportedElement }
-
-   PkixEvidenceContentInfo ::= SEQUENCE {
-       contentType       OBJECT IDENTIFIER (id-signedData),
-       content           [0] EXPLICIT PkixEvidenceSignedData }
-
-   PkixEvidenceSignedData ::= SEQUENCE {
-       version           CMSVersion (v3),
-       digestAlgorithms  SET OF DigestAlgorithmIdentifier,
-       encapContentInfo  PkixEvidenceEncapContentInfo,
-       certificates      [0] IMPLICIT SET OF Certificate OPTIONAL,
-       -- crls [1] is not permitted
-       signerInfos       SET SIZE (1..MAX) OF PkixEvidenceSignerInfo }
-
-   PkixEvidenceEncapContentInfo ::= SEQUENCE {
-       eContentType      OBJECT IDENTIFIER (id-ct-pkixEvidence),
-       eContent          [0] EXPLICIT OCTET STRING
-                             (CONTAINING PkixEvidence) }
-
-   PkixEvidenceSignerInfo ::= SEQUENCE {
-       version             CMSVersion (v1 | v3),
-       sid                 SignerIdentifier,
-       digestAlgorithm     DigestAlgorithmIdentifier,
-       signedAttrs         [0] IMPLICIT Attributes
-                               {{ PkixEvidenceSignedAttributes }},
-       signatureAlgorithm  SignatureAlgorithmIdentifier,
-       signature           SignatureValue,
-       unsignedAttrs       [1] IMPLICIT Attributes
-                               {{ PkixEvidenceUnsignedAttributes }}
-                               OPTIONAL }
-     ( WITH COMPONENTS { ..., version (v1),
-         sid (WITH COMPONENTS {
-             ..., issuerAndSerialNumber PRESENT }) } |
-       WITH COMPONENTS { ..., version (v3),
-         sid (WITH COMPONENTS {
-             ..., subjectKeyIdentifier PRESENT }) } )
-
-   PkixEvidenceSignedAttributes ATTRIBUTE ::= {
-       aa-contentType | aa-messageDigest | aa-signingCertificateV2,
-       ... }
-
-   PkixEvidenceUnsignedAttributes ATTRIBUTE ::= {
-       aa-countersignature, ... }
 
    ReportedElement ::= SEQUENCE {
        elementType         OBJECT IDENTIFIER,
@@ -2557,11 +2486,6 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    [RFC5652]  Housley, R., "Cryptographic Message Syntax (CMS)", STD 70,
               RFC 5652, DOI 10.17487/RFC5652, September 2009,
               <https://www.rfc-editor.org/rfc/rfc5652>.
-
-   [RFC5911]  Hoffman, P. and J. Schaad, "New ASN.1 Modules for
-              Cryptographic Message Syntax (CMS) and S/MIME", RFC 5911,
-              DOI 10.17487/RFC5911, June 2010,
-              <https://www.rfc-editor.org/rfc/rfc5911>.
 
    [RFC5912]  Hoffman, P. and J. Schaad, "New ASN.1 Modules for the
               Public Key Infrastructure Using X.509 (PKIX)", RFC 5912,
