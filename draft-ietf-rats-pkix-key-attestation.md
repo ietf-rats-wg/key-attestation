@@ -84,7 +84,6 @@ normative:
   RFC5652:
   RFC6268:
   RFC5035:
-  RFC5911:
   RFC5912:
   RFC9711:
   RFC4648:
@@ -629,10 +628,9 @@ deployment within the target ecosystem, ASN.1 definitions {{X680}} and DER encod
 {{X690}} are used. A complete ASN.1 module is provided in {{sec-asn1-mod}}.
 
 Evidence is conveyed using the Cryptographic Message Syntax (CMS) {{RFC5652}}. The Evidence description
-is defined as a new CMS content type, which is then signed using a profile of CMS `SignedData`. The profile
-is expressed as restricted, encoding-compatible versions of the CMS `ContentInfo`, `SignedData`,
-`EncapsulatedContentInfo` and `SignerInfo` types (see {{sec-cms-profile}}). All other CMS ASN.1 types are
-imported from {{RFC6268}}.
+is defined as a new CMS content type, which is then signed using a profile of CMS `SignedData` (see {{sec-cms-profile}}).
+The CMS structures themselves, such as `ContentInfo`, `SignedData`, `EncapsulatedContentInfo` and `SignerInfo`, are used
+as defined in {{RFC5652}}; this document only specifies how their fields are populated.
 
 ## Evidence Content Type {#sec-cms-content}
 
@@ -664,66 +662,53 @@ another kind of content, or vice versa.
 ## CMS SignedData Profile {#sec-cms-profile}
 
 This section provides a profile of CMS in which to carry `PkixEvidence`. The intention is to allow producers and consumers of this Evidence
-operating within constrained environments to operate with a self-contained ASN.1 module and parser; i.e., it is an explicit design goal
-that parsers producers and parsers do not require a full-featured CMS library. Producers MUST NOT use any CMS features that are
+operating within constrained environments to implement only the small subset of CMS described here; i.e., it is an explicit design goal
+that producers and parsers do not require a full-featured CMS library. Producers MUST NOT use any CMS features that are
 not explicitly allowed by this profile. Parsers MAY reject any Evidence that does not conform to this profile, but also MAY
 silently ignore any unrecognized attributes and parse as if the profile was respected.
 
-Evidence is carried within a `ContentInfo` {{RFC5652}} with `contentType` equal to `id-signedData` and `content`
-equal to a `SignedData` value. The complete `ContentInfo` MUST be DER encoded.
+The CMS `ContentInfo` content type MUST always be present, and it MUST encapsulate the CMS `SignedData` content type.
+The `SignedData` content type MUST encapsulate the `PkixEvidence` content type defined in {{sec-cms-content}}.
+The complete `ContentInfo` MUST be DER encoded.
 
-The profile is expressed by the following ASN.1 types. Each is a restriction of the
-correspondingly-named CMS type from {{RFC6268}} that keeps the same tags, so a
-DER-encoded `PkixEvidenceContentInfo` is also a valid DER-encoded CMS `ContentInfo`. A
-general-purpose CMS implementation can therefore process the Evidence unchanged,
-while a constrained implementation needs only the types below.
+The Evidence protection is summarized as follows (see {{RFC5652}} for the full syntax):
 
-~~~ asn.1
-PkixEvidenceContentInfo ::= SEQUENCE {
-    contentType       OBJECT IDENTIFIER (id-signedData),
-    content           [0] EXPLICIT PkixEvidenceSignedData }
+~~~
+ContentInfo {
+  contentType          id-signedData, -- (1.2.840.113549.1.7.2)
+  content              SignedData
+}
 
-PkixEvidenceSignedData ::= SEQUENCE {
-    version           CMSVersion (v3),
-    digestAlgorithms  SET OF DigestAlgorithmIdentifier,
-    encapContentInfo  PkixEvidenceEncapContentInfo,
-    certificates      [0] IMPLICIT SET OF Certificate OPTIONAL,
-    -- crls [1] is not permitted
-    signerInfos       SET SIZE (1..MAX) OF PkixEvidenceSignerInfo }
+SignedData {
+  version              CMSVersion, -- always set to 3
+  digestAlgorithms     DigestAlgorithmIdentifiers, -- One per signer
+  encapContentInfo     EncapsulatedContentInfo,
+  certificates         CertificateSet, -- AK cert. and path
+  crls                 RevocationInfoChoices, -- MUST be absent
+  signerInfos          SET OF SignerInfo -- One or more
+}
 
-PkixEvidenceEncapContentInfo ::= SEQUENCE {
-    eContentType      OBJECT IDENTIFIER (id-ct-pkixEvidence),
-    eContent          [0] EXPLICIT OCTET STRING
-                          (CONTAINING PkixEvidence) }
+SignerInfo {
+  version              CMSVersion, -- 1 or 3, depending on sid
+  sid                  SignerIdentifier,
+  digestAlgorithm      DigestAlgorithmIdentifier,
+  signedAttrs          SignedAttributes, -- Required
+  signatureAlgorithm   SignatureAlgorithmIdentifier,
+  signature            SignatureValue,
+  unsignedAttrs        UnsignedAttributes -- Optional
+}
 
-PkixEvidenceSignerInfo ::= SEQUENCE {
-    version             CMSVersion (v1 | v3),
-    sid                 SignerIdentifier,
-    digestAlgorithm     DigestAlgorithmIdentifier,
-    signedAttrs         [0] IMPLICIT Attributes
-                            {{ PkixEvidenceSignedAttributes }},
-    signatureAlgorithm  SignatureAlgorithmIdentifier,
-    signature           SignatureValue,
-    unsignedAttrs       [1] IMPLICIT Attributes
-                            {{ PkixEvidenceUnsignedAttributes }}
-                            OPTIONAL }
-  ( WITH COMPONENTS { ..., version (v1),
-      sid (WITH COMPONENTS {
-          ..., issuerAndSerialNumber PRESENT }) } |
-    WITH COMPONENTS { ..., version (v3),
-      sid (WITH COMPONENTS {
-          ..., subjectKeyIdentifier PRESENT }) } )
-
-PkixEvidenceSignedAttributes ATTRIBUTE ::= {
-    aa-contentType | aa-messageDigest | aa-signingCertificateV2,
-    ... }
-
-PkixEvidenceUnsignedAttributes ATTRIBUTE ::= {
-    aa-countersignature, ... }
+EncapsulatedContentInfo {
+  eContentType         id-ct-pkixEvidence,
+  eContent             OCTET STRING -- Contains PkixEvidence
+}
 ~~~
 
-Some restrictions cannot be expressed in the ASN.1.
-These, and the restrictions above, are stated in the text below.
+The following restrictions apply to the `ContentInfo`:
+
+* `contentType` MUST be `id-signedData` (1.2.840.113549.1.7.2).
+
+* `content` MUST contain a `SignedData`.
 
 The following restrictions apply to the `SignedData`:
 
