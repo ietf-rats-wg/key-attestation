@@ -5,7 +5,7 @@
 RATS                                                         J.-P. Fiset
 Internet-Draft                                                  Crypto4A
 Intended status: Standards Track                            M. Ounsworth
-Expires: 1 June 2027                                      Cryptic Forest
+Expires: 10 June 2027                                     Cryptic Forest
                                                            H. Tschofenig
                                                                 UniBw M.
                                                              H. Birkholz
@@ -13,7 +13,7 @@ Expires: 1 June 2027                                      Cryptic Forest
                                                               M. Wiseman
                                                                         
                                                                 N. Smith
-                                                        28 November 2026
+                                                         7 December 2026
 
 
             Evidence Encoding for Hardware Security Modules
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 1 June 2027.
+   This Internet-Draft will expire on 10 June 2027.
 
 Copyright Notice
 
@@ -538,13 +538,13 @@ Table of Contents
    participation of the Presenter as part of the function of appraising
    the Evidence.
 
-   The attestation request is a message used by the Presenter to specify
+   The Attestation Request is a message used by the Presenter to specify
    the elements and the associated claims that are included by the
    Attester in the generated Evidence.  The nonce specified by the
-   Verifier MUST be included in the attestation request for the Attester
+   Verifier MUST be included in the Attestation Request for the Attester
    to include in the Evidence.
 
-   The nature and format of the attestation request is not dictated by
+   The nature and format of the Attestation Request is not dictated by
    this specification.
 
 4.  Information Model
@@ -2296,8 +2296,8 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    generators can implement the minimal subset of CMS that it requires,
    without the need for a general-purpose CMS library, while Verifiers
    outside of an HSM boundary can use existing CMS implementations.
-   Verifiers running within an HSM boundary SHOULD reject any CMS
-   structure that falls outside this profile.
+   Verifiers running within an HSM boundary MAY reject any CMS structure
+   that falls outside this profile.
 
 9.3.  Drift from CMS
 
@@ -2346,11 +2346,11 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    disclose information that does not relate to the subject key.
 
    Implementers SHOULD avoid over-disclosure of information by
-   authenticating and authorizing the entity that initiates Evidence
-   generation and by including only keys and portions of the Target
-   Environment that this entity is authorized to access.  The interface
-   for selecting the elements and claims included in Evidence is outside
-   the scope of this specification.
+   authenticating and authorizing the Presenter and by including only
+   keys and portions of the Target Environment that this entity is
+   authorized to access.  The interface for selecting the elements and
+   claims included in Evidence is outside the scope of this
+   specification.
 
    A Presenter SHOULD review Evidence before disclosure and SHOULD NOT
    disclose Evidence containing information that the intended Verifier
@@ -2572,9 +2572,9 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
               Ounsworth, M., Tschofenig, H., Birkholz, H., Wiseman, M.,
               and N. Smith, "Use of Remote Attestation with Certificate
               Signing Requests", Work in Progress, Internet-Draft,
-              draft-ietf-lamps-csr-attestation-34, 25 November 2026,
+              draft-ietf-lamps-csr-attestation-35, 7 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
-              csr-attestation-34>.
+              csr-attestation-35>.
 
    [I-D.ounsworth-rats-privacy-framework]
               Ounsworth, M., Tschofenig, H., and G. Lehmann, "Privacy
