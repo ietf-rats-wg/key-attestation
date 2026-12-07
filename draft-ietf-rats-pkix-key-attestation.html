@@ -21,26 +21,26 @@ to a remote operator or auditor in a vendor-agnostic verifiable format.
 A more complex scenario would be to submit this Evidence to a Certification Authority to aid in determining
 whether the storage properties of this key meet the requirements of a given certificate profile. 
     " name="description">
-<meta content="xml2rfc 3.34.1" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="Internet-Draft" name="keyword">
 <meta content="RATS" name="keyword">
 <meta content="PKIX" name="keyword">
 <meta content="HSM" name="keyword">
 <meta content="draft-ietf-rats-pkix-key-attestation-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.34.1
-    Python 3.14.8
-    ConfigArgParse 1.8.0
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.13.4
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.2
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-ietf-rats-pkix-key-attestation.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1041,7 +1041,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1056,11 +1056,11 @@ svg {
 <thead><tr>
 <td class="left">Internet-Draft</td>
 <td class="center">Evidence Encoding for HSMs</td>
-<td class="right">October 2026</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Fiset, et al.</td>
-<td class="center">Expires 3 May 2027</td>
+<td class="center">Expires 10 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1073,12 +1073,12 @@ svg {
 <dd class="internet-draft">draft-ietf-rats-pkix-key-attestation-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-10-30" class="published">30 October 2026</time>
+<time datetime="2026-12-07" class="published">7 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-05-03">3 May 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-10">10 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1153,7 +1153,7 @@ whether the storage properties of this key meet the requirements of a given cert
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 3 May 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 10 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1231,67 +1231,90 @@ whether the storage properties of this key meet the requirements of a given cert
             <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-data-model" class="internal xref">Data Model</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
-                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-platform-element" class="internal xref">Platform Element</a></p>
-<ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.1">
-                    <p id="section-toc.1-1.5.2.1.2.1.1"><a href="#section-5.1.1" class="auto internal xref">5.1.1</a>.  <a href="#name-vendor" class="internal xref">vendor</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.2">
-                    <p id="section-toc.1-1.5.2.1.2.2.1"><a href="#section-5.1.2" class="auto internal xref">5.1.2</a>.  <a href="#name-oemid-hwmodel-hwversion-swn" class="internal xref">oemid, hwmodel, hwversion, swname, swversion, dbgstat, uptime, bootcount</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.3">
-                    <p id="section-toc.1-1.5.2.1.2.3.1"><a href="#section-5.1.3" class="auto internal xref">5.1.3</a>.  <a href="#name-hwserial" class="internal xref">hwserial</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.4">
-                    <p id="section-toc.1-1.5.2.1.2.4.1"><a href="#section-5.1.4" class="auto internal xref">5.1.4</a>.  <a href="#name-fipsboot-fipsver-fipslevel-" class="internal xref">fipsboot, fipsver, fipslevel and fipsmodule</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1.2.5">
-                    <p id="section-toc.1-1.5.2.1.2.5.1"><a href="#section-5.1.5" class="auto internal xref">5.1.5</a>.  <a href="#name-ccmoduleid-ccboot-ccscheme-" class="internal xref">ccmoduleid, ccboot, ccscheme, ccrequirement and cceallevel</a></p>
-</li>
-                </ul>
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-evidence-content-type" class="internal xref">Evidence Content Type</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
-                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-key-element" class="internal xref">Key Element</a></p>
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-cms-signeddata-profile" class="internal xref">CMS SignedData Profile</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.1">
-                    <p id="section-toc.1-1.5.2.2.2.1.1"><a href="#section-5.2.1" class="auto internal xref">5.2.1</a>.  <a href="#name-identifier" class="internal xref">identifier</a></p>
+                    <p id="section-toc.1-1.5.2.2.2.1.1"><a href="#section-5.2.1" class="auto internal xref">5.2.1</a>.  <a href="#name-signer-identification-and-c" class="internal xref">Signer Identification and Certificates</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.2">
-                    <p id="section-toc.1-1.5.2.2.2.2.1"><a href="#section-5.2.2" class="auto internal xref">5.2.2</a>.  <a href="#name-spki" class="internal xref">spki</a></p>
+                    <p id="section-toc.1-1.5.2.2.2.2.1"><a href="#section-5.2.2" class="auto internal xref">5.2.2</a>.  <a href="#name-signed-attributes" class="internal xref">Signed Attributes</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.3">
-                    <p id="section-toc.1-1.5.2.2.2.3.1"><a href="#section-5.2.3" class="auto internal xref">5.2.3</a>.  <a href="#name-extractable-sensitive-never" class="internal xref">extractable, sensitive, never-extractable, local</a></p>
+                    <p id="section-toc.1-1.5.2.2.2.3.1"><a href="#section-5.2.3" class="auto internal xref">5.2.3</a>.  <a href="#name-multiple-signers" class="internal xref">Multiple Signers</a></p>
 </li>
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.4">
-                    <p id="section-toc.1-1.5.2.2.2.4.1"><a href="#section-5.2.4" class="auto internal xref">5.2.4</a>.  <a href="#name-device-bound" class="internal xref">device-bound</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.5">
-                    <p id="section-toc.1-1.5.2.2.2.5.1"><a href="#section-5.2.5" class="auto internal xref">5.2.5</a>.  <a href="#name-expiry" class="internal xref">expiry</a></p>
-</li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2.2.6">
-                    <p id="section-toc.1-1.5.2.2.2.6.1"><a href="#section-5.2.6" class="auto internal xref">5.2.6</a>.  <a href="#name-purpose" class="internal xref">purpose</a></p>
+                    <p id="section-toc.1-1.5.2.2.2.4.1"><a href="#section-5.2.4" class="auto internal xref">5.2.4</a>.  <a href="#name-countersignatures" class="internal xref">Countersignatures</a></p>
 </li>
                 </ul>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
-                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-transaction-element" class="internal xref">Transaction Element</a></p>
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-elements-and-claims" class="internal xref">Elements and Claims</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
+                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-platform-element" class="internal xref">Platform Element</a></p>
 <ul class="compact toc ulBare ulEmpty">
-<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3.2.1">
-                    <p id="section-toc.1-1.5.2.3.2.1.1"><a href="#section-5.3.1" class="auto internal xref">5.3.1</a>.  <a href="#name-nonce" class="internal xref">nonce</a></p>
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4.2.1">
+                    <p id="section-toc.1-1.5.2.4.2.1.1"><a href="#section-5.4.1" class="auto internal xref">5.4.1</a>.  <a href="#name-vendor" class="internal xref">vendor</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3.2.2">
-                    <p id="section-toc.1-1.5.2.3.2.2.1"><a href="#section-5.3.2" class="auto internal xref">5.3.2</a>.  <a href="#name-timestamp" class="internal xref">timestamp</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4.2.2">
+                    <p id="section-toc.1-1.5.2.4.2.2.1"><a href="#section-5.4.2" class="auto internal xref">5.4.2</a>.  <a href="#name-oemid-hwmodel-hwversion-swn" class="internal xref">oemid, hwmodel, hwversion, swname, swversion, dbgstat, uptime, bootcount</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3.2.3">
-                    <p id="section-toc.1-1.5.2.3.2.3.1"><a href="#section-5.3.3" class="auto internal xref">5.3.3</a>.  <a href="#name-ak-spki" class="internal xref">ak-spki</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4.2.3">
+                    <p id="section-toc.1-1.5.2.4.2.3.1"><a href="#section-5.4.3" class="auto internal xref">5.4.3</a>.  <a href="#name-hwserial" class="internal xref">hwserial</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4.2.4">
+                    <p id="section-toc.1-1.5.2.4.2.4.1"><a href="#section-5.4.4" class="auto internal xref">5.4.4</a>.  <a href="#name-fipsboot-fipsver-fipslevel-" class="internal xref">fipsboot, fipsver, fipslevel and fipsmodule</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4.2.5">
+                    <p id="section-toc.1-1.5.2.4.2.5.1"><a href="#section-5.4.5" class="auto internal xref">5.4.5</a>.  <a href="#name-ccmoduleid-ccboot-ccscheme-" class="internal xref">ccmoduleid, ccboot, ccscheme, ccrequirement and cceallevel</a></p>
 </li>
                 </ul>
 </li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
-                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-additional-element-and-clai" class="internal xref">Additional Element and Claim Types</a></p>
-</li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5">
-                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-encoding" class="internal xref">Encoding</a></p>
+                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-key-element" class="internal xref">Key Element</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5.2.1">
+                    <p id="section-toc.1-1.5.2.5.2.1.1"><a href="#section-5.5.1" class="auto internal xref">5.5.1</a>.  <a href="#name-identifier" class="internal xref">identifier</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5.2.2">
+                    <p id="section-toc.1-1.5.2.5.2.2.1"><a href="#section-5.5.2" class="auto internal xref">5.5.2</a>.  <a href="#name-spki" class="internal xref">spki</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5.2.3">
+                    <p id="section-toc.1-1.5.2.5.2.3.1"><a href="#section-5.5.3" class="auto internal xref">5.5.3</a>.  <a href="#name-extractable-sensitive-never" class="internal xref">extractable, sensitive, never-extractable, local</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5.2.4">
+                    <p id="section-toc.1-1.5.2.5.2.4.1"><a href="#section-5.5.4" class="auto internal xref">5.5.4</a>.  <a href="#name-device-bound" class="internal xref">device-bound</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5.2.5">
+                    <p id="section-toc.1-1.5.2.5.2.5.1"><a href="#section-5.5.5" class="auto internal xref">5.5.5</a>.  <a href="#name-expiry" class="internal xref">expiry</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5.2.6">
+                    <p id="section-toc.1-1.5.2.5.2.6.1"><a href="#section-5.5.6" class="auto internal xref">5.5.6</a>.  <a href="#name-purpose" class="internal xref">purpose</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6">
+                <p id="section-toc.1-1.5.2.6.1"><a href="#section-5.6" class="auto internal xref">5.6</a>.  <a href="#name-transaction-element" class="internal xref">Transaction Element</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6.2.1">
+                    <p id="section-toc.1-1.5.2.6.2.1.1"><a href="#section-5.6.1" class="auto internal xref">5.6.1</a>.  <a href="#name-nonce" class="internal xref">nonce</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6.2.2">
+                    <p id="section-toc.1-1.5.2.6.2.2.1"><a href="#section-5.6.2" class="auto internal xref">5.6.2</a>.  <a href="#name-timestamp" class="internal xref">timestamp</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6.2.3">
+                    <p id="section-toc.1-1.5.2.6.2.3.1"><a href="#section-5.6.3" class="auto internal xref">5.6.3</a>.  <a href="#name-ak-spki" class="internal xref">ak-spki</a></p>
+</li>
+                </ul>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.7">
+                <p id="section-toc.1-1.5.2.7.1"><a href="#section-5.7" class="auto internal xref">5.7</a>.  <a href="#name-additional-element-and-clai" class="internal xref">Additional Element and Claim Types</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.8">
+                <p id="section-toc.1-1.5.2.8.1"><a href="#section-5.8" class="auto internal xref">5.8</a>.  <a href="#name-encoding" class="internal xref">Encoding</a></p>
 </li>
             </ul>
 </li>
@@ -1328,16 +1351,22 @@ whether the storage properties of this key meet the requirements of a given cert
                 <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-simple-to-implement" class="internal xref">Simple to Implement</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.3">
-                <p id="section-toc.1-1.9.2.3.1"><a href="#section-9.3" class="auto internal xref">9.3</a>.  <a href="#name-privacy-and-evidence-encryp" class="internal xref">Privacy and Evidence Encryption</a></p>
+                <p id="section-toc.1-1.9.2.3.1"><a href="#section-9.3" class="auto internal xref">9.3</a>.  <a href="#name-drift-from-cms" class="internal xref">Drift from CMS</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.4">
-                <p id="section-toc.1-1.9.2.4.1"><a href="#section-9.4" class="auto internal xref">9.4</a>.  <a href="#name-authenticating-and-authoriz" class="internal xref">Authenticating and Authorizing the Presenter</a></p>
+                <p id="section-toc.1-1.9.2.4.1"><a href="#section-9.4" class="auto internal xref">9.4</a>.  <a href="#name-cross-protocol-attacks" class="internal xref">Cross-Protocol Attacks</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.5">
-                <p id="section-toc.1-1.9.2.5.1"><a href="#section-9.5" class="auto internal xref">9.5</a>.  <a href="#name-proof-of-possession-of-user" class="internal xref">Proof-of-Possession of User Keys</a></p>
+                <p id="section-toc.1-1.9.2.5.1"><a href="#section-9.5" class="auto internal xref">9.5</a>.  <a href="#name-privacy-and-evidence-encryp" class="internal xref">Privacy and Evidence Encryption</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.6">
-                <p id="section-toc.1-1.9.2.6.1"><a href="#section-9.6" class="auto internal xref">9.6</a>.  <a href="#name-timestamps-and-hsms" class="internal xref">Timestamps and HSMs</a></p>
+                <p id="section-toc.1-1.9.2.6.1"><a href="#section-9.6" class="auto internal xref">9.6</a>.  <a href="#name-authenticating-and-authoriz" class="internal xref">Authenticating and Authorizing the Presenter</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.7">
+                <p id="section-toc.1-1.9.2.7.1"><a href="#section-9.7" class="auto internal xref">9.7</a>.  <a href="#name-proof-of-possession-of-user" class="internal xref">Proof-of-Possession of User Keys</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.8">
+                <p id="section-toc.1-1.9.2.8.1"><a href="#section-9.8" class="auto internal xref">9.8</a>.  <a href="#name-timestamps-and-hsms" class="internal xref">Timestamps and HSMs</a></p>
 </li>
             </ul>
 </li>
@@ -1384,7 +1413,7 @@ to a Relying Party in a form that integrates with existing X.509-based trust inf
 <p id="section-1-2">Concretely, this specification defines:<a href="#section-1-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-1-3.1">
-          <p id="section-1-3.1.1">an ASN.1/DER <code>Evidence</code> envelope containing a to-be-signed section, one or more signature blocks, and optional intermediate certificates;<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
+          <p id="section-1-3.1.1">a new CMS content type, <code>id-ct-pkixEvidence</code>, and a profile of CMS <code>SignedData</code> <span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span> that carries it, signed by one or more Attestation Keys and optionally countersigned;<a href="#section-1-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-1-3.2">
           <p id="section-1-3.2.1">an element-and-claim data model organized around transaction, platform, and key elements, identified by OIDs;<a href="#section-1-3.2.1" class="pilcrow">¶</a></p>
@@ -1615,7 +1644,7 @@ logical portion of the Target Environment that is observed by the Attesting Envi
 with a measured value.<a href="#section-3.1-6" class="pilcrow">¶</a></p>
 <p id="section-3.1-7">The grouping of claims into elements facilitates the comprehension of a large addressable space into
 portions recognizable by the user. More importantly, it curtails the produced Evidence to portions of the
-Target Environment that relate to the needs of the Verifier. See <a href="#sec-cons-privacy" class="auto internal xref">Section 9.3</a>.<a href="#section-3.1-7" class="pilcrow">¶</a></p>
+Target Environment that relate to the needs of the Verifier. See <a href="#sec-cons-privacy" class="auto internal xref">Section 9.5</a>.<a href="#section-3.1-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-ak-chain">
@@ -1648,10 +1677,13 @@ The reasoning here is that the usage of a true attestation key is constrained by
 contained by. Presenting non-attestation data for validation by this AK public key should ALWAYS fail.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 <p id="section-3.2-5">An EKU that includes a KeyPurposeId of <code>id-kp-attestationKey</code> along with other attestation-related
 KeyPurposeId <span class="bcp14">SHOULD NOT</span> be marked as critical.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
-<p id="section-3.2-6">The data format specified in <a href="#sec-data-model" class="auto internal xref">Section 5</a> requires one or more <code>SignatureBlock</code> values.
-Multiple signature blocks allow one Attester identity, represented by a single subject DN,
+<p id="section-3.2-6">These constraints apply to the certificates of Attestation Keys that produce a <code>SignerInfo</code> in the <code>SignedData</code>
+(see <a href="#sec-cms-profile" class="auto internal xref">Section 5.2</a>). They do not apply to the certificates of countersigners
+(see <a href="#sec-cms-countersignatures" class="auto internal xref">Section 5.2.4</a>), which are not Attesters.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
+<p id="section-3.2-7">The data format specified in <a href="#sec-data-model" class="auto internal xref">Section 5</a> requires one or more <code>SignerInfo</code> values.
+Multiple <code>SignerInfo</code> values allow one Attester identity, represented by a single subject DN,
 to use distinct Attestation Keys and signature algorithms. See <a href="#sec-verif-proc" class="auto internal xref">Section 6.4</a> for the
-processing rules.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
+processing rules.<a href="#section-3.2-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="presenter">
@@ -1758,7 +1790,7 @@ generated Evidence. The nonce specified by the Verifier <span class="bcp14">MUST
 Evidence description and maintain its integrity.<a href="#section-4-2.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
-<p id="section-4-3">The details of the signature section are left to the data model. The remainder of this section
+<p id="section-4-3">The signature section is realized using CMS <code>SignedData</code>, as described in the data model. The remainder of this section
 deals with the way the information is organized to form the Evidence description.<a href="#section-4-3" class="pilcrow">¶</a></p>
 <p id="section-4-4">The Evidence description is associated with elements to help with the organization and comprehension
 of the information. Elements are portions of the Target Environment observed by the Attesting
@@ -1878,69 +1910,217 @@ consider later ones to overwrite the previous one.<a href="#section-4.3-9" class
 <p id="section-5-1">This section describes the data model associated with generated Evidence. For ease of
 deployment within the target ecosystem, ASN.1 definitions <span>[<a href="#X680" class="cite xref">X680</a>]</span> and DER encoding
 <span>[<a href="#X690" class="cite xref">X690</a>]</span> are used. A complete ASN.1 module is provided in <a href="#sec-asn1-mod" class="auto internal xref">Section 7</a>.<a href="#section-5-1" class="pilcrow">¶</a></p>
-<p id="section-5-2">The top-level structures, as ASN.1 fragments, are:<a href="#section-5-2" class="pilcrow">¶</a></p>
-<div class="lang-asn.1 sourcecode" id="section-5-3">
+<p id="section-5-2">Evidence is conveyed using the Cryptographic Message Syntax (CMS) <span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span>. The Evidence description
+is defined as a new CMS content type, which is then signed using a profile of CMS <code>SignedData</code> (see <a href="#sec-cms-profile" class="auto internal xref">Section 5.2</a>).
+The CMS structures themselves, such as <code>ContentInfo</code>, <code>SignedData</code>, <code>EncapsulatedContentInfo</code> and <code>SignerInfo</code>, are used
+as defined in <span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span>; this document only specifies how their fields are populated.<a href="#section-5-2" class="pilcrow">¶</a></p>
+<div id="sec-cms-content">
+<section id="section-5.1">
+        <h3 id="name-evidence-content-type">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-evidence-content-type" class="section-name selfRef">Evidence Content Type</a>
+        </h3>
+<p id="section-5.1-1">The content type specific to this document, as ASN.1 fragments, is:<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<div class="lang-asn.1 sourcecode" id="section-5.1-2">
 <pre>
-Evidence ::= SEQUENCE {
-    tbs  TbsEvidence,
-    signatures  SEQUENCE SIZE (1..MAX) OF SignatureBlock,
-    intermediateCertificates  [0] SEQUENCE OF Certificate OPTIONAL
-                                  -- As defined in RFC 5912
-}
+id-ct-pkixEvidence OBJECT IDENTIFIER ::= {
+    iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+    smime(16) ct(1) TBD }
 
-SignatureBlock ::= SEQUENCE {
-    sid SignerIdentifier,
-    signatureAlgorithm AlgorithmIdentifier{
-        SIGNATURE-ALGORITHM, { ... } },
-    signatureValue OCTET STRING
-}
+ct-pkixEvidence CONTENT-TYPE ::= {
+    TYPE PkixEvidence IDENTIFIED BY id-ct-pkixEvidence }
 
-SignerIdentifier ::= SEQUENCE {
-    keyId [0] EXPLICIT OCTET STRING OPTIONAL,
-    subjectPublicKeyInfo [1] EXPLICIT
-        SubjectPublicKeyInfo OPTIONAL,
-        -- As defined in RFC 5912
-    certificate [2] EXPLICIT Certificate OPTIONAL
-      -- As defined in RFC 5912
-} (
-    WITH COMPONENTS { ..., keyId PRESENT}
-    | WITH COMPONENTS { ..., subjectPublicKeyInfo PRESENT }
-    | WITH COMPONENTS { ...,certificate PRESENT } )
-
-TbsEvidence ::= SEQUENCE {
-    version INTEGER,
-    reportedElements SEQUENCE SIZE (1..MAX) OF ReportedElement
-}
-</pre><a href="#section-5-3" class="pilcrow">¶</a>
+PkixEvidence ::= SEQUENCE {
+    version           INTEGER (1),
+    reportedElements  SEQUENCE SIZE (1..MAX) OF ReportedElement }
+</pre><a href="#section-5.1-2" class="pilcrow">¶</a>
 </div>
-<p id="section-5-4">An <code>Evidence</code> message is composed of a protected section known as the To-Be-Signed (TBS) section.
-The <code>TbsEvidence</code> corresponds to the "Evidence Description" referred to in <a href="#sec-info-model" class="auto internal xref">Section 4</a>.
-The integrity of the TBS section is ensured with one or multiple cryptographic signatures
-over the content of this section. There is a provision to carry X.509 certificates supporting each signature.
-The SEQUENCE OF <code>SignatureBlock</code> supports algorithm agility by allowing the same Attester
-identity to sign the TBS section with multiple Attestation Keys. When more than one
-<code>SignatureBlock</code> is present, each signing certificate represents the same Attester
-identity with the same subject Distinguished Name (DN), but contains a distinct SPKI.<a href="#section-5-4" class="pilcrow">¶</a></p>
-<p id="section-5-5">The TBS section is composed of a version number, to ensure future extensibility, and a sequence of reported elements.
-For compliance with this specification, <code>TbsEvidence.version</code> <span class="bcp14">MUST</span> be <code>1</code>.
-This envelope format is not extensible; future specifications which make compatibility-breaking changes <span class="bcp14">MUST</span> increment the version number.<a href="#section-5-5" class="pilcrow">¶</a></p>
-<p id="section-5-6">A <code>SignatureBlock</code> is included for each signature submitted against the TBS section. The <code>SignatureBlock</code> includes
-the signature algorithm (signatureAlgorithm) and the signature itself (signatureValue). It also includes
-information to identify the authority that provided the signature which is the structure <code>SignerIdentifier</code> (sid).
-The signer identifier includes a combination of X.509 certificate, SubjectPublicKeyInfo (SPKI) and/or
-key identifier (keyId). It is expected that an X.509 certificate will be generally used, as it provides the public key needed
-to verify the signature and clearly identifies the subject that provided the signature. The SPKI and keyId are allowed
-to support environments where X.509 certificates are not used.<a href="#section-5-6" class="pilcrow">¶</a></p>
-<p id="section-5-7">The field <code>SignerIdentifier.keyId</code> is not constrained to specific details. It is an identifier that is shared between the Attester and the Verifier to establish which public key should be used during the verification of a signature block. The fields <code>SignerIdentifier.subjectPublicKeyInfo</code> and <code>SignerIdentifier.certificate</code> are encouraged as these fields have specific syntax and semantics. When <code>SignerIdentifier.keyId</code> is used without a certificate or SPKI, the Verifier <span class="bcp14">MUST</span> obtain the corresponding public key by some implementation-specific or out-of-band mechanism before it can validate the signature.<a href="#section-5-7" class="pilcrow">¶</a></p>
-<p id="section-5-8">The optional certificate list provided in <code>Evidence.intermediateCertificates</code> enables the insertion
-of X.509 certificates to support trusting the signatures found in signature blocks. This information is intended to provide
-the certificates required by the Verifier to validate the endorsement on the certificates included
-with the signatures. <code>intermediateCertificates</code> <span class="bcp14">MAY</span> include any or all intermediate CA certificates needed to build paths.
-It is not required to include trust anchors. Order is not significant.<a href="#section-5-8" class="pilcrow">¶</a></p>
-<p id="section-5-9">As described in <a href="#sec-info-model" class="auto internal xref">Section 4</a>, the <code>TbsEvidence</code> is a collection of elements. Each element
+<p id="section-5.1-3"><code>PkixEvidence</code> corresponds to the "Evidence description" referred to in <a href="#sec-info-model" class="auto internal xref">Section 4</a>.
+It is composed of a version number and a sequence of reported elements.
+For compliance with this specification, <code>PkixEvidence.version</code> <span class="bcp14">MUST</span> be <code>1</code>.
+Future specifications which make compatibility-breaking changes to <code>PkixEvidence</code> <span class="bcp14">MUST</span> increment the version number.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
+<p id="section-5.1-4">The <code>content-type</code> signed attribute required by <a href="#sec-cms-attributes" class="auto internal xref">Section 5.2.2</a> places <code>id-ct-pkixEvidence</code> under every
+Attestation Key signature. This identifies the signed data as PKIX Evidence and prevents
+a signature produced under this specification from being reinterpreted as a signature over
+another kind of content, or vice versa.<a href="#section-5.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-cms-profile">
+<section id="section-5.2">
+        <h3 id="name-cms-signeddata-profile">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-cms-signeddata-profile" class="section-name selfRef">CMS SignedData Profile</a>
+        </h3>
+<p id="section-5.2-1">This section provides a profile of CMS in which to carry <code>PkixEvidence</code>. The intention is to allow producers and consumers of this Evidence
+operating within constrained environments to implement only the small subset of CMS described here; i.e., it is an explicit design goal
+that producers and parsers do not require a full-featured CMS library. Producers <span class="bcp14">MUST NOT</span> use any CMS features that are
+not explicitly allowed by this profile. Parsers <span class="bcp14">MAY</span> reject any Evidence that does not conform to this profile, but also <span class="bcp14">MAY</span>
+silently ignore any unrecognized attributes and parse as if the profile was respected.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-2">The CMS <code>ContentInfo</code> content type <span class="bcp14">MUST</span> always be present, and it <span class="bcp14">MUST</span> encapsulate the CMS <code>SignedData</code> content type.
+The <code>SignedData</code> content type <span class="bcp14">MUST</span> encapsulate the <code>PkixEvidence</code> content type defined in <a href="#sec-cms-content" class="auto internal xref">Section 5.1</a>.
+The complete <code>ContentInfo</code> <span class="bcp14">MUST</span> be DER encoded.<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.2-3">The Evidence protection is summarized as follows (see <span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span> for the full syntax):<a href="#section-5.2-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5.2-4">
+<pre>
+ContentInfo {
+  contentType          id-signedData, -- (1.2.840.113549.1.7.2)
+  content              SignedData
+}
+
+SignedData {
+  version              CMSVersion, -- always set to 3
+  digestAlgorithms     DigestAlgorithmIdentifiers, -- One per signer
+  encapContentInfo     EncapsulatedContentInfo,
+  certificates         CertificateSet, -- AK cert. and path
+  crls                 RevocationInfoChoices, -- MUST be absent
+  signerInfos          SET OF SignerInfo -- One or more
+}
+
+SignerInfo {
+  version              CMSVersion, -- 1 or 3, depending on sid
+  sid                  SignerIdentifier,
+  digestAlgorithm      DigestAlgorithmIdentifier,
+  signedAttrs          SignedAttributes, -- Required
+  signatureAlgorithm   SignatureAlgorithmIdentifier,
+  signature            SignatureValue,
+  unsignedAttrs        UnsignedAttributes -- Optional
+}
+
+EncapsulatedContentInfo {
+  eContentType         id-ct-pkixEvidence,
+  eContent             OCTET STRING -- Contains PkixEvidence
+}
+</pre><a href="#section-5.2-4" class="pilcrow">¶</a>
+</div>
+<p id="section-5.2-5">The following restrictions apply to the <code>ContentInfo</code>:<a href="#section-5.2-5" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5.2-6.1">
+            <p id="section-5.2-6.1.1"><code>contentType</code> <span class="bcp14">MUST</span> be <code>id-signedData</code> (1.2.840.113549.1.7.2).<a href="#section-5.2-6.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-6.2">
+            <p id="section-5.2-6.2.1"><code>content</code> <span class="bcp14">MUST</span> contain a <code>SignedData</code>.<a href="#section-5.2-6.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-5.2-7">The following restrictions apply to the <code>SignedData</code>:<a href="#section-5.2-7" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5.2-8.1">
+            <p id="section-5.2-8.1.1"><code>version</code> <span class="bcp14">MUST</span> be 3. This follows from <code>eContentType</code> being a value other than <code>id-data</code>.<a href="#section-5.2-8.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-8.2">
+            <p id="section-5.2-8.2.1"><code>digestAlgorithms</code> <span class="bcp14">MUST</span> contain the digest algorithm of each <code>SignerInfo</code>, and <span class="bcp14">SHOULD NOT</span> contain any other algorithm.<a href="#section-5.2-8.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-8.3">
+            <p id="section-5.2-8.3.1"><code>encapContentInfo.eContentType</code> <span class="bcp14">MUST</span> be <code>id-ct-pkixEvidence</code>. <code>encapContentInfo.eContent</code> <span class="bcp14">MUST</span> be present and
+<span class="bcp14">MUST</span> contain exactly one DER-encoded <code>PkixEvidence</code>.<a href="#section-5.2-8.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-8.4">
+            <p id="section-5.2-8.4.1"><code>certificates</code>, when present, <span class="bcp14">MUST</span> use only the <code>certificate</code> alternative of <code>CertificateChoices</code>; the
+<code>extendedCertificate</code>, <code>v1AttrCert</code>, <code>v2AttrCert</code> and <code>other</code> alternatives <span class="bcp14">MUST NOT</span> be used.
+See <a href="#sec-cms-certificates" class="auto internal xref">Section 5.2.1</a>.<a href="#section-5.2-8.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-8.5">
+            <p id="section-5.2-8.5.1"><code>crls</code> <span class="bcp14">MUST</span> be absent. Verifiers obtain revocation information according to their own validation policy.<a href="#section-5.2-8.5.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-8.6">
+            <p id="section-5.2-8.6.1"><code>signerInfos</code> <span class="bcp14">MUST</span> contain at least one <code>SignerInfo</code>. Each <code>SignerInfo</code> is a signature by one Attestation Key of the
+Attester. See <a href="#sec-cms-multiple-signers" class="auto internal xref">Section 5.2.3</a> for the limited allowed use of multiple <code>SignerInfo</code> values.<a href="#section-5.2-8.6.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-5.2-9">There <span class="bcp14">MUST NOT</span> be any backwards compatibility with PKCS #7 as described in Section 5.2.1 of <span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span>.<a href="#section-5.2-9" class="pilcrow">¶</a></p>
+<p id="section-5.2-10">Within each <code>SignerInfo</code>:<a href="#section-5.2-10" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5.2-11.1">
+            <p id="section-5.2-11.1.1"><code>version</code> <span class="bcp14">MUST</span> be 1 when <code>sid</code> uses <code>issuerAndSerialNumber</code> and <span class="bcp14">MUST</span> be 3 when <code>sid</code> uses <code>subjectKeyIdentifier</code>.<a href="#section-5.2-11.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-11.2">
+            <p id="section-5.2-11.2.1"><code>sid</code> identifies the Attestation Key as described in <a href="#sec-cms-certificates" class="auto internal xref">Section 5.2.1</a>.<a href="#section-5.2-11.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-11.3">
+            <p id="section-5.2-11.3.1"><code>signedAttrs</code> <span class="bcp14">MUST</span> be present, and <span class="bcp14">MUST</span> be as described in <a href="#sec-cms-attributes" class="auto internal xref">Section 5.2.2</a>.<a href="#section-5.2-11.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.2-11.4">
+            <p id="section-5.2-11.4.1"><code>unsignedAttrs</code>, if present, <span class="bcp14">MUST</span> contain only countersignature attributes, as described in <a href="#sec-cms-countersignatures" class="auto internal xref">Section 5.2.4</a>.<a href="#section-5.2-11.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<div id="sec-cms-certificates">
+<section id="section-5.2.1">
+          <h4 id="name-signer-identification-and-c">
+<a href="#section-5.2.1" class="section-number selfRef">5.2.1. </a><a href="#name-signer-identification-and-c" class="section-name selfRef">Signer Identification and Certificates</a>
+          </h4>
+<p id="section-5.2.1-1">When the Attestation Key is certified by an X.509 certificate, <code>sid</code> <span class="bcp14">MUST</span> identify that AK certificate,
+using either <code>issuerAndSerialNumber</code> or <code>subjectKeyIdentifier</code>, and that AK certificate <span class="bcp14">MUST</span> be included
+in <code>SignedData.certificates</code>. The AK certificate is subject to the constraints in <a href="#sec-ak-chain" class="auto internal xref">Section 3.2</a>.<a href="#section-5.2.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.2.1-2"><code>SignedData.certificates</code> <span class="bcp14">MAY</span> also include intermediate CA certificates needed to build a
+certification path, as well as the certificates of countersigners. It is not required to include trust anchors,
+and including a certificate never establishes it as a trust anchor. Order is not significant.<a href="#section-5.2.1-2" class="pilcrow">¶</a></p>
+<p id="section-5.2.1-3">In environments where X.509 certificates are not used, <code>sid</code> <span class="bcp14">MUST</span> use the <code>subjectKeyIdentifier</code> alternative,
+and <code>SignedData.certificates</code> <span class="bcp14">MAY</span> be absent. The key identifier is not constrained to specific details;
+it is an identifier that is shared between the Attester and the Verifier to establish which public key
+should be used to verify the signature. The full SubjectPublicKeyInfo of the Attestation Key <span class="bcp14">MAY</span> be
+asserted in the signed <code>ak-spki</code> transaction claim.<a href="#section-5.2.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-cms-attributes">
+<section id="section-5.2.2">
+          <h4 id="name-signed-attributes">
+<a href="#section-5.2.2" class="section-number selfRef">5.2.2. </a><a href="#name-signed-attributes" class="section-name selfRef">Signed Attributes</a>
+          </h4>
+<p id="section-5.2.2-1">Each <code>SignerInfo.signedAttrs</code> <span class="bcp14">MUST</span> contain:<a href="#section-5.2.2-1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5.2.2-2.1">
+              <p id="section-5.2.2-2.1.1">exactly one <code>content-type</code> attribute <span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span>, whose value is <code>id-ct-pkixEvidence</code>; and,<a href="#section-5.2.2-2.1.1" class="pilcrow">¶</a></p>
+</li>
+            <li class="normal" id="section-5.2.2-2.2">
+              <p id="section-5.2.2-2.2.1">exactly one <code>message-digest</code> attribute <span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span>.<a href="#section-5.2.2-2.2.1" class="pilcrow">¶</a></p>
+</li>
+          </ul>
+<p id="section-5.2.2-3">When <code>sid</code> identifies a certificate, <code>signedAttrs</code> <span class="bcp14">SHOULD</span> contain exactly one <code>signing-certificate-v2</code>
+attribute <span>[<a href="#RFC5035" class="cite xref">RFC5035</a>]</span>, whose first <code>ESSCertIDv2</code> identifies the AK certificate. This places the
+identity of the signer under the signature.<a href="#section-5.2.2-3" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-4"><code>signedAttrs</code> <span class="bcp14">MUST NOT</span> contain a <code>signing-time</code> attribute as this data is included explicitly within the <code>PkixEvidence.transaction.timestamp</code>, as described in <a href="#sec-cons-hsm-timestamps" class="auto internal xref">Section 9.8</a>.<a href="#section-5.2.2-4" class="pilcrow">¶</a></p>
+<p id="section-5.2.2-5">Generators <span class="bcp14">SHOULD NOT</span> include any other signed attributes. Verifiers <span class="bcp14">MAY</span> ignore signed attributes that they do not recognize or <span class="bcp14">MAY</span> reject as malformed.<a href="#section-5.2.2-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-cms-multiple-signers">
+<section id="section-5.2.3">
+          <h4 id="name-multiple-signers">
+<a href="#section-5.2.3" class="section-number selfRef">5.2.3. </a><a href="#name-multiple-signers" class="section-name selfRef">Multiple Signers</a>
+          </h4>
+<p id="section-5.2.3-1">Multiple <code>SignerInfo</code> values are allowed to support cryptographic algorithm agility by allowing the same Attester identity to sign the
+<code>PkixEvidence</code> with multiple Attestation Keys, for example to provide resilience against cryptographic degradation
+in a hybrid fashion. All <code>SignerInfo</code> values <span class="bcp14">MUST</span> be produced by the same Attester
+identity. When the Attestation Keys are certified, each signing certificate <span class="bcp14">MUST</span> contain the same subject Distinguished Name (DN), and a distinct SPKI. Entities other than the Attester <span class="bcp14">MUST NOT</span> add a <code>SignerInfo</code>; they countersign instead, as described in <a href="#sec-cms-countersignatures" class="auto internal xref">Section 5.2.4</a>. For Attestation Keys that are not contained in certificates, the Evidence alone does not allow a Verifier to check the "same entity" requirement; a Verifier enforces it by out-of-band methods, as described in <a href="#sec-verif-proc" class="auto internal xref">Section 6.4</a>.<a href="#section-5.2.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.2.3-2">Every <code>SignerInfo</code> protects the same <code>PkixEvidence</code>, which <span class="bcp14">MUST</span> contain exactly one <code>ak-spki</code> transaction claim for each
+<code>SignerInfo</code>. Because these claims are inside the signed content, every signature covers the complete set of Attestation
+Keys, which allows a Verifier to detect a removed <code>SignerInfo</code>. This serves the same purpose as the <code>multiple-signatures</code>
+attribute of <span>[<a href="#RFC5752" class="cite xref">RFC5752</a>]</span> without requiring an additional signed attribute. The <code>multiple-signatures</code> attribute <span class="bcp14">MUST NOT</span> be included. See <a href="#sec-verif-proc" class="auto internal xref">Section 6.4</a>.<a href="#section-5.2.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-cms-countersignatures">
+<section id="section-5.2.4">
+          <h4 id="name-countersignatures">
+<a href="#section-5.2.4" class="section-number selfRef">5.2.4. </a><a href="#name-countersignatures" class="section-name selfRef">Countersignatures</a>
+          </h4>
+<p id="section-5.2.4-1">A party other than the Attester, for example a third party Endorser, <span class="bcp14">MAY</span>
+countersign a <code>SignerInfo</code> by adding a <code>countersignature</code> attribute (Section 11.4 of <span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span>) to that <code>SignerInfo</code>'s
+<code>unsignedAttrs</code>. A countersignature signs the <code>signature</code> value of the <code>SignerInfo</code> it is attached to, and therefore
+endorses that Attestation Key signature, rather than the Evidence directly.<a href="#section-5.2.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.2.4-2">Countersigners are not Attesters. The AK certificate constraints of <a href="#sec-ak-chain" class="auto internal xref">Section 3.2</a> do not apply to
+countersigners, and the processing of countersignatures, including which countersigners are trusted, is a matter of
+Verifier policy. Verifiers that do not implement countersignatures <span class="bcp14">MUST</span> ignore <code>unsignedAttrs</code>.<a href="#section-5.2.4-2" class="pilcrow">¶</a></p>
+<p id="section-5.2.4-3">Since <code>unsignedAttrs</code> are not covered by the Attestation Key signature, the removal of a countersignature cannot be detected.<a href="#section-5.2.4-3" class="pilcrow">¶</a></p>
+<p id="section-5.2.4-4">An intended use case for counter signatures is for HSMs within a cluster to assert that they contain the same key stored under the same properties. Another intended use case is for adding counter-signatures by auditing infrastructure, or to add additional endorsement information such as external endorsements of the HSM's certification status. HSM vendors <span class="bcp14">MAY</span> add proprietary attributes to the counter-signature SignerInfo to indicate a clustering relationship or carry additional endorsement information, which a generic parser <span class="bcp14">MAY</span> ignore.<a href="#section-5.2.4-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="sec-elements-claims">
+<section id="section-5.3">
+        <h3 id="name-elements-and-claims">
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-elements-and-claims" class="section-name selfRef">Elements and Claims</a>
+        </h3>
+<p id="section-5.3-1">As described in <a href="#sec-info-model" class="auto internal xref">Section 4</a>, the <code>PkixEvidence</code> is a collection of elements. Each element
 is associated with a type that defines its class. The element types are represented by object identifiers
-(OIDs). The following ASN.1 fragment defines the structures associated with elements:<a href="#section-5-9" class="pilcrow">¶</a></p>
-<div class="lang-asn.1 sourcecode" id="section-5-10">
+(OIDs). The following ASN.1 fragment defines the structures associated with elements:<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<div class="lang-asn.1 sourcecode" id="section-5.3-2">
 <pre>
 ReportedElement ::= SEQUENCE {
     elementType         OBJECT IDENTIFIER,
@@ -1955,12 +2135,12 @@ id-evidence-element-platform    OBJECT IDENTIFIER ::=
     { id-evidence-element 1 }
 id-evidence-element-key         OBJECT IDENTIFIER ::=
     { id-evidence-element 2 }
-</pre><a href="#section-5-10" class="pilcrow">¶</a>
+</pre><a href="#section-5.3-2" class="pilcrow">¶</a>
 </div>
-<p id="section-5-11">In turn, elements are composed of a collection of claims. Each claim is composed of a type and a value.
+<p id="section-5.3-3">In turn, elements are composed of a collection of claims. Each claim is composed of a type and a value.
 The claim types are represented by object identifiers (OIDs). The
-following ASN.1 fragment defines the structures associated with claims:<a href="#section-5-11" class="pilcrow">¶</a></p>
-<div class="lang-asn.1 sourcecode" id="section-5-12">
+following ASN.1 fragment defines the structures associated with claims:<a href="#section-5.3-3" class="pilcrow">¶</a></p>
+<div class="lang-asn.1 sourcecode" id="section-5.3-4">
 <pre>
 CLAIM ::= CLASS {
     &amp;id       OBJECT IDENTIFIER UNIQUE,
@@ -1979,16 +2159,16 @@ ClaimSet CLAIM ::= {
     -- claim definitions from this specification,
     ...
 }
-</pre><a href="#section-5-12" class="pilcrow">¶</a>
+</pre><a href="#section-5.3-4" class="pilcrow">¶</a>
 </div>
-<p id="section-5-13">The <code>ClaimSet</code> object set in the complete ASN.1 module is extensible. This allows future or proprietary claim types to be encoded without changing the <code>ReportedClaim</code> syntax. A Verifier that does not recognize a claim type <span class="bcp14">SHOULD</span> ignore that claim as described in <a href="#sec-info-model" class="auto internal xref">Section 4</a>, unless local policy requires rejection. Every reported claim contains a value.<a href="#section-5-13" class="pilcrow">¶</a></p>
-<p id="section-5-14">Each claim type <span class="bcp14">SHOULD</span> be associated with a single element type. Therefore, it is encouraged
-to define claim types grouped with their respective element type.<a href="#section-5-14" class="pilcrow">¶</a></p>
-<p id="section-5-15">The nature of a claim value is dictated by the claim type. When a claim type is defined, the
-definition must include the type of the value, its semantics and interpretation.<a href="#section-5-15" class="pilcrow">¶</a></p>
-<p id="section-5-16">The following ASN.1 fragment illustrates how a claim is associated with a type, in this case the
-OID <code>id-evidence-claim-transaction-nonce</code> and the expected data format (OCTET STRING).<a href="#section-5-16" class="pilcrow">¶</a></p>
-<div class="lang-asn.1 sourcecode" id="section-5-17">
+<p id="section-5.3-5">The <code>ClaimSet</code> object set in the complete ASN.1 module is extensible. This allows future or proprietary claim types to be encoded without changing the <code>ReportedClaim</code> syntax. A Verifier that does not recognize a claim type <span class="bcp14">SHOULD</span> ignore that claim as described in <a href="#sec-info-model" class="auto internal xref">Section 4</a>, unless local policy requires rejection. Every reported claim contains a value.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
+<p id="section-5.3-6">Each claim type <span class="bcp14">SHOULD</span> be associated with a single element type. Therefore, it is encouraged
+to define claim types grouped with their respective element type.<a href="#section-5.3-6" class="pilcrow">¶</a></p>
+<p id="section-5.3-7">The nature of a claim value is dictated by the claim type. When a claim type is defined, the
+definition must include the type of the value, its semantics and interpretation.<a href="#section-5.3-7" class="pilcrow">¶</a></p>
+<p id="section-5.3-8">The following ASN.1 fragment illustrates how a claim is associated with a type, in this case the
+OID <code>id-evidence-claim-transaction-nonce</code> and the expected data format (OCTET STRING).<a href="#section-5.3-8" class="pilcrow">¶</a></p>
+<div class="lang-asn.1 sourcecode" id="section-5.3-9">
 <pre>
 id-evidence-claim-transaction-nonce     OBJECT IDENTIFIER ::=
     { id-evidence-claim-transaction 0 }
@@ -1997,24 +2177,26 @@ claim-transaction-nonce CLAIM ::= {
   ID id-evidence-claim-transaction-nonce
   WITH TYPE OCTET STRING
 }
-</pre><a href="#section-5-17" class="pilcrow">¶</a>
+</pre><a href="#section-5.3-9" class="pilcrow">¶</a>
 </div>
-<p id="section-5-18">The remainder of this section describes the element types and their associated claims.<a href="#section-5-18" class="pilcrow">¶</a></p>
+<p id="section-5.3-10">The remainder of this section describes the element types and their associated claims.<a href="#section-5.3-10" class="pilcrow">¶</a></p>
+</section>
+</div>
 <div id="platform-element">
-<section id="section-5.1">
+<section id="section-5.4">
         <h3 id="name-platform-element">
-<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-platform-element" class="section-name selfRef">Platform Element</a>
+<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-platform-element" class="section-name selfRef">Platform Element</a>
         </h3>
-<p id="section-5.1-1">A platform element reports information about the device where the Evidence is generated and is
+<p id="section-5.4-1">A platform element reports information about the device where the Evidence is generated and is
 composed of a collection of claims that are global to the Target Environment.
-It is associated with the type identifier <code>id-evidence-element-platform</code>.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
-<p id="section-5.1-2">A platform element, if provided, <span class="bcp14">MUST</span> be included only once within the generated Evidence. If a
+It is associated with the type identifier <code>id-evidence-element-platform</code>.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.4-2">A platform element, if provided, <span class="bcp14">MUST</span> be included only once within the generated Evidence. If a
 Verifier encounters multiple elements of type <code>id-evidence-element-platform</code>, it <span class="bcp14">MUST</span>
-reject the Evidence as malformed.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
-<p id="section-5.1-3">The following table lists the claims for a platform element (platform claims) defined
+reject the Evidence as malformed.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
+<p id="section-5.4-3">The following table lists the claims for a platform element (platform claims) defined
 within this specification. In cases where the claim is borrowed from another specification,
 the "Reference" column refers to the specification where the semantics
-for the claim value can be found.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
+for the claim value can be found.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
 <table class="center" id="table-1">
           <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
 <thead>
@@ -2172,109 +2354,109 @@ for the claim value can be found.<a href="#section-5.1-3" class="pilcrow">¶</a>
             </tr>
           </tbody>
         </table>
-<p id="section-5.1-5">Each claim defined in the table above is described in the following sub-sections.<a href="#section-5.1-5" class="pilcrow">¶</a></p>
+<p id="section-5.4-5">Each claim defined in the table above is described in the following sub-sections.<a href="#section-5.4-5" class="pilcrow">¶</a></p>
 <div id="vendor">
-<section id="section-5.1.1">
+<section id="section-5.4.1">
           <h4 id="name-vendor">
-<a href="#section-5.1.1" class="section-number selfRef">5.1.1. </a><a href="#name-vendor" class="section-name selfRef">vendor</a>
+<a href="#section-5.4.1" class="section-number selfRef">5.4.1. </a><a href="#name-vendor" class="section-name selfRef">vendor</a>
           </h4>
-<p id="section-5.1.1-1">A human-readable string that reports the name of the device's manufacturer. This field is for informational
+<p id="section-5.4.1-1">A human-readable string that reports the name of the device's manufacturer. This field is for informational
 purposes only and should not be used in any automated mechanism to compare the Evidence. For the purposes of comparison,
-the claims <code>oemid</code> and <code>hwmodel</code> should be used.<a href="#section-5.1.1-1" class="pilcrow">¶</a></p>
-<p id="section-5.1.1-2">If the device is submitted to FIPS validation, this string should correspond to the vendor field of the submission.<a href="#section-5.1.1-2" class="pilcrow">¶</a></p>
+the claims <code>oemid</code> and <code>hwmodel</code> should be used.<a href="#section-5.4.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.4.1-2">If the device is submitted to FIPS validation, this string should correspond to the vendor field of the submission.<a href="#section-5.4.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="oemid-hwmodel-hwversion-swname-swversion-dbgstat-uptime-bootcount">
-<section id="section-5.1.2">
+<section id="section-5.4.2">
           <h4 id="name-oemid-hwmodel-hwversion-swn">
-<a href="#section-5.1.2" class="section-number selfRef">5.1.2. </a><a href="#name-oemid-hwmodel-hwversion-swn" class="section-name selfRef">oemid, hwmodel, hwversion, swname, swversion, dbgstat, uptime, bootcount</a>
+<a href="#section-5.4.2" class="section-number selfRef">5.4.2. </a><a href="#name-oemid-hwmodel-hwversion-swn" class="section-name selfRef">oemid, hwmodel, hwversion, swname, swversion, dbgstat, uptime, bootcount</a>
           </h4>
-<p id="section-5.1.2-1">These claims are defined in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span> and are reused in this specification for interoperability. Small
+<p id="section-5.4.2-1">These claims are defined in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span> and are reused in this specification for interoperability. Small
 descriptions are offered for each to ease the reading of this specification. In case of confusion between the
-description offered here and the one in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span>, the definition offered in the latter shall prevail.<a href="#section-5.1.2-1" class="pilcrow">¶</a></p>
-<p id="section-5.1.2-2">The claim "oemid" uniquely identifies the Original Equipment Manufacturer (OEM) of the HSM. This is a
-sequence of bytes and is not meant to be a human readable string.<a href="#section-5.1.2-2" class="pilcrow">¶</a></p>
-<p id="section-5.1.2-3">The claim "hwmodel" differentiates models, products, and variants manufactured by a particular OEM. A model
-must be unique within a given "oemid". This is a sequence of bytes and is not meant to be a human readable string.<a href="#section-5.1.2-3" class="pilcrow">¶</a></p>
-<p id="section-5.1.2-4">The claim "hwversion" is a text string reporting the version of the hardware. This claim must be
-interpreted along with the claim "hwmodel".<a href="#section-5.1.2-4" class="pilcrow">¶</a></p>
-<p id="section-5.1.2-5">The claim "swname" is a text string reporting the name of the firmware running on the platform.<a href="#section-5.1.2-5" class="pilcrow">¶</a></p>
-<p id="section-5.1.2-6">The claim "swversion" differentiates between the various revisions of a firmware offered for the platform. This
-is a string that is expected to be human readable.<a href="#section-5.1.2-6" class="pilcrow">¶</a></p>
-<p id="section-5.1.2-7">The claim "dbgstat" refers to the state of the debug facilities offered by the HSM. This is an integer
-value describing the current state as described in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span>.<a href="#section-5.1.2-7" class="pilcrow">¶</a></p>
-<p id="section-5.1.2-8">The claim "uptime" reports the number of seconds that have elapsed since the HSM was last booted.<a href="#section-5.1.2-8" class="pilcrow">¶</a></p>
-<p id="section-5.1.2-9">The claim "bootcount" reports the number of times the HSM was booted.<a href="#section-5.1.2-9" class="pilcrow">¶</a></p>
+description offered here and the one in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span>, the definition offered in the latter shall prevail.<a href="#section-5.4.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.4.2-2">The claim "oemid" uniquely identifies the Original Equipment Manufacturer (OEM) of the HSM. This is a
+sequence of bytes and is not meant to be a human readable string.<a href="#section-5.4.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.4.2-3">The claim "hwmodel" differentiates models, products, and variants manufactured by a particular OEM. A model
+must be unique within a given "oemid". This is a sequence of bytes and is not meant to be a human readable string.<a href="#section-5.4.2-3" class="pilcrow">¶</a></p>
+<p id="section-5.4.2-4">The claim "hwversion" is a text string reporting the version of the hardware. This claim must be
+interpreted along with the claim "hwmodel".<a href="#section-5.4.2-4" class="pilcrow">¶</a></p>
+<p id="section-5.4.2-5">The claim "swname" is a text string reporting the name of the firmware running on the platform.<a href="#section-5.4.2-5" class="pilcrow">¶</a></p>
+<p id="section-5.4.2-6">The claim "swversion" differentiates between the various revisions of a firmware offered for the platform. This
+is a string that is expected to be human readable.<a href="#section-5.4.2-6" class="pilcrow">¶</a></p>
+<p id="section-5.4.2-7">The claim "dbgstat" refers to the state of the debug facilities offered by the HSM. This is an integer
+value describing the current state as described in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span>.<a href="#section-5.4.2-7" class="pilcrow">¶</a></p>
+<p id="section-5.4.2-8">The claim "uptime" reports the number of seconds that have elapsed since the HSM was last booted.<a href="#section-5.4.2-8" class="pilcrow">¶</a></p>
+<p id="section-5.4.2-9">The claim "bootcount" reports the number of times the HSM was booted.<a href="#section-5.4.2-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="hwserial">
-<section id="section-5.1.3">
+<section id="section-5.4.3">
           <h4 id="name-hwserial">
-<a href="#section-5.1.3" class="section-number selfRef">5.1.3. </a><a href="#name-hwserial" class="section-name selfRef">hwserial</a>
+<a href="#section-5.4.3" class="section-number selfRef">5.4.3. </a><a href="#name-hwserial" class="section-name selfRef">hwserial</a>
           </h4>
-<p id="section-5.1.3-1">A human-readable string that reports the serial number of the hardware module. This serial number often matches the number engraved
-on the case or on an applied sticker.<a href="#section-5.1.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.4.3-1">A human-readable string that reports the serial number of the hardware module. This serial number often matches the number engraved
+on the case or on an applied sticker.<a href="#section-5.4.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="fipsboot-fipsver-fipslevel-and-fipsmodule">
-<section id="section-5.1.4">
+<section id="section-5.4.4">
           <h4 id="name-fipsboot-fipsver-fipslevel-">
-<a href="#section-5.1.4" class="section-number selfRef">5.1.4. </a><a href="#name-fipsboot-fipsver-fipslevel-" class="section-name selfRef">fipsboot, fipsver, fipslevel and fipsmodule</a>
+<a href="#section-5.4.4" class="section-number selfRef">5.4.4. </a><a href="#name-fipsboot-fipsver-fipslevel-" class="section-name selfRef">fipsboot, fipsver, fipslevel and fipsmodule</a>
           </h4>
-<p id="section-5.1.4-1">FIPS 140-3 CMVP validation places stringent requirements on the mode of operation of the device and the cryptography offered by the module,
+<p id="section-5.4.4-1">FIPS 140-3 CMVP validation places stringent requirements on the mode of operation of the device and the cryptography offered by the module,
 including restricting cryptographic services to approved (or explicitly allowed) security functions, certain requirements on entropy sources, and extensive start-up self-tests.
 FIPS 140-3 offers compliance levels 1 through 4 with increasingly strict requirements. Many HSMs include a configuration setting that allows
-the device to be taken out of FIPS mode and thus enable additional functionality or performance, and some offer configuration settings to change between compliance levels.<a href="#section-5.1.4-1" class="pilcrow">¶</a></p>
-<p id="section-5.1.4-2"><span>[<a href="#FIPS140-3" class="cite xref">FIPS140-3</a>]</span> adopts the requirements of <span>[<a href="#ISO19790" class="cite xref">ISO19790</a>]</span> (2012 edition). In this specification, "FIPS mode" refers to the "approved mode of operation" and "compliance level"
+the device to be taken out of FIPS mode and thus enable additional functionality or performance, and some offer configuration settings to change between compliance levels.<a href="#section-5.4.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.4.4-2"><span>[<a href="#FIPS140-3" class="cite xref">FIPS140-3</a>]</span> adopts the requirements of <span>[<a href="#ISO19790" class="cite xref">ISO19790</a>]</span> (2012 edition). In this specification, "FIPS mode" refers to the "approved mode of operation" and "compliance level"
 refers to the "security level", both as defined in <span>[<a href="#ISO19790" class="cite xref">ISO19790</a>]</span>. Guidance on how a module indicates that it is operating in the approved mode is provided in <span>[<a href="#FIPS140-3-IG" class="cite xref">FIPS140-3-IG</a>]</span>.
-The module name and overall security level of a validated module are documented in its Security Policy, whose content is specified in <span>[<a href="#SP800-140B" class="cite xref">SP800-140B</a>]</span>.<a href="#section-5.1.4-2" class="pilcrow">¶</a></p>
-<p id="section-5.1.4-3">The boolean claim <code>fipsboot</code> indicates whether the device is currently operating in FIPS mode. When the claim value is "true", the HSM is running in compliance with the
+The module name and overall security level of a validated module are documented in its Security Policy, whose content is specified in <span>[<a href="#SP800-140B" class="cite xref">SP800-140B</a>]</span>.<a href="#section-5.4.4-2" class="pilcrow">¶</a></p>
+<p id="section-5.4.4-3">The boolean claim <code>fipsboot</code> indicates whether the device is currently operating in FIPS mode. When the claim value is "true", the HSM is running in compliance with the
 FIPS 140 restrictions. If the value of this claim is "false", then the HSM is not
-restricted to the behavior limited by compliance.<a href="#section-5.1.4-3" class="pilcrow">¶</a></p>
-<p id="section-5.1.4-4">A <code>fipsboot</code> value of "true" indicates that the module is in an approved mode of operation as described in its Security Policy.
+restricted to the behavior limited by compliance.<a href="#section-5.4.4-3" class="pilcrow">¶</a></p>
+<p id="section-5.4.4-4">A <code>fipsboot</code> value of "true" indicates that the module is in an approved mode of operation as described in its Security Policy.
 It is not, by itself, the per-service indicator required by <span>[<a href="#ISO19790" class="cite xref">ISO19790</a>]</span> section 7.2.4.2. As clarified in <span>[<a href="#FIPS140-3-IG" class="cite xref">FIPS140-3-IG</a>]</span> IG 2.4.C,
-a module-level indicator satisfies that requirement only when the module, in that mode, prevents the use of any non-approved service.<a href="#section-5.1.4-4" class="pilcrow">¶</a></p>
-<p id="section-5.1.4-5">The textual claim <code>fipsver</code> indicates the version of the FIPS CMVP specification with which the device's operational mode is compliant. At the time of writing, the string "FIPS 140-3" <span class="bcp14">SHOULD</span> be used; devices operating under the legacy <span>[<a href="#FIPS140-2" class="cite xref">FIPS140-2</a>]</span> specification <span class="bcp14">MAY</span> report "FIPS 140-2".<a href="#section-5.1.4-5" class="pilcrow">¶</a></p>
-<p id="section-5.1.4-6">The integer claim <code>fipslevel</code> indicates the overall compliance level to which the device is currently operating and <span class="bcp14">MUST</span> only be 1, 2, 3, or 4. The <code>fipslevel</code> claim has no meaning if <code>fipsboot</code> is absent or <code>false</code>.<a href="#section-5.1.4-6" class="pilcrow">¶</a></p>
-<p id="section-5.1.4-7">The claim <code>fipsmodule</code> is a textual field used to represent the name of the module that was submitted to CMVP for validation. The information derived by combining this claim with the vendor name shall
-be sufficient to find the associated records in the CMVP database.<a href="#section-5.1.4-7" class="pilcrow">¶</a></p>
-<p id="section-5.1.4-8">The FIPS status information found in Evidence indicates only the mode of operation of the device and is not authoritative of its validation status.
+a module-level indicator satisfies that requirement only when the module, in that mode, prevents the use of any non-approved service.<a href="#section-5.4.4-4" class="pilcrow">¶</a></p>
+<p id="section-5.4.4-5">The textual claim <code>fipsver</code> indicates the version of the FIPS CMVP specification with which the device's operational mode is compliant. At the time of writing, the string "FIPS 140-3" <span class="bcp14">SHOULD</span> be used; devices operating under the legacy <span>[<a href="#FIPS140-2" class="cite xref">FIPS140-2</a>]</span> specification <span class="bcp14">MAY</span> report "FIPS 140-2".<a href="#section-5.4.4-5" class="pilcrow">¶</a></p>
+<p id="section-5.4.4-6">The integer claim <code>fipslevel</code> indicates the overall compliance level to which the device is currently operating and <span class="bcp14">MUST</span> only be 1, 2, 3, or 4. The <code>fipslevel</code> claim has no meaning if <code>fipsboot</code> is absent or <code>false</code>.<a href="#section-5.4.4-6" class="pilcrow">¶</a></p>
+<p id="section-5.4.4-7">The claim <code>fipsmodule</code> is a textual field used to represent the name of the module that was submitted to CMVP for validation. The information derived by combining this claim with the vendor name shall
+be sufficient to find the associated records in the CMVP database.<a href="#section-5.4.4-7" class="pilcrow">¶</a></p>
+<p id="section-5.4.4-8">The FIPS status information found in Evidence indicates only the mode of operation of the device and is not authoritative of its validation status.
 This information is available in the NIST CMVP database of validated modules <span>[<a href="#CMVP" class="cite xref">CMVP</a>]</span> or by contacting the device vendor.
 As an example, some devices may have the option to enable FIPS mode in configuration even if the vendor has not submitted this model for validation. As another example,
 a device may be running in a mode consistent with FIPS Level 3 but the device was only validated at Level 2.
-A Relying Party wishing to know the validation status of the device <span class="bcp14">MUST</span> couple the device state information contained in the Evidence with a valid FIPS CMVP certificate for the device.<a href="#section-5.1.4-8" class="pilcrow">¶</a></p>
+A Relying Party wishing to know the validation status of the device <span class="bcp14">MUST</span> couple the device state information contained in the Evidence with a valid FIPS CMVP certificate for the device.<a href="#section-5.4.4-8" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ccmoduleid-ccboot-ccscheme-ccrequirement-and-cceallevel">
-<section id="section-5.1.5">
+<section id="section-5.4.5">
           <h4 id="name-ccmoduleid-ccboot-ccscheme-">
-<a href="#section-5.1.5" class="section-number selfRef">5.1.5. </a><a href="#name-ccmoduleid-ccboot-ccscheme-" class="section-name selfRef">ccmoduleid, ccboot, ccscheme, ccrequirement and cceallevel</a>
+<a href="#section-5.4.5" class="section-number selfRef">5.4.5. </a><a href="#name-ccmoduleid-ccboot-ccscheme-" class="section-name selfRef">ccmoduleid, ccboot, ccscheme, ccrequirement and cceallevel</a>
           </h4>
-<p id="section-5.1.5-1">Common Criteria certification schemes place stringent requirements on the mode of operation of the device and the cryptography offered by the module,
+<p id="section-5.4.5-1">Common Criteria certification schemes place stringent requirements on the mode of operation of the device and the cryptography offered by the module,
 including only enabling a restricted set of algorithms, key sizes and modes (e.g., only the algorithms listed in the Security Target of the device),
 certain requirements on entropy sources, and extensive start-up self-tests. Common Criteria offers Evaluation Assurance Levels (EAL) from EAL1 to EAL7,
 with increasingly strict requirements, optionally augmented with additional assurance components (see <span>[<a href="#CC2022P5" class="cite xref">CC2022P5</a>]</span>). This specification
 signals augmentation with a trailing "+" sign, following common industry practice.
 Many HSMs include a configuration setting that allows the device to be taken out of its certified mode and thus enable additional functionality
-or performance, and some offer configuration settings to change between compliance levels.<a href="#section-5.1.5-1" class="pilcrow">¶</a></p>
-<p id="section-5.1.5-2">In this section, the evaluation, validation or certification scheme is referred to simply as the "certification scheme", and the evaluation,
-validation or certification of a module is referred to simply as its "certification".<a href="#section-5.1.5-2" class="pilcrow">¶</a></p>
-<p id="section-5.1.5-3">The claim <code>ccmoduleid</code> is a textual field used to represent the name of the module that was submitted to the certification scheme for certification.
-The information derived by combining this claim with the vendor name shall be sufficient to manually find the associated records in the certification databases.<a href="#section-5.1.5-3" class="pilcrow">¶</a></p>
-<p id="section-5.1.5-4">The boolean claim <code>ccboot</code> indicates whether the device was booted in, and has been continuously operating in, the Common Criteria certified mode.
+or performance, and some offer configuration settings to change between compliance levels.<a href="#section-5.4.5-1" class="pilcrow">¶</a></p>
+<p id="section-5.4.5-2">In this section, the evaluation, validation or certification scheme is referred to simply as the "certification scheme", and the evaluation,
+validation or certification of a module is referred to simply as its "certification".<a href="#section-5.4.5-2" class="pilcrow">¶</a></p>
+<p id="section-5.4.5-3">The claim <code>ccmoduleid</code> is a textual field used to represent the name of the module that was submitted to the certification scheme for certification.
+The information derived by combining this claim with the vendor name shall be sufficient to manually find the associated records in the certification databases.<a href="#section-5.4.5-3" class="pilcrow">¶</a></p>
+<p id="section-5.4.5-4">The boolean claim <code>ccboot</code> indicates whether the device was booted in, and has been continuously operating in, the Common Criteria certified mode.
 Among other restrictions, this means that only the restricted algorithm set is available. When the claim value is "true", the HSM has been running in
 compliance with the claimed restrictions since its last boot. If the value of this claim is "false", then the HSM is not restricted to
-the behavior limited by Common Criteria compliance; the claims <code>ccscheme</code>, <code>ccrequirement</code> and <code>cceallevel</code> then have no meaning and <span class="bcp14">SHOULD</span> be omitted.<a href="#section-5.1.5-4" class="pilcrow">¶</a></p>
-<p id="section-5.1.5-5">The textual claim <code>ccscheme</code> indicates the name and the version of the certification scheme specification with which the device's operational mode is compliant.
+the behavior limited by Common Criteria compliance; the claims <code>ccscheme</code>, <code>ccrequirement</code> and <code>cceallevel</code> then have no meaning and <span class="bcp14">SHOULD</span> be omitted.<a href="#section-5.4.5-4" class="pilcrow">¶</a></p>
+<p id="section-5.4.5-5">The textual claim <code>ccscheme</code> indicates the name and the version of the certification scheme specification with which the device's operational mode is compliant.
 At the time of writing, the strings "ISO15408 v3.1r5", "ISO15408:2022", "ISO15408:2026", "CCRA v3.1r5", "CCRA:2022" and "EUCC" are defined, but any other scheme
-can be named if the intended Verifier has knowledge about it.<a href="#section-5.1.5-5" class="pilcrow">¶</a></p>
-<p id="section-5.1.5-6">The textual claim <code>ccrequirement</code> indicates the name and the version of the requirements with which the device's operational mode is compliant. For the Common Criteria
+can be named if the intended Verifier has knowledge about it.<a href="#section-5.4.5-5" class="pilcrow">¶</a></p>
+<p id="section-5.4.5-6">The textual claim <code>ccrequirement</code> indicates the name and the version of the requirements with which the device's operational mode is compliant. For the Common Criteria
 schemes, a particular Protection Profile or a proprietary Security Target is the requirement to be satisfied. At the time of writing, when the value of <code>ccscheme</code>
 begins with "ISO15408", "CCRA" or "EUCC", the values "EN 419 221-5:2018", "EN 419 241-2:2019" and "SecurityTarget:STversion" (where "STversion" is replaced with the exact version of the Security Target
-of the device) are defined, but any other requirement, specification or standard can be named if the intended Verifier has knowledge about it.<a href="#section-5.1.5-6" class="pilcrow">¶</a></p>
-<p id="section-5.1.5-7">The textual claim <code>cceallevel</code> indicates the assurance level of the certification under which the device is currently operating. When the value of <code>ccscheme</code>
-begins with "ISO15408", "CCRA" or "EUCC", <code>cceallevel</code> describes the Evaluation Assurance Level achieved (see <span>[<a href="#CC2022P5" class="cite xref">CC2022P5</a>]</span>) and <span class="bcp14">MUST</span> use the following syntax, expressed in EBNF:<a href="#section-5.1.5-7" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-5.1.5-8">
+of the device) are defined, but any other requirement, specification or standard can be named if the intended Verifier has knowledge about it.<a href="#section-5.4.5-6" class="pilcrow">¶</a></p>
+<p id="section-5.4.5-7">The textual claim <code>cceallevel</code> indicates the assurance level of the certification under which the device is currently operating. When the value of <code>ccscheme</code>
+begins with "ISO15408", "CCRA" or "EUCC", <code>cceallevel</code> describes the Evaluation Assurance Level achieved (see <span>[<a href="#CC2022P5" class="cite xref">CC2022P5</a>]</span>) and <span class="bcp14">MUST</span> use the following syntax, expressed in EBNF:<a href="#section-5.4.5-7" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5.4.5-8">
 <pre>
 EAL_desc        = "EAL", Level, [ "+", SAR, { ",", SAR } ] ;
 Level           = "1" | "2" | "3" | "4" | "5" | "6" | "7" ;
@@ -2284,31 +2466,31 @@ Family_Code     = 3 * Upper ;
 Component_Level = Digit, { Digit } ;
 Upper           = ? an uppercase letter from "A" to "Z" ? ;
 Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
-</pre><a href="#section-5.1.5-8" class="pilcrow">¶</a>
+</pre><a href="#section-5.4.5-8" class="pilcrow">¶</a>
 </div>
-<p id="section-5.1.5-9">Valid examples are "EAL1", "EAL4+AVA_VAN.5" and "EAL4+AVA_VAN.5,ALC_FLR.3".<a href="#section-5.1.5-9" class="pilcrow">¶</a></p>
+<p id="section-5.4.5-9">Valid examples are "EAL1", "EAL4+AVA_VAN.5" and "EAL4+AVA_VAN.5,ALC_FLR.3".<a href="#section-5.4.5-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="key-element">
-<section id="section-5.2">
+<section id="section-5.5">
         <h3 id="name-key-element">
-<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-key-element" class="section-name selfRef">Key Element</a>
+<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-key-element" class="section-name selfRef">Key Element</a>
         </h3>
-<p id="section-5.2-1">A key element is associated with the type <code>id-evidence-element-key</code>. Each instance of a
+<p id="section-5.5-1">A key element is associated with the type <code>id-evidence-element-key</code>. Each instance of a
 key element represents a different addressable key found in the Target Environment. There can
 be multiple key elements found in Evidence, but each reported key element <span class="bcp14">MUST</span>
 describe a different key observed from the Target Environment. Two key elements may represent the same underlying cryptographic key
-(keys with the exact same value) but they must be different portions of the Target Environment.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
-<p id="section-5.2-2">A key element is composed of a collection of claims relating to the cryptographic key. At
+(keys with the exact same value) but they must be different portions of the Target Environment.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
+<p id="section-5.5-2">A key element is composed of a collection of claims relating to the cryptographic key. At
 minimum, a key element <span class="bcp14">MUST</span> report the claim "identifier" to uniquely identify this cryptographic
-key from any others found in the same Target Environment.<a href="#section-5.2-2" class="pilcrow">¶</a></p>
-<p id="section-5.2-3">A Verifier that detects Evidence with multiple key elements referring to the
-same addressable key <span class="bcp14">MUST</span> reject the Evidence.<a href="#section-5.2-3" class="pilcrow">¶</a></p>
-<p id="section-5.2-4">The following table lists the claims for a key element defined
+key from any others found in the same Target Environment.<a href="#section-5.5-2" class="pilcrow">¶</a></p>
+<p id="section-5.5-3">A Verifier that detects Evidence with multiple key elements referring to the
+same addressable key <span class="bcp14">MUST</span> reject the Evidence.<a href="#section-5.5-3" class="pilcrow">¶</a></p>
+<p id="section-5.5-4">The following table lists the claims for a key element defined
 within this specification. The "Reference" column refers to the specification where the semantics
-for the claim can be found.<a href="#section-5.2-4" class="pilcrow">¶</a></p>
+for the claim can be found.<a href="#section-5.5-4" class="pilcrow">¶</a></p>
 <table class="center" id="table-2">
           <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
 <thead>
@@ -2384,112 +2566,112 @@ for the claim can be found.<a href="#section-5.2-4" class="pilcrow">¶</a></p>
             </tr>
           </tbody>
         </table>
-<p id="section-5.2-6">An attestation key might be visible to a client of the device and be reported along with other cryptographic keys. Therefore,
+<p id="section-5.5-6">An attestation key might be visible to a client of the device and be reported along with other cryptographic keys. Therefore,
 it is acceptable to include a key element providing claims about an attestation key like any other cryptographic key. An
-implementation <span class="bcp14">MAY</span> reject the generation of Evidence if it relates to an attestation key.<a href="#section-5.2-6" class="pilcrow">¶</a></p>
+implementation <span class="bcp14">MAY</span> reject the generation of Evidence if it relates to an attestation key.<a href="#section-5.5-6" class="pilcrow">¶</a></p>
 <div id="identifier">
-<section id="section-5.2.1">
+<section id="section-5.5.1">
           <h4 id="name-identifier">
-<a href="#section-5.2.1" class="section-number selfRef">5.2.1. </a><a href="#name-identifier" class="section-name selfRef">identifier</a>
+<a href="#section-5.5.1" class="section-number selfRef">5.5.1. </a><a href="#name-identifier" class="section-name selfRef">identifier</a>
           </h4>
-<p id="section-5.2.1-1">A human-readable string that uniquely identifies the cryptographic key. This value often contains
-a UUID but could also have a numeric value expressed as text or any other textual description.<a href="#section-5.2.1-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.1-2">This claim <span class="bcp14">MAY</span> be repeated as some environments have more than one way to refer to a
-cryptographic key.<a href="#section-5.2.1-2" class="pilcrow">¶</a></p>
+<p id="section-5.5.1-1">A human-readable string that uniquely identifies the cryptographic key. This value often contains
+a UUID but could also have a numeric value expressed as text or any other textual description.<a href="#section-5.5.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.5.1-2">This claim <span class="bcp14">MAY</span> be repeated as some environments have more than one way to refer to a
+cryptographic key.<a href="#section-5.5.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="spki">
-<section id="section-5.2.2">
+<section id="section-5.5.2">
           <h4 id="name-spki">
-<a href="#section-5.2.2" class="section-number selfRef">5.2.2. </a><a href="#name-spki" class="section-name selfRef">spki</a>
+<a href="#section-5.5.2" class="section-number selfRef">5.5.2. </a><a href="#name-spki" class="section-name selfRef">spki</a>
           </h4>
-<p id="section-5.2.2-1">The value of this claim is the SubjectPublicKeyInfo (see <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>) associated with the cryptographic key.<a href="#section-5.2.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.5.2-1">The value of this claim is the SubjectPublicKeyInfo (see <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>) associated with the cryptographic key.<a href="#section-5.5.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="extractable-sensitive-never-extractable-local">
-<section id="section-5.2.3">
+<section id="section-5.5.3">
           <h4 id="name-extractable-sensitive-never">
-<a href="#section-5.2.3" class="section-number selfRef">5.2.3. </a><a href="#name-extractable-sensitive-never" class="section-name selfRef">extractable, sensitive, never-extractable, local</a>
+<a href="#section-5.5.3" class="section-number selfRef">5.5.3. </a><a href="#name-extractable-sensitive-never" class="section-name selfRef">extractable, sensitive, never-extractable, local</a>
           </h4>
-<p id="section-5.2.3-1">These claims are defined as key attributes in <span>[<a href="#PKCS11" class="cite xref">PKCS11</a>]</span> and reused in this specification for interoperability. Small
+<p id="section-5.5.3-1">These claims are defined as key attributes in <span>[<a href="#PKCS11" class="cite xref">PKCS11</a>]</span> and reused in this specification for interoperability. Small
 descriptions are offered for each to ease the reading of this specification. In case of confusion between the
-description offered here and the one in <span>[<a href="#PKCS11" class="cite xref">PKCS11</a>]</span>, the definition offered in the latter shall prevail.<a href="#section-5.2.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-2">The claim "extractable" indicates that the key can be exported from the HSM. Corresponds directly to the attribute CKA_EXTRACTABLE
-found in PKCS#11.<a href="#section-5.2.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-3">The claim "sensitive" indicates that the value of the key cannot leave the HSM in plaintext. Corresponds directly to the attribute CKA_SENSITIVE
-found in PKCS#11.<a href="#section-5.2.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-4">The claim "never-extractable" indicates if the key was never extractable from the HSM throughout the life of the key. Corresponds
-directly to the attribute CKA_NEVER_EXTRACTABLE found in PKCS#11.<a href="#section-5.2.3-4" class="pilcrow">¶</a></p>
-<p id="section-5.2.3-5">The claim "local" indicates whether the key was generated locally or imported. Corresponds directly to the attribute CKA_LOCAL
-found in PKCS#11.<a href="#section-5.2.3-5" class="pilcrow">¶</a></p>
+description offered here and the one in <span>[<a href="#PKCS11" class="cite xref">PKCS11</a>]</span>, the definition offered in the latter shall prevail.<a href="#section-5.5.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.5.3-2">The claim "extractable" indicates that the key can be exported from the HSM. Corresponds directly to the attribute CKA_EXTRACTABLE
+found in PKCS#11.<a href="#section-5.5.3-2" class="pilcrow">¶</a></p>
+<p id="section-5.5.3-3">The claim "sensitive" indicates that the value of the key cannot leave the HSM in plaintext. Corresponds directly to the attribute CKA_SENSITIVE
+found in PKCS#11.<a href="#section-5.5.3-3" class="pilcrow">¶</a></p>
+<p id="section-5.5.3-4">The claim "never-extractable" indicates if the key was never extractable from the HSM throughout the life of the key. Corresponds
+directly to the attribute CKA_NEVER_EXTRACTABLE found in PKCS#11.<a href="#section-5.5.3-4" class="pilcrow">¶</a></p>
+<p id="section-5.5.3-5">The claim "local" indicates whether the key was generated locally or imported. Corresponds directly to the attribute CKA_LOCAL
+found in PKCS#11.<a href="#section-5.5.3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="device-bound">
-<section id="section-5.2.4">
+<section id="section-5.5.4">
           <h4 id="name-device-bound">
-<a href="#section-5.2.4" class="section-number selfRef">5.2.4. </a><a href="#name-device-bound" class="section-name selfRef">device-bound</a>
+<a href="#section-5.5.4" class="section-number selfRef">5.5.4. </a><a href="#name-device-bound" class="section-name selfRef">device-bound</a>
           </h4>
-<p id="section-5.2.4-1">The boolean claim <code>device-bound</code> indicates whether the key is unique to the device on which it is hosted. When the claim value is "true", the device asserts that:<a href="#section-5.2.4-1" class="pilcrow">¶</a></p>
+<p id="section-5.5.4-1">The boolean claim <code>device-bound</code> indicates whether the key is unique to the device on which it is hosted. When the claim value is "true", the device asserts that:<a href="#section-5.5.4-1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-5.2.4-2.1">
-              <p id="section-5.2.4-2.1.1">the key was generated on the device;<a href="#section-5.2.4-2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-5.5.4-2.1">
+              <p id="section-5.5.4-2.1.1">the key was generated on the device;<a href="#section-5.5.4-2.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-5.2.4-2.2">
-              <p id="section-5.2.4-2.2.1">the key has never been exported from the device, in any form; and,<a href="#section-5.2.4-2.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-5.5.4-2.2">
+              <p id="section-5.5.4-2.2.1">the key has never been exported from the device, in any form; and,<a href="#section-5.5.4-2.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-5.2.4-2.3">
-              <p id="section-5.2.4-2.3.1">the device offers no means to export the key in the future. This includes, but is not limited to, export in plaintext, export wrapped by another key,
-backup, cloning, and migration to another device.<a href="#section-5.2.4-2.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-5.5.4-2.3">
+              <p id="section-5.5.4-2.3.1">the device offers no means to export the key in the future. This includes, but is not limited to, export in plaintext, export wrapped by another key,
+backup, cloning, and migration to another device.<a href="#section-5.5.4-2.3.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-5.2.4-3">The assertion applies to every means by which the key could leave the device, whether or not this specification
+<p id="section-5.5.4-3">The assertion applies to every means by which the key could leave the device, whether or not this specification
 defines a claim for it. In particular, a device that reports <code>device-bound</code> as "true" asserts that none of the following
-can reveal the key or let it be reconstructed outside the device:<a href="#section-5.2.4-3" class="pilcrow">¶</a></p>
+can reveal the key or let it be reconstructed outside the device:<a href="#section-5.5.4-3" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-5.2.4-4.1">
-              <p id="section-5.2.4-4.1.1">vendor-specific or proprietary mechanisms, including mechanisms not defined by PKCS#11 or any other standard API;<a href="#section-5.2.4-4.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-5.5.4-4.1">
+              <p id="section-5.5.4-4.1.1">vendor-specific or proprietary mechanisms, including mechanisms not defined by PKCS#11 or any other standard API;<a href="#section-5.5.4-4.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-5.2.4-4.2">
-              <p id="section-5.2.4-4.2.1">splitting the key into shares or components (for example, M-of-N secret sharing), even if no single share reveals the key;<a href="#section-5.2.4-4.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-5.5.4-4.2">
+              <p id="section-5.5.4-4.2.1">splitting the key into shares or components (for example, M-of-N secret sharing), even if no single share reveals the key;<a href="#section-5.5.4-4.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-5.2.4-4.3">
-              <p id="section-5.2.4-4.3.1">administrative, maintenance, recovery or manufacturer interfaces, including interfaces available only to the vendor;<a href="#section-5.2.4-4.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-5.5.4-4.3">
+              <p id="section-5.5.4-4.3.1">administrative, maintenance, recovery or manufacturer interfaces, including interfaces available only to the vendor;<a href="#section-5.5.4-4.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-5.2.4-4.4">
-              <p id="section-5.2.4-4.4.1">debug interfaces, diagnostic modes, firmware updates or changes to the device's configuration or operating mode; and,<a href="#section-5.2.4-4.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-5.5.4-4.4">
+              <p id="section-5.5.4-4.4.1">debug interfaces, diagnostic modes, firmware updates or changes to the device's configuration or operating mode; and,<a href="#section-5.5.4-4.4.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-5.2.4-4.5">
-              <p id="section-5.2.4-4.5.1">exporting any value from which the key can be derived or recomputed outside the device.<a href="#section-5.2.4-4.5.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-5.5.4-4.5">
+              <p id="section-5.5.4-4.5.1">exporting any value from which the key can be derived or recomputed outside the device.<a href="#section-5.5.4-4.5.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
-<p id="section-5.2.4-5">A device that cannot make this assertion for all export mechanisms, including those it may enable in the future, <span class="bcp14">MUST NOT</span> report
-<code>device-bound</code> as "true".<a href="#section-5.2.4-5" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-6">When the value of this claim is "false", the device makes no such assertion. A value of "false" does not by itself indicate that the key is extractable or
-was imported.<a href="#section-5.2.4-6" class="pilcrow">¶</a></p>
-<p id="section-5.2.4-7">A key for which <code>device-bound</code> is "true" can be understood as having attributes that the key claims "local", "extractable" and "never-extractable" express individually
+<p id="section-5.5.4-5">A device that cannot make this assertion for all export mechanisms, including those it may enable in the future, <span class="bcp14">MUST NOT</span> report
+<code>device-bound</code> as "true".<a href="#section-5.5.4-5" class="pilcrow">¶</a></p>
+<p id="section-5.5.4-6">When the value of this claim is "false", the device makes no such assertion. A value of "false" does not by itself indicate that the key is extractable or
+was imported.<a href="#section-5.5.4-6" class="pilcrow">¶</a></p>
+<p id="section-5.5.4-7">A key for which <code>device-bound</code> is "true" can be understood as having attributes that the key claims "local", "extractable" and "never-extractable" express individually
 with the values "true", "false" and "true" respectively, but with the additional guarantee that no configuration change or future operation can make the key
 leave the device. If a key element reports <code>device-bound</code> as "true" along with any of the claims "local", "extractable" or "never-extractable" with a contradicting value,
-a Verifier <span class="bcp14">MUST</span> reject the Evidence as malformed.<a href="#section-5.2.4-7" class="pilcrow">¶</a></p>
+a Verifier <span class="bcp14">MUST</span> reject the Evidence as malformed.<a href="#section-5.5.4-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="expiry">
-<section id="section-5.2.5">
+<section id="section-5.5.5">
           <h4 id="name-expiry">
-<a href="#section-5.2.5" class="section-number selfRef">5.2.5. </a><a href="#name-expiry" class="section-name selfRef">expiry</a>
+<a href="#section-5.5.5" class="section-number selfRef">5.5.5. </a><a href="#name-expiry" class="section-name selfRef">expiry</a>
           </h4>
-<p id="section-5.2.5-1">Reports a time after which the key is not to be used. The device <span class="bcp14">MAY</span> enforce this policy based on its internal clock.<a href="#section-5.2.5-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.5-2">Note that security considerations should be taken relating to HSMs and their internal clocks. See <a href="#sec-cons-hsm-timestamps" class="auto internal xref">Section 9.6</a>.<a href="#section-5.2.5-2" class="pilcrow">¶</a></p>
+<p id="section-5.5.5-1">Reports a time after which the key is not to be used. The device <span class="bcp14">MAY</span> enforce this policy based on its internal clock.<a href="#section-5.5.5-1" class="pilcrow">¶</a></p>
+<p id="section-5.5.5-2">Note that security considerations should be taken relating to HSMs and their internal clocks. See <a href="#sec-cons-hsm-timestamps" class="auto internal xref">Section 9.8</a>.<a href="#section-5.5.5-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="purpose">
-<section id="section-5.2.6">
+<section id="section-5.5.6">
           <h4 id="name-purpose">
-<a href="#section-5.2.6" class="section-number selfRef">5.2.6. </a><a href="#name-purpose" class="section-name selfRef">purpose</a>
+<a href="#section-5.5.6" class="section-number selfRef">5.5.6. </a><a href="#name-purpose" class="section-name selfRef">purpose</a>
           </h4>
-<p id="section-5.2.6-1">Reports the key purposes, also referred to as key capabilities, associated with the subject key. Since multiple purposes can be associated with a single key,
-the value of this claim is a list of purposes, each reported as an object identifier (OID).<a href="#section-5.2.6-1" class="pilcrow">¶</a></p>
-<p id="section-5.2.6-2">The value of this claim is the DER encoding of the following structure:<a href="#section-5.2.6-2" class="pilcrow">¶</a></p>
-<div class="lang-asn.1 sourcecode" id="section-5.2.6-3">
+<p id="section-5.5.6-1">Reports the key purposes, also referred to as key capabilities, associated with the subject key. Since multiple purposes can be associated with a single key,
+the value of this claim is a list of purposes, each reported as an object identifier (OID).<a href="#section-5.5.6-1" class="pilcrow">¶</a></p>
+<p id="section-5.5.6-2">The value of this claim is the DER encoding of the following structure:<a href="#section-5.5.6-2" class="pilcrow">¶</a></p>
+<div class="lang-asn.1 sourcecode" id="section-5.5.6-3">
 <pre>
 claim-key-purpose CLAIM ::= {
   ID id-evidence-claim-key-purpose
@@ -2498,10 +2680,10 @@ claim-key-purpose CLAIM ::= {
 
 KeyPurposes ::= SEQUENCE OF OBJECT IDENTIFIER
 
-</pre><a href="#section-5.2.6-3" class="pilcrow">¶</a>
+</pre><a href="#section-5.5.6-3" class="pilcrow">¶</a>
 </div>
-<p id="section-5.2.6-4">The following table describes the key purposes defined in this specification. The key purposes offered are based on key
-attributes provided by PKCS#11. Each purpose is assigned an object identifier (OID).<a href="#section-5.2.6-4" class="pilcrow">¶</a></p>
+<p id="section-5.5.6-4">The following table describes the key purposes defined in this specification. The key purposes offered are based on key
+attributes provided by PKCS#11. Each purpose is assigned an object identifier (OID).<a href="#section-5.5.6-4" class="pilcrow">¶</a></p>
 <table class="center" id="table-3">
             <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
 <thead>
@@ -2569,30 +2751,30 @@ attributes provided by PKCS#11. Each purpose is assigned an object identifier (O
               </tr>
             </tbody>
           </table>
-<p id="section-5.2.6-6">The use of an object identifier to report a purpose allows third parties to extend this list to support
-implementations that have other key purposes.<a href="#section-5.2.6-6" class="pilcrow">¶</a></p>
+<p id="section-5.5.6-6">The use of an object identifier to report a purpose allows third parties to extend this list to support
+implementations that have other key purposes.<a href="#section-5.5.6-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="transaction-element">
-<section id="section-5.3">
+<section id="section-5.6">
         <h3 id="name-transaction-element">
-<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-transaction-element" class="section-name selfRef">Transaction Element</a>
+<a href="#section-5.6" class="section-number selfRef">5.6. </a><a href="#name-transaction-element" class="section-name selfRef">Transaction Element</a>
         </h3>
-<p id="section-5.3-1">A transaction element is associated with the type <code>id-evidence-element-transaction</code>. This is
+<p id="section-5.6-1">A transaction element is associated with the type <code>id-evidence-element-transaction</code>. This is
 an abstract element and does not relate to any state found in the Target Environment. Instead, it
-groups together claims that relate to the generation of the Evidence.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.3-2">For example, a Verifier can supply a <code>nonce</code> for the generation of Evidence. This
+groups together claims that relate to the generation of the Evidence.<a href="#section-5.6-1" class="pilcrow">¶</a></p>
+<p id="section-5.6-2">For example, a Verifier can supply a <code>nonce</code> for the generation of Evidence. This
 <code>nonce</code> is included in the Evidence to support
 the freshness of the Evidence. The <code>nonce</code> is not related to any portion of the Target Environment
-and the transaction element is used to gather those values into claims.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.3-3">A transaction element, if provided, <span class="bcp14">MUST</span> be included only once within the reported elements. If a
+and the transaction element is used to gather those values into claims.<a href="#section-5.6-2" class="pilcrow">¶</a></p>
+<p id="section-5.6-3">A transaction element, if provided, <span class="bcp14">MUST</span> be included only once within the reported elements. If a
 Verifier detects multiple elements of type <code>id-evidence-element-transaction</code>, it <span class="bcp14">MUST</span>
-reject the Evidence.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.3-4">The following table lists the claims for a transaction element defined
+reject the Evidence.<a href="#section-5.6-3" class="pilcrow">¶</a></p>
+<p id="section-5.6-4">The following table lists the claims for a transaction element defined
 within this specification. The "Reference" column refers to the specification where the semantics
-for the claim value can be found.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
+for the claim value can be found.<a href="#section-5.6-4" class="pilcrow">¶</a></p>
 <table class="center" id="table-4">
           <caption><a href="#table-4" class="selfRef">Table 4</a></caption>
 <thead>
@@ -2629,68 +2811,70 @@ for the claim value can be found.<a href="#section-5.3-4" class="pilcrow">¶</a>
           </tbody>
         </table>
 <div id="nonce">
-<section id="section-5.3.1">
+<section id="section-5.6.1">
           <h4 id="name-nonce">
-<a href="#section-5.3.1" class="section-number selfRef">5.3.1. </a><a href="#name-nonce" class="section-name selfRef">nonce</a>
+<a href="#section-5.6.1" class="section-number selfRef">5.6.1. </a><a href="#name-nonce" class="section-name selfRef">nonce</a>
           </h4>
-<p id="section-5.3.1-1">The claim <code>nonce</code> is used to provide "freshness" quality as to the generated Evidence. If a nonce is used, it <span class="bcp14">MUST</span> be generated by the Verifier and
+<p id="section-5.6.1-1">The claim <code>nonce</code> is used to provide "freshness" quality as to the generated Evidence. If a nonce is used, it <span class="bcp14">MUST</span> be generated by the Verifier and
 conveyed to the Attester, possibly through a Presenter. The Attester <span class="bcp14">MUST</span> include the nonce unchanged in the generated Evidence. The mechanism by which
-the nonce is conveyed to the Attester is outside the scope of this specification.<a href="#section-5.3.1-1" class="pilcrow">¶</a></p>
-<p id="section-5.3.1-2">This claim is similar to the "eat_nonce" as defined in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span>. According to that specification, this claim may be specified multiple times with
-different values. However, within the scope of this specification, the "nonce" value can be specified only once within a transaction.<a href="#section-5.3.1-2" class="pilcrow">¶</a></p>
+the nonce is conveyed to the Attester is outside the scope of this specification.<a href="#section-5.6.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.6.1-2">This claim is similar to the "eat_nonce" as defined in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span>. According to that specification, this claim may be specified multiple times with
+different values. However, within the scope of this specification, the "nonce" value can be specified only once within a transaction.<a href="#section-5.6.1-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="timestamp">
-<section id="section-5.3.2">
+<section id="section-5.6.2">
           <h4 id="name-timestamp">
-<a href="#section-5.3.2" class="section-number selfRef">5.3.2. </a><a href="#name-timestamp" class="section-name selfRef">timestamp</a>
+<a href="#section-5.6.2" class="section-number selfRef">5.6.2. </a><a href="#name-timestamp" class="section-name selfRef">timestamp</a>
           </h4>
-<p id="section-5.3.2-1">The time at which the Evidence was generated, according to the internal system clock of the Attesting Environment. This is similar to the
-"iat" claim in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span>.<a href="#section-5.3.2-1" class="pilcrow">¶</a></p>
-<p id="section-5.3.2-2">Note that security considerations should be taken relating to the evaluation of timestamps generated by HSMs. See <a href="#sec-cons-hsm-timestamps" class="auto internal xref">Section 9.6</a>.<a href="#section-5.3.2-2" class="pilcrow">¶</a></p>
+<p id="section-5.6.2-1">The time at which the Evidence was generated, according to the internal system clock of the Attesting Environment. This is similar to the
+"iat" claim in <span>[<a href="#RFC9711" class="cite xref">RFC9711</a>]</span>.<a href="#section-5.6.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.6.2-2">Note that security considerations should be taken relating to the evaluation of timestamps generated by HSMs. See <a href="#sec-cons-hsm-timestamps" class="auto internal xref">Section 9.8</a>.<a href="#section-5.6.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="ak-spki">
-<section id="section-5.3.3">
+<section id="section-5.6.3">
           <h4 id="name-ak-spki">
-<a href="#section-5.3.3" class="section-number selfRef">5.3.3. </a><a href="#name-ak-spki" class="section-name selfRef">ak-spki</a>
+<a href="#section-5.6.3" class="section-number selfRef">5.6.3. </a><a href="#name-ak-spki" class="section-name selfRef">ak-spki</a>
           </h4>
-<p id="section-5.3.3-1">This claim contains the Subject Public Key Information (SPKI) for the attestation key used to sign the Evidence. The claim value is of
-type <code>SubjectPublicKeyInfo</code>, as defined for X.509 certificates in <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>.<a href="#section-5.3.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.3.3-2">This transaction claim is used to bind the content of the Evidence with the key(s) used to sign that Evidence. The importance
-of this binding is discussed in <a href="#sec-verif-proc" class="auto internal xref">Section 6.4</a>.<a href="#section-5.3.3-2" class="pilcrow">¶</a></p>
-<p id="section-5.3.3-3">This claim can be reported multiple times. Each included claim <span class="bcp14">MUST</span> refer to a different attestation key. In other words, this claim
-should be repeated only if multiple attestation keys are used to sign the Evidence.<a href="#section-5.3.3-3" class="pilcrow">¶</a></p>
+<p id="section-5.6.3-1">This claim contains the Subject Public Key Information (SPKI) for the attestation key used to sign the Evidence. The claim value is of
+type <code>SubjectPublicKeyInfo</code>, as defined for X.509 certificates in <span>[<a href="#RFC5280" class="cite xref">RFC5280</a>]</span>.<a href="#section-5.6.3-1" class="pilcrow">¶</a></p>
+<p id="section-5.6.3-2">This transaction claim is used to bind the content of the Evidence with the key(s) used to sign that Evidence. The importance
+of this binding is discussed in <a href="#sec-verif-proc" class="auto internal xref">Section 6.4</a>.<a href="#section-5.6.3-2" class="pilcrow">¶</a></p>
+<p id="section-5.6.3-3">This claim <span class="bcp14">MUST</span> be reported exactly once for each <code>SignerInfo</code> (see <a href="#sec-cms-multiple-signers" class="auto internal xref">Section 5.2.3</a>). Each included claim <span class="bcp14">MUST</span> refer
+to a different attestation key.<a href="#section-5.6.3-3" class="pilcrow">¶</a></p>
+<p id="section-5.6.3-4">When the Attestation Key is not certified by an X.509 certificate (see <a href="#sec-cms-certificates" class="auto internal xref">Section 5.2.1</a>), this claim is the only means by which
+the SubjectPublicKeyInfo of the Attestation Key is carried in the Evidence.<a href="#section-5.6.3-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="sec-additional-claim-types">
-<section id="section-5.4">
+<section id="section-5.7">
         <h3 id="name-additional-element-and-clai">
-<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-additional-element-and-clai" class="section-name selfRef">Additional Element and Claim Types</a>
+<a href="#section-5.7" class="section-number selfRef">5.7. </a><a href="#name-additional-element-and-clai" class="section-name selfRef">Additional Element and Claim Types</a>
         </h3>
-<p id="section-5.4-1">It is expected that HSM vendors will register additional Element and Claim types by assigning OIDs from their own proprietary OID arcs to hold data describing additional proprietary key properties.<a href="#section-5.4-1" class="pilcrow">¶</a></p>
-<p id="section-5.4-2">When new element and claim types are used, documentation similar to the one produced in this specification <span class="bcp14">SHOULD</span> be distributed to
-explain the semantics of the claims and the frequency that values can be provided.<a href="#section-5.4-2" class="pilcrow">¶</a></p>
-<p id="section-5.4-3">See <a href="#sec-req-verification" class="auto internal xref">Section 6.3</a> and <a href="#sec-cons-verifier" class="auto internal xref">Section 9.1</a> for handling of unrecognized custom types.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
+<p id="section-5.7-1">It is expected that HSM vendors will register additional Element and Claim types by assigning OIDs from their own proprietary OID arcs to hold data describing additional proprietary key properties.<a href="#section-5.7-1" class="pilcrow">¶</a></p>
+<p id="section-5.7-2">When new element and claim types are used, documentation similar to the one produced in this specification <span class="bcp14">SHOULD</span> be distributed to
+explain the semantics of the claims and the frequency that values can be provided.<a href="#section-5.7-2" class="pilcrow">¶</a></p>
+<p id="section-5.7-3">See <a href="#sec-req-verification" class="auto internal xref">Section 6.3</a> and <a href="#sec-cons-verifier" class="auto internal xref">Section 9.1</a> for handling of unrecognized custom types.<a href="#section-5.7-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="encoding">
-<section id="section-5.5">
+<section id="section-5.8">
         <h3 id="name-encoding">
-<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-encoding" class="section-name selfRef">Encoding</a>
+<a href="#section-5.8" class="section-number selfRef">5.8. </a><a href="#name-encoding" class="section-name selfRef">Encoding</a>
         </h3>
-<p id="section-5.5-1">The structure <code>Evidence</code> is to be DER encoded <span>[<a href="#X690" class="cite xref">X690</a>]</span>.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
-<p id="section-5.5-2">If a textual representation is required, then the DER encoding <span class="bcp14">MAY</span> be subsequently encoded into Standard Base64 as defined in <span>[<a href="#RFC4648" class="cite xref">RFC4648</a>]</span>.<a href="#section-5.5-2" class="pilcrow">¶</a></p>
-<p id="section-5.5-3">PEM-like representations are also allowed where a MIME-compliant Base64 transformation of the DER encoding is used, provided that the
-header label is "EVIDENCE". For example:<a href="#section-5.5-3" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="section-5.5-4">
+<p id="section-5.8-1">The Evidence <code>ContentInfo</code>, including the <code>PkixEvidence</code> carried within it, is to be DER encoded <span>[<a href="#X690" class="cite xref">X690</a>]</span>.<a href="#section-5.8-1" class="pilcrow">¶</a></p>
+<p id="section-5.8-2">If a textual representation is required, then the DER encoding <span class="bcp14">MAY</span> be subsequently encoded into Standard Base64 as defined in <span>[<a href="#RFC4648" class="cite xref">RFC4648</a>]</span>.<a href="#section-5.8-2" class="pilcrow">¶</a></p>
+<p id="section-5.8-3">PEM-like representations are also allowed where a MIME-compliant Base64 transformation of the DER encoding is used, provided that the
+header label is "EVIDENCE". For example:<a href="#section-5.8-3" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5.8-4">
 <pre>
 -----BEGIN EVIDENCE-----
 (...)
 -----END EVIDENCE-----
-</pre><a href="#section-5.5-4" class="pilcrow">¶</a>
+</pre><a href="#section-5.8-4" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
@@ -2745,8 +2929,8 @@ specified as part of the request. This is to give control to the Presenter as to
 in the request.<a href="#section-6.2-2.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.2-3">The Attesting Environment collects the necessary information from the Target Environment and assembles the <code>TbsEvidence</code> structure.<a href="#section-6.2-3" class="pilcrow">¶</a></p>
-<p id="section-6.2-4">During the assembly of <code>TbsEvidence</code>, the Attesting Environment <span class="bcp14">MUST</span>:<a href="#section-6.2-4" class="pilcrow">¶</a></p>
+<p id="section-6.2-3">The Attesting Environment collects the necessary information from the Target Environment and assembles the <code>PkixEvidence</code> structure.<a href="#section-6.2-3" class="pilcrow">¶</a></p>
+<p id="section-6.2-4">During the assembly of <code>PkixEvidence</code>, the Attesting Environment <span class="bcp14">MUST</span>:<a href="#section-6.2-4" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-6.2-5.1">
             <p id="section-6.2-5.1.1">include the nonce (if present) provided by the Presenter to the transaction element using the claim <code>claim-transaction-nonce</code>; and,<a href="#section-6.2-5.1.1" class="pilcrow">¶</a></p>
@@ -2756,11 +2940,11 @@ in the request.<a href="#section-6.2-2.4.1" class="pilcrow">¶</a></p>
 Evidence.<a href="#section-6.2-5.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.2-6">For each selected attestation key, the Attesting Environment generates a signature over the DER encoding of the structure <code>TbsEvidence</code>.
-Each signature is captured in a structure of type <code>SignatureBlock</code>. Each signature block is augmented with the appropriate information
-identifying the attestation key used to generate the signature.<a href="#section-6.2-6" class="pilcrow">¶</a></p>
-<p id="section-6.2-7">Finally, the structure <code>Evidence</code> is assembled by combining the structures <code>TbsEvidence</code> and <code>SignatureBlock</code>. The Attesting Environment <span class="bcp14">MAY</span>
-add intermediate certificates required by the Verifier to ascertain the validity of the provided signatures.<a href="#section-6.2-7" class="pilcrow">¶</a></p>
+<p id="section-6.2-6">The DER encoding of <code>PkixEvidence</code> is placed in <code>encapContentInfo.eContent</code> of a <code>SignedData</code> with <code>eContentType</code> set to
+<code>id-ct-pkixEvidence</code>. For each selected attestation key, the Attesting Environment produces a <code>SignerInfo</code> according to Section 5.4 of
+<span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span> and the profile in <a href="#sec-cms-profile" class="auto internal xref">Section 5.2</a>, with a <code>sid</code> identifying the attestation key and the required signed attributes.<a href="#section-6.2-6" class="pilcrow">¶</a></p>
+<p id="section-6.2-7">Finally, the <code>SignedData</code> is wrapped in a <code>ContentInfo</code>. When the attestation keys are certified, the Attesting Environment includes
+the AK certificates in <code>SignedData.certificates</code>, and <span class="bcp14">MAY</span> add intermediate certificates required by the Verifier to ascertain the validity of the provided signatures.<a href="#section-6.2-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-req-verification">
@@ -2780,7 +2964,7 @@ selected elements are exposed to the Verifier.<a href="#section-6.3-4" class="pi
 <p id="section-6.3-5">A Presenter is expected not to disclose Evidence if it contains an element with a claim
 that was not requested of the Attester. This is to ensure that only the selected
 information is disclosed to the Verifier.<a href="#section-6.3-5" class="pilcrow">¶</a></p>
-<p id="section-6.3-6">Further privacy concerns are discussed in <a href="#sec-cons-privacy" class="auto internal xref">Section 9.3</a>.<a href="#section-6.3-6" class="pilcrow">¶</a></p>
+<p id="section-6.3-6">Further privacy concerns are discussed in <a href="#sec-cons-privacy" class="auto internal xref">Section 9.5</a>.<a href="#section-6.3-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-verif-proc">
@@ -2789,28 +2973,71 @@ information is disclosed to the Verifier.<a href="#section-6.3-5" class="pilcrow
 <a href="#section-6.4" class="section-number selfRef">6.4. </a><a href="#name-verification-procedures" class="section-name selfRef">Verification Procedures</a>
         </h3>
 <p id="section-6.4-1">This sub-section describes the considerations to be taken by the Verifier when handling Evidence generated under this specification.<a href="#section-6.4-1" class="pilcrow">¶</a></p>
-<p id="section-6.4-2">If <code>SignerIdentifier.certificate</code> is present, the signature <span class="bcp14">MUST</span> be validated with the subject public key of that end-entity X.509 certificate.
-If <code>SignerIdentifier.subjectPublicKeyInfo</code> is present, the signature <span class="bcp14">MUST</span> be validated with that public key.
-If <code>SignerIdentifier.keyId</code> is present, the Verifier <span class="bcp14">MUST</span> obtain the corresponding public key by some implementation-specific or out-of-band mechanism;
-if no such key can be obtained, the SignatureBlock <span class="bcp14">MUST</span> be treated as unverifiable and the Evidence <span class="bcp14">MUST</span> be rejected.
-The certificate-based mode remains the preferred form in PKIX deployments because it provides both the public key and an X.509 identity.<a href="#section-6.4-2" class="pilcrow">¶</a></p>
-<p id="section-6.4-3">Verifiers <span class="bcp14">MUST</span> ensure, prior to accepting the signature associated with an end-entity certificate, that:<a href="#section-6.4-3" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-6.4-4.1">
-            <p id="section-6.4-4.1.1">the certificate contains the <code>KeyUsage</code> (KU) extension with the <code>digitalSignature</code> bit set; and,<a href="#section-6.4-4.1.1" class="pilcrow">¶</a></p>
+<p id="section-6.4-2">The Verifier <span class="bcp14">MUST</span> validate the received <code>ContentInfo</code> against the profile in <a href="#sec-cms-profile" class="auto internal xref">Section 5.2</a>, including DER encoding,
+the outer and encapsulated content types, the presence of <code>eContent</code>, the permitted certificate choices, the version fields,
+and the presence of at least one <code>SignerInfo</code>. Evidence that does not conform to the profile <span class="bcp14">MUST</span> be rejected.<a href="#section-6.4-2" class="pilcrow">¶</a></p>
+<p id="section-6.4-3">For each <code>SignerInfo</code> it evaluates, the Verifier <span class="bcp14">MUST</span>:<a href="#section-6.4-3" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="normal type-1" id="section-6.4-4">
+<li id="section-6.4-4.1">
+            <p id="section-6.4-4.1.1">Check that <code>signedAttrs</code> contains exactly one <code>content-type</code> attribute with the value <code>id-ct-pkixEvidence</code>,
+and exactly one <code>message-digest</code> attribute whose value matches the digest of the <code>eContent</code> octets, computed using
+the <code>SignerInfo</code>'s <code>digestAlgorithm</code>.<a href="#section-6.4-4.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-6.4-4.2">
-            <p id="section-6.4-4.2.1">the certificate contains the <code>Extended Key Usage</code> (EKU) extension that includes the <code>id-kp-attestationKey</code> usage.<a href="#section-6.4-4.2.1" class="pilcrow">¶</a></p>
+          <li id="section-6.4-4.2">
+            <p id="section-6.4-4.2.1">Obtain the public key of the Attestation Key:<a href="#section-6.4-4.2.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.4-4.2.2.1">
+                <p id="section-6.4-4.2.2.1.1">If <code>sid</code> identifies a certificate included in <code>SignedData.certificates</code>, use the subject public key of that certificate.
+If a <code>signing-certificate-v2</code> attribute is present, the Verifier <span class="bcp14">MUST</span> check it according to <span>[<a href="#RFC5035" class="cite xref">RFC5035</a>]</span>.<a href="#section-6.4-4.2.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-6.4-4.2.2.2">
+                <p id="section-6.4-4.2.2.2.1">Otherwise, <code>sid</code> is a <code>subjectKeyIdentifier</code> and the Verifier <span class="bcp14">MUST</span> obtain the corresponding public key by some
+implementation-specific or out-of-band mechanism. A public key carried in an <code>ak-spki</code> claim <span class="bcp14">MAY</span> be used to verify the
+signature, but a public key included in the Evidence cannot establish its own trustworthiness: the Verifier <span class="bcp14">MUST</span>
+establish trust in that key by other means, such as a trust anchor configured as a raw public key.
+If no trusted key can be obtained, the <code>SignerInfo</code> fails verification.<a href="#section-6.4-4.2.2.2.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
+</li>
+          <li id="section-6.4-4.3">
+            <p id="section-6.4-4.3.1">Verify the signature over the DER-encoded signed attributes, as described in Section 5.6 of <span>[<a href="#RFC5652" class="cite xref">RFC5652</a>]</span>.<a href="#section-6.4-4.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li id="section-6.4-4.4">
+            <p id="section-6.4-4.4.1">When a certificate is used, ensure that:<a href="#section-6.4-4.4.1" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.4-4.4.2.1">
+                <p id="section-6.4-4.4.2.1.1">the certificate contains the <code>KeyUsage</code> (KU) extension with the <code>digitalSignature</code> bit set;<a href="#section-6.4-4.4.2.1.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-6.4-4.4.2.2">
+                <p id="section-6.4-4.4.2.2.1">the certificate contains the <code>Extended Key Usage</code> (EKU) extension that includes the <code>id-kp-attestationKey</code> usage; and,<a href="#section-6.4-4.4.2.2.1" class="pilcrow">¶</a></p>
+</li>
+              <li class="normal" id="section-6.4-4.4.2.3">
+                <p id="section-6.4-4.4.2.3.1">a certification path can be validated from the certificate to a trust anchor, using <code>SignedData.certificates</code>
+to build the path as needed.<a href="#section-6.4-4.4.2.3.1" class="pilcrow">¶</a></p>
+</li>
+            </ul>
+</li>
+        </ol>
+<p id="section-6.4-5">The certificate-based mode remains the preferred form in PKIX deployments because it provides both the public key and an X.509 identity.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
+<p id="section-6.4-6">A Verifier <span class="bcp14">MUST</span> check every <code>SignerInfo</code> in the Evidence according to the steps above, and <span class="bcp14">MUST</span> reject the
+Evidence if any <code>SignerInfo</code> fails verification.<a href="#section-6.4-6" class="pilcrow">¶</a></p>
+<p id="section-6.4-7">All <code>SignerInfo</code> values <span class="bcp14">MUST</span> belong to the same Attester. When the Attestation Keys are certified, a Verifier <span class="bcp14">MUST</span> reject
+Evidence whose signing certificates do not all represent the same Attester identity as described in <a href="#sec-cms-multiple-signers" class="auto internal xref">Section 5.2.3</a>.
+When they are not certified, the Verifier <span class="bcp14">SHOULD</span> establish that the Attestation Keys belong to the same Attester by the same
+out-of-band means it uses to establish trust in those keys, and <span class="bcp14">SHOULD</span> reject the Evidence if it cannot.<a href="#section-6.4-7" class="pilcrow">¶</a></p>
+<p id="section-6.4-8">The Verifier <span class="bcp14">MUST</span> check the <code>transaction.ak-spki</code> claims against the <code>SignerInfo</code> values, and <span class="bcp14">MUST</span> reject the Evidence as
+malformed if any of the following is true:<a href="#section-6.4-8" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-6.4-9.1">
+            <p id="section-6.4-9.1.1">the SubjectPublicKeyInfo of the Attestation Key of a <code>SignerInfo</code> does not match an <code>ak-spki</code> value; or,<a href="#section-6.4-9.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-6.4-9.2">
+            <p id="section-6.4-9.2.1">the Evidence contains more <code>ak-spki</code> claims than <code>SignerInfo</code> values. This indicates that a <code>SignerInfo</code> has been removed.<a href="#section-6.4-9.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-6.4-5">Verifiers <span class="bcp14">MAY</span> also use <code>Evidence.intermediateCertificates</code> to build a certification path from the end-entity
-certificate to a trust anchor.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
-<p id="section-6.4-6">Each <code>SignatureBlock</code> is evaluated independently. A Verifier <span class="bcp14">MUST</span> successfully validate at least one <code>SignatureBlock</code> using an
-algorithm and certification path acceptable under its appraisal policy. A Verifier <span class="bcp14">MAY</span> validate additional <code>SignatureBlock</code> values
-when it supports their algorithms. The presence of a signature made with an algorithm that is unsupported or unacceptable to the Verifier
-does not make an otherwise acceptable signature invalid. A Verifier <span class="bcp14">MUST</span> reject Evidence when multiple signing certificates do not
-represent the same Attester identity as described above.<a href="#section-6.4-6" class="pilcrow">¶</a></p>
-<p id="section-6.4-7">If any <code>transaction.ak-spki</code> claims are present, the Verifier <span class="bcp14">SHOULD</span> verify that each <code>SignerIdentifier</code>'s SubjectPublicKeyInfo (or the SPKI of its <code>certificate</code>) matches at least one <code>ak-spki</code> value. Each such claim is authoritative only when it is backed by a successfully verified SignatureBlock using the corresponding attestation key. An <code>ak-spki</code> claim that is not matched by a valid signature block <span class="bcp14">MUST NOT</span> by itself be treated as proof that the corresponding key was used to sign the Evidence.<a href="#section-6.4-7" class="pilcrow">¶</a></p>
+<p id="section-6.4-10">Countersignatures, if present, are processed according to Verifier policy as described in <a href="#sec-cms-countersignatures" class="auto internal xref">Section 5.2.4</a>.<a href="#section-6.4-10" class="pilcrow">¶</a></p>
+<p id="section-6.4-11">The Verifier <span class="bcp14">MUST</span> then parse <code>eContent</code> as exactly one DER-encoded <code>PkixEvidence</code> and process the elements and claims
+as described in <a href="#sec-data-model" class="auto internal xref">Section 5</a>.<a href="#section-6.4-11" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2822,8 +3049,6 @@ represent the same Attester identity as described above.<a href="#section-6.4-6"
       </h2>
 <div class="breakable lang-asn.1 sourcecode" id="section-7-1">
 <pre>
-&lt;CODE STARTS&gt;
-
 PKIX-Evidence-2025
       { iso(1) identified-organization(3) dod(6) internet(1)
         security(5) mechanisms(5) pkix(7) id-mod(0)
@@ -2835,17 +3060,16 @@ BEGIN
 EXPORTS ALL ;
 
 IMPORTS
-  AlgorithmIdentifier{}, SIGNATURE-ALGORITHM
-    FROM AlgorithmInformation-2009 -- in [RFC5912]
-  { iso(1) identified-organization(3) dod(6) internet(1)
-    security(5)mechanisms(5) pkix(7) id-mod(0)
-    id-mod-algorithmInformation-02(58) }
-
-  Certificate, SubjectPublicKeyInfo
+  SubjectPublicKeyInfo
     FROM PKIX1Explicit-2009 -- in [RFC5912]
   { iso(1) identified-organization(3) dod(6) internet(1)
     security(5) mechanisms(5) pkix(7) id-mod(0)
     id-mod-pkix1-explicit-02(51) }
+
+  CONTENT-TYPE
+    FROM CryptographicMessageSyntax-2010 -- in [RFC6268]
+  { iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+    smime(16) modules(0) id-mod-cms-2009(58) }
 ;
 
 -- OID Arc
@@ -2860,36 +3084,24 @@ id-kp-attestationKey OBJECT IDENTIFIER ::= { id-kp TBDMOD2 }
 
 -- Evidence --
 
-Evidence ::= SEQUENCE {
-    tbs  TbsEvidence,
-    signatures  SEQUENCE SIZE (1..MAX) OF SignatureBlock,
-    intermediateCertificates  [0] SEQUENCE OF Certificate OPTIONAL
-                                  -- As defined in RFC 5912
-}
+-- Evidence is a CMS ContentInfo with contentType id-signedData
+-- whose SignedData encapsulates a PkixEvidence. The CMS structures
+-- are used as defined in [RFC5652]; the profile of their fields is
+-- specified in the text of this document.
 
-SignatureBlock ::= SEQUENCE {
-    sid SignerIdentifier,
-    signatureAlgorithm AlgorithmIdentifier
-        { SIGNATURE-ALGORITHM, { ... } },
-    signatureValue OCTET STRING
-}
+id-ct-pkixEvidence OBJECT IDENTIFIER ::= {
+    iso(1) member-body(2) us(840) rsadsi(113549) pkcs(1) pkcs-9(9)
+    smime(16) ct(1) TBD }
 
-SignerIdentifier ::= SEQUENCE {
-    keyId [0] EXPLICIT OCTET STRING OPTIONAL,
-    subjectPublicKeyInfo [1] EXPLICIT
-        SubjectPublicKeyInfo OPTIONAL,
-        -- As defined in RFC 5912
-    certificate [2] EXPLICIT Certificate OPTIONAL
-      -- As defined in RFC 5912
-} (
-    WITH COMPONENTS { ..., keyId PRESENT}
-    | WITH COMPONENTS { ..., subjectPublicKeyInfo PRESENT }
-    | WITH COMPONENTS { ...,certificate PRESENT } )
+ct-pkixEvidence CONTENT-TYPE ::= {
+    TYPE PkixEvidence IDENTIFIED BY id-ct-pkixEvidence }
 
-TbsEvidence ::= SEQUENCE {
-    version INTEGER,
-    reportedElements SEQUENCE SIZE (1..MAX) OF ReportedElement
-}
+-- ct-pkixEvidence is added to the ContentSet of [RFC6268]
+ContentSet CONTENT-TYPE ::= { ct-pkixEvidence, ... }
+
+PkixEvidence ::= SEQUENCE {
+    version           INTEGER (1),
+    reportedElements  SEQUENCE SIZE (1..MAX) OF ReportedElement }
 
 ReportedElement ::= SEQUENCE {
     elementType         OBJECT IDENTIFIER,
@@ -3215,9 +3427,6 @@ claim-key-device-bound CLAIM ::= {
 }
 
 END
-
-&lt;CODE ENDS&gt;
-
 </pre><a href="#section-7-1" class="pilcrow">¶</a>
 </div>
 </section>
@@ -3250,6 +3459,22 @@ details:<a href="#section-8-4" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-8-5.4">
           <p id="section-8-5.4.1">Reference: RFCthis<a href="#section-8-5.4.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
+<p id="section-8-6">IANA is requested to assign an object identifier for the content type <code>id-ct-pkixEvidence</code> (TBD)
+in the "SMI Security for S/MIME CMS Content Type" registry (1.2.840.113549.1.9.16.1) with the following details:<a href="#section-8-6" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-8-7.1">
+          <p id="section-8-7.1.1">Decimal: TBD<a href="#section-8-7.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-8-7.2">
+          <p id="section-8-7.2.1">Description: id-ct-pkixEvidence<a href="#section-8-7.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-8-7.3">
+          <p id="section-8-7.3.1">Prototyping value: prototype implementations may use <code>1.3.6.1.4.1.32473.100.9998</code>, which is on the documentation arc reserved in RFC5612.<a href="#section-8-7.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-8-7.4">
+          <p id="section-8-7.4.1">Reference: RFCthis<a href="#section-8-7.4.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
@@ -3298,79 +3523,102 @@ produced by a different HSM -- implementers <span class="bcp14">SHOULD</span> op
 data that does not match the expected format, instead of attempting to be flexible.<a href="#section-9.2-1" class="pilcrow">¶</a></p>
 <p id="section-9.2-2">In particular, the Attesting Environment <span class="bcp14">SHOULD</span> generate Evidence from scratch. The Attesting Environment <span class="bcp14">MUST</span> generate Evidence
 only from information and measurements that are directly observable by it.<a href="#section-9.2-2" class="pilcrow">¶</a></p>
+<p id="section-9.2-3">The CMS profile in <a href="#sec-cms-profile" class="auto internal xref">Section 5.2</a> is deliberately narrow so that generators can implement
+the minimal subset of CMS that it requires, without the need for a general-purpose CMS library,
+while Verifiers outside of an HSM boundary can use existing CMS implementations. Verifiers
+running within an HSM boundary <span class="bcp14">SHOULD</span> reject any CMS structure that falls outside this profile.<a href="#section-9.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="drift-from-cms">
+<section id="section-9.3">
+        <h3 id="name-drift-from-cms">
+<a href="#section-9.3" class="section-number selfRef">9.3. </a><a href="#name-drift-from-cms" class="section-name selfRef">Drift from CMS</a>
+        </h3>
+<p id="section-9.3-1">The deliberately narrow and static CMS profile does present a security risk in that it will not allow for future security updates to CMS that fix vulnerabilities identified in the CMS specification. This is a deliberate choice that prioritizes interoperability over this aspect of security. The use case that motivates this decision is when a key is exported from one HSM to another and the exporting HSM requires attestation of the key-wrapping-key that it is exporting for. Consider a situation where an HSM is reaching end-of-life and production keys need to be extracted from it, if this HSM is not able to parse the key attestation of the newer HSM for which it is exporting, then the keys will become locked into that hardware, presenting an unacceptable risk to availability of those keys.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
+<p id="section-9.3-2">Implementations are free to add new security-enhancing CMS features provided that they are backwards-compatible in the sense that they will be ignored by a legacy parser.<a href="#section-9.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-cons-cross-protocol">
+<section id="section-9.4">
+        <h3 id="name-cross-protocol-attacks">
+<a href="#section-9.4" class="section-number selfRef">9.4. </a><a href="#name-cross-protocol-attacks" class="section-name selfRef">Cross-Protocol Attacks</a>
+        </h3>
+<p id="section-9.4-1">One of the primary purposes of an Attestation Key is to be a key that will only be used to sign Evidence and will never sign arbitrary content that could be made to look like Evidence. This is asserted by the CA via the <code>id-kp-attestationKey</code> EKU in the AK certificate.<a href="#section-9.4-1" class="pilcrow">¶</a></p>
+<p id="section-9.4-2">Therefore, when the AK is carried in a certificate, Verifiers <span class="bcp14">MUST</span> check for this EKU as described in <a href="#sec-verif-proc" class="auto internal xref">Section 6.4</a>. Additionally, an AK carrying this EKU that also signs
+arbitrary CMS <code>SignedData</code> is a security risk and should be flagged as a vulnerability to the operator or device manufacturer.<a href="#section-9.4-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-cons-privacy">
-<section id="section-9.3">
+<section id="section-9.5">
         <h3 id="name-privacy-and-evidence-encryp">
-<a href="#section-9.3" class="section-number selfRef">9.3. </a><a href="#name-privacy-and-evidence-encryp" class="section-name selfRef">Privacy and Evidence Encryption</a>
+<a href="#section-9.5" class="section-number selfRef">9.5. </a><a href="#name-privacy-and-evidence-encryp" class="section-name selfRef">Privacy and Evidence Encryption</a>
         </h3>
-<p id="section-9.3-1">Some HSMs have the capacity of supporting cryptographic keys controlled by separate entities referred to as "tenants", and when the HSM is used in that mode
-it is referred to as a multi-tenant configuration.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
-<p id="section-9.3-2">For example, an enterprise-grade HSM in a large multi-tenant cloud service could host TLS keys fronting multiple unrelated web domains. Providing Evidence for
+<p id="section-9.5-1">Some HSMs have the capacity of supporting cryptographic keys controlled by separate entities referred to as "tenants", and when the HSM is used in that mode
+it is referred to as a multi-tenant configuration.<a href="#section-9.5-1" class="pilcrow">¶</a></p>
+<p id="section-9.5-2">For example, an enterprise-grade HSM in a large multi-tenant cloud service could host TLS keys fronting multiple unrelated web domains. Providing Evidence for
 claims of any one of the keys would involve a Presenter that could potentially access any of the hosted keys.
-In such a case, privacy violations could occur if the Presenter was to disclose information that does not relate to the subject key.<a href="#section-9.3-2" class="pilcrow">¶</a></p>
-<p id="section-9.3-3">Implementers <span class="bcp14">SHOULD</span> avoid over-disclosure of information by authenticating and authorizing the entity that initiates Evidence generation and by including only
+In such a case, privacy violations could occur if the Presenter was to disclose information that does not relate to the subject key.<a href="#section-9.5-2" class="pilcrow">¶</a></p>
+<p id="section-9.5-3">Implementers <span class="bcp14">SHOULD</span> avoid over-disclosure of information by authenticating and authorizing the entity that initiates Evidence generation and by including only
 keys and portions of the Target Environment that this entity is authorized to access. The interface for selecting the elements and claims included in Evidence
-is outside the scope of this specification.<a href="#section-9.3-3" class="pilcrow">¶</a></p>
-<p id="section-9.3-4">A Presenter <span class="bcp14">SHOULD</span> review Evidence before disclosure and <span class="bcp14">SHOULD NOT</span> disclose Evidence containing information that the intended Verifier is not authorized to receive.
-This specification does not provide Evidence encryption; deployments that require confidentiality <span class="bcp14">MUST</span> use an appropriate conveyance protocol or object-security mechanism.<a href="#section-9.3-4" class="pilcrow">¶</a></p>
-<p id="section-9.3-5"><span>[<a href="#I-D.ounsworth-rats-privacy-framework" class="cite xref">I-D.ounsworth-rats-privacy-framework</a>]</span> presents a framework for identifying points in an Evidence conveyance protocol where designers and implementers need to be conscious of privacy concerns.
+is outside the scope of this specification.<a href="#section-9.5-3" class="pilcrow">¶</a></p>
+<p id="section-9.5-4">A Presenter <span class="bcp14">SHOULD</span> review Evidence before disclosure and <span class="bcp14">SHOULD NOT</span> disclose Evidence containing information that the intended Verifier is not authorized to receive.
+This specification does not provide Evidence encryption; deployments that require confidentiality <span class="bcp14">MUST</span> use an appropriate conveyance protocol or object-security mechanism.<a href="#section-9.5-4" class="pilcrow">¶</a></p>
+<p id="section-9.5-5"><span>[<a href="#I-D.ounsworth-rats-privacy-framework" class="cite xref">I-D.ounsworth-rats-privacy-framework</a>]</span> presents a framework for identifying points in an Evidence conveyance protocol where designers and implementers need to be conscious of privacy concerns.
 For the Evidence mechanism specified in this document, the primary privacy concern has to do with authenticating the Presenter against the HSM's local policies, and only releasing claims that they are authorized to view.
-The means by which a Presenter requests the generation of Evidence is not covered by this specification and is left to the implementers.<a href="#section-9.3-5" class="pilcrow">¶</a></p>
-<p id="section-9.3-6">Additionally, <span>[<a href="#I-D.ounsworth-rats-privacy-framework" class="cite xref">I-D.ounsworth-rats-privacy-framework</a>]</span> calls for object-level evidence encryption (instead of relying solely on transport encryption), and corresponding validation
+The means by which a Presenter requests the generation of Evidence is not covered by this specification and is left to the implementers.<a href="#section-9.5-5" class="pilcrow">¶</a></p>
+<p id="section-9.5-6">Additionally, <span>[<a href="#I-D.ounsworth-rats-privacy-framework" class="cite xref">I-D.ounsworth-rats-privacy-framework</a>]</span> calls for object-level evidence encryption (instead of relying solely on transport encryption), and corresponding validation
 of the provided Verifier encryption certificate against local policies. Such a mechanism is left out-of-scope in this specification since it is largely independent of the Evidence
 formatting structures defined in this specification. Implementers are welcome to wrap the structures defined here in such an encryption layer either within the HSM or externally to the HSM
-at an entity such as the Presenter.<a href="#section-9.3-6" class="pilcrow">¶</a></p>
+at an entity such as the Presenter.<a href="#section-9.5-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-cons-auth-the-presenter">
-<section id="section-9.4">
+<section id="section-9.6">
         <h3 id="name-authenticating-and-authoriz">
-<a href="#section-9.4" class="section-number selfRef">9.4. </a><a href="#name-authenticating-and-authoriz" class="section-name selfRef">Authenticating and Authorizing the Presenter</a>
+<a href="#section-9.6" class="section-number selfRef">9.6. </a><a href="#name-authenticating-and-authoriz" class="section-name selfRef">Authenticating and Authorizing the Presenter</a>
         </h3>
-<p id="section-9.4-1">The Presenter represents a privileged role because it can learn about the existence of user keys and their protection properties, as well as details of the platform.
-It can also decide whether to disclose generated Evidence to a Verifier.<a href="#section-9.4-1" class="pilcrow">¶</a></p>
-<p id="section-9.4-2">For personal cryptographic tokens it might be appropriate for the local Evidence-generation interface to be unauthenticated. For enterprise and cloud-services grade HSMs,
+<p id="section-9.6-1">The Presenter represents a privileged role because it can learn about the existence of user keys and their protection properties, as well as details of the platform.
+It can also decide whether to disclose generated Evidence to a Verifier.<a href="#section-9.6-1" class="pilcrow">¶</a></p>
+<p id="section-9.6-2">For personal cryptographic tokens it might be appropriate for the local Evidence-generation interface to be unauthenticated. For enterprise and cloud-services grade HSMs,
 the entity invoking that interface <span class="bcp14">SHOULD</span> be authenticated using the HSM's native authentication mechanism. The details of this interface are HSM-specific and outside the
-scope of this specification.<a href="#section-9.4-2" class="pilcrow">¶</a></p>
-<p id="section-9.4-3">The HSM <span class="bcp14">MUST</span> enforce its native access controls when generating Evidence. An authenticated application <span class="bcp14">SHOULD</span> be allowed to obtain Evidence only for user keys that it
+scope of this specification.<a href="#section-9.6-2" class="pilcrow">¶</a></p>
+<p id="section-9.6-3">The HSM <span class="bcp14">MUST</span> enforce its native access controls when generating Evidence. An authenticated application <span class="bcp14">SHOULD</span> be allowed to obtain Evidence only for user keys that it
 is authorized to access. An administrative application that obtains Evidence for keys it is not allowed to use <span class="bcp14">MUST</span> have a distinct permission and <span class="bcp14">MUST</span> be limited to keys
-for which it has administrative visibility.<a href="#section-9.4-3" class="pilcrow">¶</a></p>
+for which it has administrative visibility.<a href="#section-9.6-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="proof-of-possession-of-user-keys">
-<section id="section-9.5">
+<section id="section-9.7">
         <h3 id="name-proof-of-possession-of-user">
-<a href="#section-9.5" class="section-number selfRef">9.5. </a><a href="#name-proof-of-possession-of-user" class="section-name selfRef">Proof-of-Possession of User Keys</a>
+<a href="#section-9.7" class="section-number selfRef">9.7. </a><a href="#name-proof-of-possession-of-user" class="section-name selfRef">Proof-of-Possession of User Keys</a>
         </h3>
-<p id="section-9.5-1">With asymmetric keys within a Public Key Infrastructure (PKI) it is common to require a key holder to prove that they are in control of the private key by using it. This is
+<p id="section-9.7-1">With asymmetric keys within a Public Key Infrastructure (PKI) it is common to require a key holder to prove that they are in control of the private key by using it. This is
 called "proof-of-possession (PoP)". This specification intentionally does not provide a mechanism for PoP of user keys and relies on the Presenter, Verifier, and Relying Party
-trusting the Attester to correctly report the cryptographic keys that it is holding.<a href="#section-9.5-1" class="pilcrow">¶</a></p>
-<p id="section-9.5-2">It would be trivial to add a PoP Key claim that uses the attested user key to sign over, for example, the Transaction Element. However, this approach leads to undesired consequences, as explained
-below.<a href="#section-9.5-2" class="pilcrow">¶</a></p>
-<p id="section-9.5-3">First, a user key intended for TLS, as an example, <span class="bcp14">SHOULD</span> only be used with the TLS protocol. Introducing a signature oracle whereby the TLS application key is used to sign Evidence could lead to cross-protocol attacks.
-In this example, an attacker could submit a "nonce" value which is in fact not random but is crafted in such a way as to appear as a valid message in some other protocol context or exploit some other weakness in the signature algorithm.<a href="#section-9.5-3" class="pilcrow">¶</a></p>
-<p id="section-9.5-4">Second, the Presenter that initiates Evidence generation may have permission to list the relevant application keys but not permission to use them,
-as in the case where the Presenter is an administrative UI displaying HSM status information to a system's administrator or auditor.<a href="#section-9.5-4" class="pilcrow">¶</a></p>
-<p id="section-9.5-5">Requiring the Attesting Environment to use the reported application keys to generate Evidence could, in some architectures, require the Attesting Environment to
+trusting the Attester to correctly report the cryptographic keys that it is holding.<a href="#section-9.7-1" class="pilcrow">¶</a></p>
+<p id="section-9.7-2">It would be trivial to add a PoP Key claim that uses the attested user key to sign over, for example, the Transaction Element. However, this approach leads to undesired consequences, as explained
+below.<a href="#section-9.7-2" class="pilcrow">¶</a></p>
+<p id="section-9.7-3">First, a user key intended for TLS, as an example, <span class="bcp14">SHOULD</span> only be used with the TLS protocol. Introducing a signature oracle whereby the TLS application key is used to sign Evidence could lead to cross-protocol attacks.
+In this example, an attacker could submit a "nonce" value which is in fact not random but is crafted in such a way as to appear as a valid message in some other protocol context or exploit some other weakness in the signature algorithm.<a href="#section-9.7-3" class="pilcrow">¶</a></p>
+<p id="section-9.7-4">Second, the Presenter that initiates Evidence generation may have permission to list the relevant application keys but not permission to use them,
+as in the case where the Presenter is an administrative UI displaying HSM status information to a system's administrator or auditor.<a href="#section-9.7-4" class="pilcrow">¶</a></p>
+<p id="section-9.7-5">Requiring the Attesting Environment to use the reported application keys to generate Evidence could, in some architectures, require the Attesting Environment to
 resolve complex access control logic and handle complex error conditions, which violates the "simple to implement" design principle outlined in <a href="#sec-cons-simple" class="auto internal xref">Section 9.2</a>.
-More discussion on authenticating the Presenter can be found in <a href="#sec-cons-auth-the-presenter" class="auto internal xref">Section 9.4</a>.<a href="#section-9.5-5" class="pilcrow">¶</a></p>
+More discussion on authenticating the Presenter can be found in <a href="#sec-cons-auth-the-presenter" class="auto internal xref">Section 9.6</a>.<a href="#section-9.7-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="sec-cons-hsm-timestamps">
-<section id="section-9.6">
+<section id="section-9.8">
         <h3 id="name-timestamps-and-hsms">
-<a href="#section-9.6" class="section-number selfRef">9.6. </a><a href="#name-timestamps-and-hsms" class="section-name selfRef">Timestamps and HSMs</a>
+<a href="#section-9.8" class="section-number selfRef">9.8. </a><a href="#name-timestamps-and-hsms" class="section-name selfRef">Timestamps and HSMs</a>
         </h3>
-<p id="section-9.6-1">It is common for HSMs to have an inaccurate system clock. Most clocks have a natural drift and must be corrected periodically. HSMs, like any other devices,
-are subject to these issues.<a href="#section-9.6-1" class="pilcrow">¶</a></p>
-<p id="section-9.6-2">There are many situations where HSMs cannot naturally correct their internal system clocks. For example, consider an HSM hosting a trust anchor and usually kept offline
-and booted up infrequently in a network without a reliable time management service. Another example is a smart card which boots up only when held against an NFC reader.<a href="#section-9.6-2" class="pilcrow">¶</a></p>
-<p id="section-9.6-3">When a timestamp generated from an HSM is evaluated, the expected behavior of the system clock <span class="bcp14">SHOULD</span> be considered.<a href="#section-9.6-3" class="pilcrow">¶</a></p>
-<p id="section-9.6-4">More specifically, the timestamp <span class="bcp14">SHOULD NOT</span> be relied on for establishing the freshness of the Evidence generated by an HSM. Instead, Verifiers <span class="bcp14">SHOULD</span> rely on other provisions
-such as the "nonce" claim of the "transaction" element, introduced in this specification.<a href="#section-9.6-4" class="pilcrow">¶</a></p>
-<p id="section-9.6-5">Furthermore, the internal system clock of HSMs <span class="bcp14">SHOULD NOT</span> be relied on to enforce expiration policies.<a href="#section-9.6-5" class="pilcrow">¶</a></p>
+<p id="section-9.8-1">It is common for HSMs to have an inaccurate system clock. Most clocks have a natural drift and must be corrected periodically. HSMs, like any other devices,
+are subject to these issues.<a href="#section-9.8-1" class="pilcrow">¶</a></p>
+<p id="section-9.8-2">There are many situations where HSMs cannot naturally correct their internal system clocks. For example, consider an HSM hosting a trust anchor and usually kept offline
+and booted up infrequently in a network without a reliable time management service. Another example is a smart card which boots up only when held against an NFC reader.<a href="#section-9.8-2" class="pilcrow">¶</a></p>
+<p id="section-9.8-3">When a timestamp generated from an HSM is evaluated, the expected behavior of the system clock <span class="bcp14">SHOULD</span> be considered.<a href="#section-9.8-3" class="pilcrow">¶</a></p>
+<p id="section-9.8-4">More specifically, the timestamp <span class="bcp14">SHOULD NOT</span> be relied on for establishing the freshness of the Evidence generated by an HSM. Instead, Verifiers <span class="bcp14">SHOULD</span> rely on other provisions
+such as the "nonce" claim of the "transaction" element, introduced in this specification.<a href="#section-9.8-4" class="pilcrow">¶</a></p>
+<p id="section-9.8-5">Furthermore, the internal system clock of HSMs <span class="bcp14">SHOULD NOT</span> be relied on to enforce expiration policies.<a href="#section-9.8-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -3394,9 +3642,25 @@ such as the "nonce" claim of the "transaction" element, introduced in this speci
         <dd>
 <span class="refAuthor">Josefsson, S.</span>, <span class="refTitle">"The Base16, Base32, and Base64 Data Encodings"</span>, <span class="seriesInfo">RFC 4648</span>, <span class="seriesInfo">DOI 10.17487/RFC4648</span>, <time datetime="2006-10" class="refDate">October 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4648">https://www.rfc-editor.org/rfc/rfc4648</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC5035">[RFC5035]</dt>
+        <dd>
+<span class="refAuthor">Schaad, J.</span>, <span class="refTitle">"Enhanced Security Services (ESS) Update: Adding CertID Algorithm Agility"</span>, <span class="seriesInfo">RFC 5035</span>, <span class="seriesInfo">DOI 10.17487/RFC5035</span>, <time datetime="2007-08" class="refDate">August 2007</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5035">https://www.rfc-editor.org/rfc/rfc5035</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC5280">[RFC5280]</dt>
         <dd>
 <span class="refAuthor">Cooper, D.</span>, <span class="refAuthor">Santesson, S.</span>, <span class="refAuthor">Farrell, S.</span>, <span class="refAuthor">Boeyen, S.</span>, <span class="refAuthor">Housley, R.</span>, and <span class="refAuthor">W. Polk</span>, <span class="refTitle">"Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile"</span>, <span class="seriesInfo">RFC 5280</span>, <span class="seriesInfo">DOI 10.17487/RFC5280</span>, <time datetime="2008-05" class="refDate">May 2008</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5280">https://www.rfc-editor.org/rfc/rfc5280</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5652">[RFC5652]</dt>
+        <dd>
+<span class="refAuthor">Housley, R.</span>, <span class="refTitle">"Cryptographic Message Syntax (CMS)"</span>, <span class="seriesInfo">STD 70</span>, <span class="seriesInfo">RFC 5652</span>, <span class="seriesInfo">DOI 10.17487/RFC5652</span>, <time datetime="2009-09" class="refDate">September 2009</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5652">https://www.rfc-editor.org/rfc/rfc5652</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5912">[RFC5912]</dt>
+        <dd>
+<span class="refAuthor">Hoffman, P.</span> and <span class="refAuthor">J. Schaad</span>, <span class="refTitle">"New ASN.1 Modules for the Public Key Infrastructure Using X.509 (PKIX)"</span>, <span class="seriesInfo">RFC 5912</span>, <span class="seriesInfo">DOI 10.17487/RFC5912</span>, <time datetime="2010-06" class="refDate">June 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5912">https://www.rfc-editor.org/rfc/rfc5912</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6268">[RFC6268]</dt>
+        <dd>
+<span class="refAuthor">Schaad, J.</span> and <span class="refAuthor">S. Turner</span>, <span class="refTitle">"Additional New ASN.1 Modules for the Cryptographic Message Syntax (CMS) and the Public Key Infrastructure Using X.509 (PKIX)"</span>, <span class="seriesInfo">RFC 6268</span>, <span class="seriesInfo">DOI 10.17487/RFC6268</span>, <time datetime="2011-07" class="refDate">July 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6268">https://www.rfc-editor.org/rfc/rfc6268</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
         <dd>
@@ -3461,7 +3725,7 @@ such as the "nonce" claim of the "transaction" element, introduced in this speci
 <dd class="break"></dd>
 <dt id="I-D.ietf-lamps-csr-attestation">[I-D.ietf-lamps-csr-attestation]</dt>
         <dd>
-<span class="refAuthor">Ounsworth, M.</span>, <span class="refAuthor">Tschofenig, H.</span>, <span class="refAuthor">Birkholz, H.</span>, <span class="refAuthor">Wiseman, M.</span>, and <span class="refAuthor">N. Smith</span>, <span class="refTitle">"Use of Remote Attestation with Certification Signing Requests"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-lamps-csr-attestation-32</span>, <time datetime="2026-10-22" class="refDate">22 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-lamps-csr-attestation-32">https://datatracker.ietf.org/doc/html/draft-ietf-lamps-csr-attestation-32</a>&gt;</span>. </dd>
+<span class="refAuthor">Ounsworth, M.</span>, <span class="refAuthor">Tschofenig, H.</span>, <span class="refAuthor">Birkholz, H.</span>, <span class="refAuthor">Wiseman, M.</span>, and <span class="refAuthor">N. Smith</span>, <span class="refTitle">"Use of Remote Attestation with Certificate Signing Requests"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-lamps-csr-attestation-34</span>, <time datetime="2026-11-25" class="refDate">25 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-lamps-csr-attestation-34">https://datatracker.ietf.org/doc/html/draft-ietf-lamps-csr-attestation-34</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="I-D.ounsworth-rats-privacy-framework">[I-D.ounsworth-rats-privacy-framework]</dt>
         <dd>
@@ -3474,6 +3738,10 @@ such as the "nonce" claim of the "transaction" element, introduced in this speci
 <dt id="PKCS11">[PKCS11]</dt>
         <dd>
 <span class="refAuthor">Bong, D.</span>, <span class="refAuthor">Cox, T.</span>, and <span class="refAuthor">OASIS PKCS 11 TC</span>, <span class="refTitle">"PKCS #11 Specification Version 3.1"</span>, <time datetime="2022-08-11" class="refDate">11 August 2022</time>, <span>&lt;<a href="https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/cs01/pkcs11-spec-v3.1-cs01.html">https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/cs01/pkcs11-spec-v3.1-cs01.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5752">[RFC5752]</dt>
+        <dd>
+<span class="refAuthor">Turner, S.</span> and <span class="refAuthor">J. Schaad</span>, <span class="refTitle">"Multiple Signatures in Cryptographic Message Syntax (CMS)"</span>, <span class="seriesInfo">RFC 5752</span>, <span class="seriesInfo">DOI 10.17487/RFC5752</span>, <time datetime="2010-01" class="refDate">January 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5752">https://www.rfc-editor.org/rfc/rfc5752</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC6024">[RFC6024]</dt>
         <dd>
@@ -3499,8 +3767,10 @@ such as the "nonce" claim of the "transaction" element, introduced in this speci
       </h2>
 <p id="appendix-A-1">A reference implementation of this specification can be found at https://github.com/ietf-rats-wg/key-attestation<a href="#appendix-A-1" class="pilcrow">¶</a></p>
 <p id="appendix-A-2">It produces the following sample Evidence.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
-<p id="appendix-A-3">All signatures throughout the samples chain to the following root certificate:<a href="#appendix-A-3" class="pilcrow">¶</a></p>
-<div class="alignLeft art-text artwork" id="appendix-A-4">
+<p id="appendix-A-3">Editor's note: the samples below still use the pre-CMS envelope and will be regenerated in the CMS format
+described in <a href="#sec-cms-profile" class="auto internal xref">Section 5.2</a>.<a href="#appendix-A-3" class="pilcrow">¶</a></p>
+<p id="appendix-A-4">All signatures throughout the samples chain to the following root certificate:<a href="#appendix-A-4" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="appendix-A-5">
 <pre>
 -----BEGIN CERTIFICATE-----
 MIIB7TCCAZOgAwIBAgIUCVQUR87O+0eUARsetFqBRAHmAVcwCgYIKoZIzj0EAwIw
@@ -3515,7 +3785,7 @@ HZ3qjTIGYLxdAhkwDgYDVR0PAQH/BAQDAgIEMAoGCCqGSM49BAMCA0gAMEUCIQC7
 Hmx5riaouDmr+UYm9yqlY3PmQZrPwRDF5uZPtSl9ygIgO61Lyo1RDu0HAgS6l8W5
 qWI7VRoPR+IpmdnQyPHONvQ=
 -----END CERTIFICATE-----
-</pre><a href="#appendix-A-4" class="pilcrow">¶</a>
+</pre><a href="#appendix-A-5" class="pilcrow">¶</a>
 </div>
 <div id="simple-platform-evidence">
 <section id="appendix-A.1">
