@@ -5,7 +5,7 @@
 RATS                                                         J.-P. Fiset
 Internet-Draft                                                  Crypto4A
 Intended status: Standards Track                            M. Ounsworth
-Expires: 10 June 2027                                     Cryptic Forest
+Expires: 11 June 2027                                     Cryptic Forest
                                                            H. Tschofenig
                                                                 UniBw M.
                                                              H. Birkholz
@@ -13,7 +13,7 @@ Expires: 10 June 2027                                     Cryptic Forest
                                                               M. Wiseman
                                                                         
                                                                 N. Smith
-                                                         7 December 2026
+                                                         8 December 2026
 
 
             Evidence Encoding for Hardware Security Modules
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 10 June 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -2572,9 +2572,9 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
               Ounsworth, M., Tschofenig, H., Birkholz, H., Wiseman, M.,
               and N. Smith, "Use of Remote Attestation with Certificate
               Signing Requests", Work in Progress, Internet-Draft,
-              draft-ietf-lamps-csr-attestation-34, 25 November 2026,
+              draft-ietf-lamps-csr-attestation-35, 7 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-ietf-lamps-
-              csr-attestation-34>.
+              csr-attestation-35>.
 
    [I-D.ounsworth-rats-privacy-framework]
               Ounsworth, M., Tschofenig, H., and G. Lehmann, "Privacy
