@@ -5,7 +5,7 @@
 RATS                                                         J.-P. Fiset
 Internet-Draft                                                  Crypto4A
 Intended status: Standards Track                            M. Ounsworth
-Expires: 10 June 2027                                     Cryptic Forest
+Expires: 11 June 2027                                     Cryptic Forest
                                                            H. Tschofenig
                                                                 UniBw M.
                                                              H. Birkholz
@@ -13,7 +13,7 @@ Expires: 10 June 2027                                     Cryptic Forest
                                                               M. Wiseman
                                                                         
                                                                 N. Smith
-                                                         7 December 2026
+                                                         8 December 2026
 
 
             Evidence Encoding for Hardware Security Modules
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 10 June 2027.
+   This Internet-Draft will expire on 11 June 2027.
 
 Copyright Notice
 
@@ -440,10 +440,8 @@ Table of Contents
    the following constraints:
 
    *  the certificate MUST include the Extended Key Usage (EKU)
-      certificate extension;
-
-   *  the EKU certificate extension MUST include the id-kp-
-      attestationKey, as defined in this specification; and,
+      certificate extension; containing id-kp-attestationKey, as defined
+      in this specification; and,
 
    *  the KeyUsage extension (KU) MUST have the digitalSignature bit
       set.
@@ -579,9 +577,9 @@ Table of Contents
    element refers to a component recognized by users of the HSM, such as
    a user key or the platform itself.
 
-   An element is composed of a type, the element type, and a collection
-   of claims.  The element type describes the class of the element while
-   the collection of claims defines its state.
+   An element is composed of an element type and a collection of claims.
+   The element type describes the class of the element while the
+   collection of claims defines its state.
 
    An element MUST be reported at most once in an Evidence description.
    The Evidence description can have multiple elements of the same type
@@ -1780,8 +1778,8 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
        *  the certificate contains the KeyUsage (KU) extension with the
           digitalSignature bit set;
 
-       *  the certificate contains the Extended Key Usage (EKU)
-          extension that includes the id-kp-attestationKey usage; and,
+       *  the certificate contains the EKU extension that includes the
+          id-kp-attestationKey usage; and,
 
        *  a certification path can be validated from the certificate to
           a trust anchor, using SignedData.certificates to build the
@@ -2215,8 +2213,7 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    For the ASN.1 module found in Section 7, IANA is requested to assign
    an object identifier for the extended key usage id-kp-attestationKey
    (TBDMOD2).  This identifier should be allocated under the PKIX KP arc
-   (1.3.6.1.5.5.7.3) with the description "Extended Key Usage (EKU) for
-   signing Evidence".
+   (1.3.6.1.5.5.7.3) with the description EKU for signing Evidence".
 
    IANA is asked to define a new arc under "SMI Security for Mechanism
    Codes" (1.3.6.1.5.5) with the following details:
@@ -2836,7 +2833,8 @@ Appendix B.  Acknowledgements
    based on discussions in that design team and also with great amounts
    of input taken from discussions on the RATS mailing list.
 
-   We would like to thank Jeff Andersen for the review comments.
+   We would like to thank Jeff Andersen and Dan Van Geest for the review
+   comments.
 
    We would like to thank Dave Thaler for his guidance.
 
