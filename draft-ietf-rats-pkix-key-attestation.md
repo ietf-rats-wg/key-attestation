@@ -414,9 +414,7 @@ as part of onboarding the device into a new operational environment.
 
 The AK certificate associated with the AK that signs the Evidence has the following constraints:
 
-* the certificate MUST include the Extended Key Usage (EKU) certificate extension;
-
-* the EKU certificate extension MUST include the `id-kp-attestationKey`, as defined in this specification; and,
+* the certificate MUST include the Extended Key Usage (EKU) certificate extension; containing `id-kp-attestationKey`, as defined in this specification; and,
 
 * the `KeyUsage` extension (KU) MUST have the `digitalSignature` bit set.
 
@@ -524,7 +522,7 @@ An element is a logical construct that refers to a portion of the Target Environ
 addressable via an identifier such as a UUID or a handle (as expressed in {{PKCS11}}). In general, an
 element refers to a component recognized by users of the HSM, such as a user key or the platform itself.
 
-An element is composed of a type, the element type, and a collection of claims. The element type
+An element is composed of an element type and a collection of claims. The element type
 describes the class of the element while the collection of claims defines its state.
 
 An element MUST be reported at most once in an Evidence description. The Evidence description can
@@ -1359,7 +1357,7 @@ For each `SignerInfo` it evaluates, the Verifier MUST:
 
    * the certificate contains the `KeyUsage` (KU) extension with the `digitalSignature` bit set;
 
-   * the certificate contains the `Extended Key Usage` (EKU) extension that includes the `id-kp-attestationKey` usage; and,
+   * the certificate contains the EKU extension that includes the `id-kp-attestationKey` usage; and,
 
    * a certification path can be validated from the certificate to a trust anchor, using `SignedData.certificates`
      to build the path as needed.
@@ -1405,7 +1403,7 @@ description of "id-mod-pkix-evidence-2025". This should be allocated in the
 For the ASN.1 module found in {{sec-asn1-mod}}, IANA is requested to assign an
 object identifier for the extended key usage `id-kp-attestationKey` (TBDMOD2).
 This identifier should be allocated under the PKIX KP arc (1.3.6.1.5.5.7.3)
-with the description "Extended Key Usage (EKU) for signing Evidence".
+with the description EKU for signing Evidence".
 
 IANA is asked to define a new arc under "SMI Security for Mechanism Codes" (1.3.6.1.5.5) with the following
 details:
@@ -1625,6 +1623,6 @@ of the RATS working group. This specification has been developed
 based on discussions in that design team and also with great amounts of
 input taken from discussions on the RATS mailing list.
 
-We would like to thank Jeff Andersen for the review comments.
+We would like to thank Jeff Andersen and Dan Van Geest for the review comments.
 
 We would like to thank Dave Thaler for his guidance.
