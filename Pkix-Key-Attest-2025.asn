@@ -73,7 +73,6 @@ ReportedClaim ::= SEQUENCE {
 ClaimSet CLAIM ::= {
       claim-transaction-nonce
       | claim-transaction-timestamp
-      | claim-transaction-ak-spki
       | claim-platform-vendor
       | claim-platform-oemid
       | claim-platform-hwmodel
@@ -127,8 +126,8 @@ id-evidence-claim-transaction-nonce     OBJECT IDENTIFIER ::=
     { id-evidence-claim-transaction 0 }
 id-evidence-claim-transaction-timestamp OBJECT IDENTIFIER ::=
     { id-evidence-claim-transaction 1 }
-id-evidence-claim-transaction-ak-spki   OBJECT IDENTIFIER ::=
-    { id-evidence-claim-transaction 2 }
+-- { id-evidence-claim-transaction 2 } was used by the ak-spki
+-- claim in earlier drafts and is not to be reassigned.
 
 id-evidence-claim-platform            OBJECT IDENTIFIER ::=
     { id-evidence-claim 1 }
@@ -226,11 +225,6 @@ claim-transaction-nonce CLAIM ::= {
 claim-transaction-timestamp CLAIM ::= {
   ID id-evidence-claim-transaction-timestamp
   WITH TYPE GeneralizedTime
-}
-
-claim-transaction-ak-spki CLAIM ::= {
-  ID id-evidence-claim-transaction-ak-spki
-  WITH TYPE SubjectPublicKeyInfo
 }
 
 claim-platform-vendor CLAIM ::= {
