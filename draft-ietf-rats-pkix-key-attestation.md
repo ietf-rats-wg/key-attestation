@@ -782,7 +782,7 @@ endorses that Attestation Key signature, rather than the Evidence directly.
 Countersigners are not Attesters, they are Endorsers. The AK certificate constraints of {{sec-ak-chain}} do not apply to
 countersigners. Other than allowing for their inclusion, this specification does not specify the processing rules for countersignatures.
 Implementations or specifications that make use of countersignatures SHOULD include a signed attr within the countersignature's
-`SignerInfo` that allows the Verifier to establish the type of countersignature and therefore the processing rules to apply. 
+`SignerInfo` that allows the Verifier to establish the type of countersignature and therefore the processing rules to apply.
 
 Verifiers that do not implement countersignatures MUST ignore `unsignedAttrs`.
 
