@@ -5,7 +5,7 @@
 RATS                                                         J.-P. Fiset
 Internet-Draft                                                  Crypto4A
 Intended status: Standards Track                            M. Ounsworth
-Expires: 11 June 2027                                     Cryptic Forest
+Expires: 13 June 2027                                     Cryptic Forest
                                                            H. Tschofenig
                                                                 UniBw M.
                                                              H. Birkholz
@@ -13,7 +13,7 @@ Expires: 11 June 2027                                     Cryptic Forest
                                                               M. Wiseman
                                                                         
                                                                 N. Smith
-                                                         8 December 2026
+                                                        10 December 2026
 
 
             Evidence Encoding for Hardware Security Modules
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 11 June 2027.
+   This Internet-Draft will expire on 13 June 2027.
 
 Copyright Notice
 
@@ -124,7 +124,6 @@ Table of Contents
      5.6.  Transaction Element
        5.6.1.  nonce
        5.6.2.  timestamp
-       5.6.3.  ak-spki
      5.7.  Additional Element and Claim Types
      5.8.  Encoding
    6.  Processing
@@ -165,8 +164,8 @@ Table of Contents
    Concretely, this specification defines:
 
    *  a new CMS content type, id-ct-pkixEvidence, and a profile of CMS
-      SignedData [RFC5652] that carries it, signed by one or more
-      Attestation Keys and optionally countersigned;
+      SignedData [RFC5652] that carries it, signed by an Attestation Key
+      and optionally countersigned;
 
    *  an element-and-claim data model organized around transaction,
       platform, and key elements, identified by OIDs;
@@ -310,8 +309,8 @@ Table of Contents
    Evidence:
       The term Evidence respects the definition offered in [RFC9334].
       In this specification, it refers to claims, encoded according to
-      the format defined within this document, and signed using
-      Attestation Keys.
+      the format defined within this document, and signed using an
+      Attestation Key.
 
    Hardware Security Module (HSM):
       A physical computing device that safeguards and manages secrets,
@@ -440,10 +439,8 @@ Table of Contents
    the following constraints:
 
    *  the certificate MUST include the Extended Key Usage (EKU)
-      certificate extension;
-
-   *  the EKU certificate extension MUST include the id-kp-
-      attestationKey, as defined in this specification; and,
+      certificate extension; containing id-kp-attestationKey, as defined
+      in this specification; and,
 
    *  the KeyUsage extension (KU) MUST have the digitalSignature bit
       set.
@@ -458,16 +455,10 @@ Table of Contents
    with other attestation-related KeyPurposeId SHOULD NOT be marked as
    critical.
 
-   These constraints apply to the certificates of Attestation Keys that
-   produce a SignerInfo in the SignedData (see Section 5.2).  They do
-   not apply to the certificates of countersigners (see Section 5.2.4),
-   which are not Attesters.
-
-   The data format specified in Section 5 requires one or more
-   SignerInfo values.  Multiple SignerInfo values allow one Attester
-   identity, represented by a single subject DN, to use distinct
-   Attestation Keys and signature algorithms.  See Section 6.4 for the
-   processing rules.
+   These constraints apply to the certificate of the Attestation Key
+   that produces the SignerInfo in the SignedData (see Section 5.2).
+   They do not apply to the certificates of countersigners (see
+   Section 5.2.4), which are not Attesters.
 
 3.3.  Presenter Role
 
@@ -538,13 +529,13 @@ Table of Contents
    participation of the Presenter as part of the function of appraising
    the Evidence.
 
-   The attestation request is a message used by the Presenter to specify
+   The Attestation Request is a message used by the Presenter to specify
    the elements and the associated claims that are included by the
    Attester in the generated Evidence.  The nonce specified by the
-   Verifier MUST be included in the attestation request for the Attester
+   Verifier MUST be included in the Attestation Request for the Attester
    to include in the Evidence.
 
-   The nature and format of the attestation request is not dictated by
+   The nature and format of the Attestation Request is not dictated by
    this specification.
 
 4.  Information Model
@@ -554,9 +545,8 @@ Table of Contents
    *  An Evidence description which describes the list of reported
       elements.
 
-   *  A signature section where one or more digital signatures are
-      offered to prove the origin of the Evidence description and
-      maintain its integrity.
+   *  A signature section where a digital signature is offered to prove
+      the origin of the Evidence description and maintain its integrity.
 
    The signature section is realized using CMS SignedData, as described
    in the data model.  The remainder of this section deals with the way
@@ -579,9 +569,9 @@ Table of Contents
    element refers to a component recognized by users of the HSM, such as
    a user key or the platform itself.
 
-   An element is composed of a type, the element type, and a collection
-   of claims.  The element type describes the class of the element while
-   the collection of claims defines its state.
+   An element is composed of an element type and a collection of claims.
+   The element type describes the class of the element while the
+   collection of claims defines its state.
 
    An element MUST be reported at most once in an Evidence description.
    The Evidence description can have multiple elements of the same type
@@ -735,7 +725,7 @@ Table of Contents
    version number.
 
    The content-type signed attribute required by Section 5.2.2 places
-   id-ct-pkixEvidence under every Attestation Key signature.  This
+   id-ct-pkixEvidence under the Attestation Key signature.  This
    identifies the signed data as PKIX Evidence and prevents a signature
    produced under this specification from being reinterpreted as a
    signature over another kind of content, or vice versa.
@@ -761,34 +751,34 @@ Table of Contents
    The Evidence protection is summarized as follows (see [RFC5652] for
    the full syntax):
 
-   ContentInfo {
-     contentType          id-signedData, -- (1.2.840.113549.1.7.2)
-     content              SignedData
-   }
+ ContentInfo {
+   contentType          id-signedData, -- (1.2.840.113549.1.7.2)
+   content              SignedData
+ }
 
-   SignedData {
-     version              CMSVersion, -- always set to 3
-     digestAlgorithms     DigestAlgorithmIdentifiers, -- One per signer
-     encapContentInfo     EncapsulatedContentInfo,
-     certificates         CertificateSet, -- AK cert. and path
-     crls                 RevocationInfoChoices, -- MUST be absent
-     signerInfos          SET OF SignerInfo -- One or more
-   }
+ SignedData {
+   version              CMSVersion, -- always set to 3
+   digestAlgorithms     DigestAlgorithmIdentifiers, -- Of the SignerInfo
+   encapContentInfo     EncapsulatedContentInfo,
+   certificates         CertificateSet, -- AK cert. and path
+   crls                 RevocationInfoChoices, -- MUST be absent
+   signerInfos          SET OF SignerInfo -- Exactly one
+ }
 
-   SignerInfo {
-     version              CMSVersion, -- 1 or 3, depending on sid
-     sid                  SignerIdentifier,
-     digestAlgorithm      DigestAlgorithmIdentifier,
-     signedAttrs          SignedAttributes, -- Required
-     signatureAlgorithm   SignatureAlgorithmIdentifier,
-     signature            SignatureValue,
-     unsignedAttrs        UnsignedAttributes -- Optional
-   }
+ SignerInfo {
+   version              CMSVersion, -- 1 or 3, depending on sid
+   sid                  SignerIdentifier,
+   digestAlgorithm      DigestAlgorithmIdentifier,
+   signedAttrs          SignedAttributes, -- Required
+   signatureAlgorithm   SignatureAlgorithmIdentifier,
+   signature            SignatureValue,
+   unsignedAttrs        UnsignedAttributes -- Optional
+ }
 
-   EncapsulatedContentInfo {
-     eContentType         id-ct-pkixEvidence,
-     eContent             OCTET STRING -- Contains PkixEvidence
-   }
+ EncapsulatedContentInfo {
+   eContentType         id-ct-pkixEvidence,
+   eContent             OCTET STRING -- Contains PkixEvidence
+ }
 
    The following restrictions apply to the ContentInfo:
 
@@ -801,7 +791,7 @@ Table of Contents
    *  version MUST be 3.  This follows from eContentType being a value
       other than id-data.
 
-   *  digestAlgorithms MUST contain the digest algorithm of each
+   *  digestAlgorithms MUST contain the digest algorithm of the
       SignerInfo, and SHOULD NOT contain any other algorithm.
 
    *  encapContentInfo.eContentType MUST be id-ct-pkixEvidence.
@@ -816,15 +806,15 @@ Table of Contents
    *  crls MUST be absent.  Verifiers obtain revocation information
       according to their own validation policy.
 
-   *  signerInfos MUST contain at least one SignerInfo.  Each SignerInfo
-      is a signature by one Attestation Key of the Attester.  See
-      Section 5.2.3 for the limited allowed use of multiple SignerInfo
-      values.
+   *  signerInfos MUST contain exactly one SignerInfo, which is the
+      signature by the Attestation Key of the Attester.  See
+      Section 5.2.3 for the handling of multiple SignerInfo values by
+      parsers.
 
    There MUST NOT be any backwards compatibility with PKCS #7 as
    described in Section 5.2.1 of [RFC5652].
 
-   Within each SignerInfo:
+   Within the SignerInfo:
 
    *  version MUST be 1 when sid uses issuerAndSerialNumber and MUST be
       3 when sid uses subjectKeyIdentifier.
@@ -856,12 +846,11 @@ Table of Contents
    be absent.  The key identifier is not constrained to specific
    details; it is an identifier that is shared between the Attester and
    the Verifier to establish which public key should be used to verify
-   the signature.  The full SubjectPublicKeyInfo of the Attestation Key
-   MAY be asserted in the signed ak-spki transaction claim.
+   the signature.
 
 5.2.2.  Signed Attributes
 
-   Each SignerInfo.signedAttrs MUST contain:
+   The SignerInfo.signedAttrs MUST contain:
 
    *  exactly one content-type attribute [RFC5652], whose value is id-
       ct-pkixEvidence; and,
@@ -883,28 +872,16 @@ Table of Contents
 
 5.2.3.  Multiple Signers
 
-   Multiple SignerInfo values are allowed to support cryptographic
-   algorithm agility by allowing the same Attester identity to sign the
-   PkixEvidence with multiple Attestation Keys, for example to provide
-   resilience against cryptographic degradation in a hybrid fashion.
-   All SignerInfo values MUST be produced by the same Attester identity.
-   When the Attestation Keys are certified, each signing certificate
-   MUST contain the same subject Distinguished Name (DN), and a distinct
-   SPKI.  Entities other than the Attester MUST NOT add a SignerInfo;
-   they countersign instead, as described in Section 5.2.4.  For
-   Attestation Keys that are not contained in certificates, the Evidence
-   alone does not allow a Verifier to check the "same entity"
-   requirement; a Verifier enforces it by out-of-band methods, as
-   described in Section 6.4.
+   Producers conformant to this profile MUST NOT produce Evidence
+   containing more than one SignerInfo.  Parties other than the Attester
+   that wish to add a signature to Evidence countersign instead, as
+   described in Section 5.2.4.
 
-   Every SignerInfo protects the same PkixEvidence, which MUST contain
-   exactly one ak-spki transaction claim for each SignerInfo.  Because
-   these claims are inside the signed content, every signature covers
-   the complete set of Attestation Keys, which allows a Verifier to
-   detect a removed SignerInfo.  This serves the same purpose as the
-   multiple-signatures attribute of [RFC5752] without requiring an
-   additional signed attribute.  The multiple-signatures attribute MUST
-   NOT be included.  See Section 6.4.
+   Parsers MAY accept Evidence containing multiple SignerInfo values
+   where the semantics are defined elsewhere (for example and vs or
+   mode, DN matching, any cross-binding signer attrs such as [RFC5752]
+   etc).  Otherwise, parsers MUST reject Evidence containing more than
+   one SignerInfo.
 
 5.2.4.  Countersignatures
 
@@ -915,11 +892,18 @@ Table of Contents
    attached to, and therefore endorses that Attestation Key signature,
    rather than the Evidence directly.
 
-   Countersigners are not Attesters.  The AK certificate constraints of
-   Section 3.2 do not apply to countersigners, and the processing of
-   countersignatures, including which countersigners are trusted, is a
-   matter of Verifier policy.  Verifiers that do not implement
-   countersignatures MUST ignore unsignedAttrs.
+   Countersigners are not Attesters, they are Endorsers.  The AK
+   certificate constraints of Section 3.2 do not apply to
+   countersigners.  Other than allowing for their inclusion, this
+   specification does not specify the processing rules for
+   countersignatures.  Implementations or specifications that make use
+   of countersignatures SHOULD include a signed attr within the
+   countersignature's SignerInfo that allows the Verifier to establish
+   the type of countersignature and therefore the processing rules to
+   apply.
+
+   Verifiers that do not implement countersignatures MUST ignore
+   unsignedAttrs.
 
    Since unsignedAttrs are not covered by the Attestation Key signature,
    the removal of a countersignature cannot be detected.
@@ -1547,9 +1531,6 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
       | timestamp  | [RFC9711] | No        | id-evidence-claim-    |
       |            |           |           | transaction-timestamp |
       +------------+-----------+-----------+-----------------------+
-      | ak-spki    | RFCthis   | Yes       | id-evidence-claim-    |
-      |            |           |           | transaction-ak-spki   |
-      +------------+-----------+-----------+-----------------------+
 
                                  Table 4
 
@@ -1576,26 +1557,6 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 
    Note that security considerations should be taken relating to the
    evaluation of timestamps generated by HSMs.  See Section 9.8.
-
-5.6.3.  ak-spki
-
-   This claim contains the Subject Public Key Information (SPKI) for the
-   attestation key used to sign the Evidence.  The claim value is of
-   type SubjectPublicKeyInfo, as defined for X.509 certificates in
-   [RFC5280].
-
-   This transaction claim is used to bind the content of the Evidence
-   with the key(s) used to sign that Evidence.  The importance of this
-   binding is discussed in Section 6.4.
-
-   This claim MUST be reported exactly once for each SignerInfo (see
-   Section 5.2.3).  Each included claim MUST refer to a different
-   attestation key.
-
-   When the Attestation Key is not certified by an X.509 certificate
-   (see Section 5.2.1), this claim is the only means by which the
-   SubjectPublicKeyInfo of the Attestation Key is carried in the
-   Evidence.
 
 5.7.  Additional Element and Claim Types
 
@@ -1657,8 +1618,8 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    the Evidence.
 
    Finally, in the case where an Attester has multiple attestation keys,
-   the Presenter needs to select the attestation key(s) that are
-   required by the Verifier.
+   the Presenter needs to select the attestation key that is required by
+   the Verifier.
 
 6.2.  Generation of Evidence
 
@@ -1688,27 +1649,22 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    The Attesting Environment collects the necessary information from the
    Target Environment and assembles the PkixEvidence structure.
 
-   During the assembly of PkixEvidence, the Attesting Environment MUST:
-
-   *  include the nonce (if present) provided by the Presenter to the
-      transaction element using the claim claim-transaction-nonce; and,
-
-   *  add a claim of type claim-transaction-ak-spki to the transaction
-      element to represent each attestation key selected to sign the
-      Evidence.
+   During the assembly of PkixEvidence, the Attesting Environment MUST
+   include the nonce (if present) provided by the Presenter in the
+   transaction element using the claim claim-transaction-nonce.
 
    The DER encoding of PkixEvidence is placed in
    encapContentInfo.eContent of a SignedData with eContentType set to
-   id-ct-pkixEvidence.  For each selected attestation key, the Attesting
-   Environment produces a SignerInfo according to Section 5.4 of
-   [RFC5652] and the profile in Section 5.2, with a sid identifying the
-   attestation key and the required signed attributes.
+   id-ct-pkixEvidence.  Using the selected attestation key, the
+   Attesting Environment produces a single SignerInfo according to
+   Section 5.4 of [RFC5652] and the profile in Section 5.2, with a sid
+   identifying the attestation key and the required signed attributes.
 
    Finally, the SignedData is wrapped in a ContentInfo.  When the
-   attestation keys are certified, the Attesting Environment includes
-   the AK certificates in SignedData.certificates, and MAY add
-   intermediate certificates required by the Verifier to ascertain the
-   validity of the provided signatures.
+   attestation key is certified, the Attesting Environment includes the
+   AK certificate in SignedData.certificates, and MAY add intermediate
+   certificates required by the Verifier to ascertain the validity of
+   the provided signature.
 
 6.3.  Verification by Presenter
 
@@ -1744,11 +1700,11 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    The Verifier MUST validate the received ContentInfo against the
    profile in Section 5.2, including DER encoding, the outer and
    encapsulated content types, the presence of eContent, the permitted
-   certificate choices, the version fields, and the presence of at least
-   one SignerInfo.  Evidence that does not conform to the profile MUST
-   be rejected.
+   certificate choices, the version fields, and the presence of exactly
+   one SignerInfo (but see Section 5.2.3).  Evidence that does not
+   conform to the profile MUST be rejected.
 
-   For each SignerInfo it evaluates, the Verifier MUST:
+   For the SignerInfo, the Verifier MUST:
 
    1.  Check that signedAttrs contains exactly one content-type
        attribute with the value id-ct-pkixEvidence, and exactly one
@@ -1763,14 +1719,11 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
           present, the Verifier MUST check it according to [RFC5035].
 
        *  Otherwise, sid is a subjectKeyIdentifier and the Verifier MUST
-          obtain the corresponding public key by some implementation-
-          specific or out-of-band mechanism.  A public key carried in an
-          ak-spki claim MAY be used to verify the signature, but a
-          public key included in the Evidence cannot establish its own
-          trustworthiness: the Verifier MUST establish trust in that key
-          by other means, such as a trust anchor configured as a raw
-          public key.  If no trusted key can be obtained, the SignerInfo
-          fails verification.
+          obtain the corresponding public key, and establish trust in
+          it, by some implementation-specific or out-of-band mechanism,
+          such as a trust anchor configured as a raw public key.  If no
+          trusted key can be obtained, the SignerInfo fails
+          verification.
 
    3.  Verify the signature over the DER-encoded signed attributes, as
        described in Section 5.6 of [RFC5652].
@@ -1780,8 +1733,8 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
        *  the certificate contains the KeyUsage (KU) extension with the
           digitalSignature bit set;
 
-       *  the certificate contains the Extended Key Usage (EKU)
-          extension that includes the id-kp-attestationKey usage; and,
+       *  the certificate contains the EKU extension that includes the
+          id-kp-attestationKey usage; and,
 
        *  a certification path can be validated from the certificate to
           a trust anchor, using SignedData.certificates to build the
@@ -1791,27 +1744,12 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    deployments because it provides both the public key and an X.509
    identity.
 
-   A Verifier MUST check every SignerInfo in the Evidence according to
-   the steps above, and MUST reject the Evidence if any SignerInfo fails
+   The Verifier MUST reject the Evidence if the SignerInfo fails
    verification.
 
-   All SignerInfo values MUST belong to the same Attester.  When the
-   Attestation Keys are certified, a Verifier MUST reject Evidence whose
-   signing certificates do not all represent the same Attester identity
-   as described in Section 5.2.3.  When they are not certified, the
-   Verifier SHOULD establish that the Attestation Keys belong to the
-   same Attester by the same out-of-band means it uses to establish
-   trust in those keys, and SHOULD reject the Evidence if it cannot.
-
-   The Verifier MUST check the transaction.ak-spki claims against the
-   SignerInfo values, and MUST reject the Evidence as malformed if any
-   of the following is true:
-
-   *  the SubjectPublicKeyInfo of the Attestation Key of a SignerInfo
-      does not match an ak-spki value; or,
-
-   *  the Evidence contains more ak-spki claims than SignerInfo values.
-      This indicates that a SignerInfo has been removed.
+   A Verifier that accepts Evidence containing multiple SignerInfo
+   values, as permitted by Section 5.2.3, processes them according to
+   the specification that defines their semantics.
 
    Countersignatures, if present, are processed according to Verifier
    policy as described in Section 5.2.4.
@@ -1897,7 +1835,6 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    ClaimSet CLAIM ::= {
          claim-transaction-nonce
          | claim-transaction-timestamp
-         | claim-transaction-ak-spki
          | claim-platform-vendor
          | claim-platform-oemid
          | claim-platform-hwmodel
@@ -1951,8 +1888,8 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
        { id-evidence-claim-transaction 0 }
    id-evidence-claim-transaction-timestamp OBJECT IDENTIFIER ::=
        { id-evidence-claim-transaction 1 }
-   id-evidence-claim-transaction-ak-spki   OBJECT IDENTIFIER ::=
-       { id-evidence-claim-transaction 2 }
+   -- { id-evidence-claim-transaction 2 } was used by the ak-spki
+   -- claim in earlier drafts and is not to be reassigned.
 
    id-evidence-claim-platform            OBJECT IDENTIFIER ::=
        { id-evidence-claim 1 }
@@ -2050,11 +1987,6 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    claim-transaction-timestamp CLAIM ::= {
      ID id-evidence-claim-transaction-timestamp
      WITH TYPE GeneralizedTime
-   }
-
-   claim-transaction-ak-spki CLAIM ::= {
-     ID id-evidence-claim-transaction-ak-spki
-     WITH TYPE SubjectPublicKeyInfo
    }
 
    claim-platform-vendor CLAIM ::= {
@@ -2215,8 +2147,7 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    For the ASN.1 module found in Section 7, IANA is requested to assign
    an object identifier for the extended key usage id-kp-attestationKey
    (TBDMOD2).  This identifier should be allocated under the PKIX KP arc
-   (1.3.6.1.5.5.7.3) with the description "Extended Key Usage (EKU) for
-   signing Evidence".
+   (1.3.6.1.5.5.7.3) with the description EKU for signing Evidence".
 
    IANA is asked to define a new arc under "SMI Security for Mechanism
    Codes" (1.3.6.1.5.5) with the following details:
@@ -2296,8 +2227,8 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    generators can implement the minimal subset of CMS that it requires,
    without the need for a general-purpose CMS library, while Verifiers
    outside of an HSM boundary can use existing CMS implementations.
-   Verifiers running within an HSM boundary SHOULD reject any CMS
-   structure that falls outside this profile.
+   Verifiers running within an HSM boundary MAY reject any CMS structure
+   that falls outside this profile.
 
 9.3.  Drift from CMS
 
@@ -2346,11 +2277,11 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
    disclose information that does not relate to the subject key.
 
    Implementers SHOULD avoid over-disclosure of information by
-   authenticating and authorizing the entity that initiates Evidence
-   generation and by including only keys and portions of the Target
-   Environment that this entity is authorized to access.  The interface
-   for selecting the elements and claims included in Evidence is outside
-   the scope of this specification.
+   authenticating and authorizing the Presenter and by including only
+   keys and portions of the Target Environment that this entity is
+   authorized to access.  The interface for selecting the elements and
+   claims included in Evidence is outside the scope of this
+   specification.
 
    A Presenter SHOULD review Evidence before disclosure and SHOULD NOT
    disclose Evidence containing information that the intended Verifier
@@ -2836,7 +2767,8 @@ Appendix B.  Acknowledgements
    based on discussions in that design team and also with great amounts
    of input taken from discussions on the RATS mailing list.
 
-   We would like to thank Jeff Andersen for the review comments.
+   We would like to thank Jeff Andersen and Dan Van Geest for the review
+   comments.
 
    We would like to thank Dave Thaler for his guidance.
 
