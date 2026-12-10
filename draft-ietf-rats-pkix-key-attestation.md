@@ -779,9 +779,13 @@ countersign a `SignerInfo` by adding a `countersignature` attribute (Section 11.
 `unsignedAttrs`. A countersignature signs the `signature` value of the `SignerInfo` it is attached to, and therefore
 endorses that Attestation Key signature, rather than the Evidence directly.
 
-Countersigners are not Attesters. The AK certificate constraints of {{sec-ak-chain}} do not apply to
-countersigners, and the processing of countersignatures, including which countersigners are trusted, is a matter of
-Verifier policy. Verifiers that do not implement countersignatures MUST ignore `unsignedAttrs`.
+Countersigners are not Attesters, they are Endorsers. The AK certificate constraints of {{sec-ak-chain}} do not apply to
+countersigners. Other than allowing for their inclusion, this specification does not specify the processing rules for countersignatures.
+Implementations or specifications that make use of countersignatures SHOULD include a signed attr within the countersignature's
+`SignerInfo` that allows the Verifier to establish the type of countersignature and therefore the processing rules to apply. 
+
+Verifiers that do not implement countersignatures MUST ignore `unsignedAttrs`.
+
 
 Since `unsignedAttrs` are not covered by the Attestation Key signature, the removal of a countersignature cannot be detected.
 
