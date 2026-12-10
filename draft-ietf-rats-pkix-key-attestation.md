@@ -200,7 +200,7 @@ to a Relying Party in a form that integrates with existing X.509-based trust inf
 
 Concretely, this specification defines:
 
-* a new CMS content type, `id-ct-pkixEvidence`, and a profile of CMS `SignedData` {{RFC5652}} that carries it, signed by one or more Attestation Keys and optionally countersigned;
+* a new CMS content type, `id-ct-pkixEvidence`, and a profile of CMS `SignedData` {{RFC5652}} that carries it, signed by an Attestation Key and optionally countersigned;
 
 * an element-and-claim data model organized around transaction, platform, and key elements, identified by OIDs;
 
@@ -315,7 +315,7 @@ this specification.
 Evidence:
 : The term Evidence respects the definition offered in {{RFC9334}}. In this specification, it
 refers to claims, encoded according to the format defined within this document, and signed using
-Attestation Keys.
+an Attestation Key.
 
 Hardware Security Module (HSM):
 : A physical computing device that safeguards and manages secrets, such as cryptographic keys,
@@ -425,14 +425,9 @@ contained by. Presenting non-attestation data for validation by this AK public k
 An EKU that includes a KeyPurposeId of `id-kp-attestationKey` along with other attestation-related
 KeyPurposeId SHOULD NOT be marked as critical.
 
-These constraints apply to the certificates of Attestation Keys that produce a `SignerInfo` in the `SignedData`
+These constraints apply to the certificate of the Attestation Key that produces the `SignerInfo` in the `SignedData`
 (see {{sec-cms-profile}}). They do not apply to the certificates of countersigners
 (see {{sec-cms-countersignatures}}), which are not Attesters.
-
-The data format specified in {{sec-data-model}} requires one or more `SignerInfo` values.
-Multiple `SignerInfo` values allow one Attester identity, represented by a single subject DN,
-to use distinct Attestation Keys and signature algorithms. See {{sec-verif-proc}} for the
-processing rules.
 
 ## Presenter Role {#presenter}
 
@@ -502,7 +497,7 @@ The Evidence format is composed of two main sections:
 
 * An Evidence description which describes the list of reported elements.
 
-* A signature section where one or more digital signatures are offered to prove the origin of the
+* A signature section where a digital signature is offered to prove the origin of the
   Evidence description and maintain its integrity.
 
 The signature section is realized using CMS `SignedData`, as described in the data model. The remainder of this section
@@ -652,7 +647,7 @@ It is composed of a version number and a sequence of reported elements.
 For compliance with this specification, `PkixEvidence.version` MUST be `1`.
 Future specifications which make compatibility-breaking changes to `PkixEvidence` MUST increment the version number.
 
-The `content-type` signed attribute required by {{sec-cms-attributes}} places `id-ct-pkixEvidence` under every
+The `content-type` signed attribute required by {{sec-cms-attributes}} places `id-ct-pkixEvidence` under the
 Attestation Key signature. This identifies the signed data as PKIX Evidence and prevents
 a signature produced under this specification from being reinterpreted as a signature over
 another kind of content, or vice versa.
@@ -679,11 +674,11 @@ ContentInfo {
 
 SignedData {
   version              CMSVersion, -- always set to 3
-  digestAlgorithms     DigestAlgorithmIdentifiers, -- One per signer
+  digestAlgorithms     DigestAlgorithmIdentifiers, -- Of the SignerInfo
   encapContentInfo     EncapsulatedContentInfo,
   certificates         CertificateSet, -- AK cert. and path
   crls                 RevocationInfoChoices, -- MUST be absent
-  signerInfos          SET OF SignerInfo -- One or more
+  signerInfos          SET OF SignerInfo -- Exactly one
 }
 
 SignerInfo {
@@ -712,7 +707,7 @@ The following restrictions apply to the `SignedData`:
 
 * `version` MUST be 3. This follows from `eContentType` being a value other than `id-data`.
 
-* `digestAlgorithms` MUST contain the digest algorithm of each `SignerInfo`, and SHOULD NOT contain any other algorithm.
+* `digestAlgorithms` MUST contain the digest algorithm of the `SignerInfo`, and SHOULD NOT contain any other algorithm.
 
 * `encapContentInfo.eContentType` MUST be `id-ct-pkixEvidence`. `encapContentInfo.eContent` MUST be present and
   MUST contain exactly one DER-encoded `PkixEvidence`.
@@ -723,12 +718,12 @@ The following restrictions apply to the `SignedData`:
 
 * `crls` MUST be absent. Verifiers obtain revocation information according to their own validation policy.
 
-* `signerInfos` MUST contain at least one `SignerInfo`. Each `SignerInfo` is a signature by one Attestation Key of the
-  Attester. See {{sec-cms-multiple-signers}} for the limited allowed use of multiple `SignerInfo` values.
+* `signerInfos` MUST contain exactly one `SignerInfo`, which is the signature by the Attestation Key of the
+  Attester. See {{sec-cms-multiple-signers}} for the handling of multiple `SignerInfo` values by parsers.
 
 There MUST NOT be any backwards compatibility with PKCS #7 as described in Section 5.2.1 of {{RFC5652}}.
 
-Within each `SignerInfo`:
+Within the `SignerInfo`:
 
 * `version` MUST be 1 when `sid` uses `issuerAndSerialNumber` and MUST be 3 when `sid` uses `subjectKeyIdentifier`.
 
@@ -751,12 +746,11 @@ and including a certificate never establishes it as a trust anchor. Order is not
 In environments where X.509 certificates are not used, `sid` MUST use the `subjectKeyIdentifier` alternative,
 and `SignedData.certificates` MAY be absent. The key identifier is not constrained to specific details;
 it is an identifier that is shared between the Attester and the Verifier to establish which public key
-should be used to verify the signature. The full SubjectPublicKeyInfo of the Attestation Key MAY be
-asserted in the signed `ak-spki` transaction claim.
+should be used to verify the signature.
 
 ### Signed Attributes {#sec-cms-attributes}
 
-Each `SignerInfo.signedAttrs` MUST contain:
+The `SignerInfo.signedAttrs` MUST contain:
 
 * exactly one `content-type` attribute {{RFC5652}}, whose value is `id-ct-pkixEvidence`; and,
 
@@ -772,15 +766,11 @@ Generators SHOULD NOT include any other signed attributes. Verifiers MAY ignore 
 
 ### Multiple Signers {#sec-cms-multiple-signers}
 
-Multiple `SignerInfo` values are allowed to support cryptographic algorithm agility by allowing the same Attester identity to sign the
-`PkixEvidence` with multiple Attestation Keys, for example to provide resilience against cryptographic degradation
-in a hybrid fashion. All `SignerInfo` values MUST be produced by the same Attester
-identity. When the Attestation Keys are certified, each signing certificate MUST contain the same subject Distinguished Name (DN), and a distinct SPKI. Entities other than the Attester MUST NOT add a `SignerInfo`; they countersign instead, as described in {{sec-cms-countersignatures}}. For Attestation Keys that are not contained in certificates, the Evidence alone does not allow a Verifier to check the "same entity" requirement; a Verifier enforces it by out-of-band methods, as described in {{sec-verif-proc}}.
+Producers conformant to this profile MUST NOT produce Evidence containing more than one `SignerInfo`.
+Parties other than the Attester that wish to add a signature to Evidence countersign instead, as described in {{sec-cms-countersignatures}}.
 
-Every `SignerInfo` protects the same `PkixEvidence`, which MUST contain exactly one `ak-spki` transaction claim for each
-`SignerInfo`. Because these claims are inside the signed content, every signature covers the complete set of Attestation
-Keys, which allows a Verifier to detect a removed `SignerInfo`. This serves the same purpose as the `multiple-signatures`
-attribute of {{RFC5752}} without requiring an additional signed attribute. The `multiple-signatures` attribute MUST NOT be included. See {{sec-verif-proc}}.
+Parsers MAY accept Evidence containing multiple `SignerInfo` values where the semantics are defined elsewhere (for example and vs or mode,
+DN matching, any cross-binding signer attrs such as {{RFC5752}} etc). Otherwise, parsers MUST reject Evidence containing more than one `SignerInfo`.
 
 ### Countersignatures {#sec-cms-countersignatures}
 
@@ -1194,7 +1184,6 @@ for the claim value can be found.
 | ---             | ---           | ---       | ---                                      |
 | nonce           | {{RFC9711}}   | No        | id-evidence-claim-transaction-nonce      |
 | timestamp       | {{RFC9711}}   | No        | id-evidence-claim-transaction-timestamp  |
-| ak-spki         | {{&SELF}}     | Yes       | id-evidence-claim-transaction-ak-spki    |
 
 ### nonce
 
@@ -1211,20 +1200,6 @@ The time at which the Evidence was generated, according to the internal system c
 "iat" claim in {{RFC9711}}.
 
 Note that security considerations should be taken relating to the evaluation of timestamps generated by HSMs. See {{sec-cons-hsm-timestamps}}.
-
-### ak-spki
-
-This claim contains the Subject Public Key Information (SPKI) for the attestation key used to sign the Evidence. The claim value is of
-type `SubjectPublicKeyInfo`, as defined for X.509 certificates in {{RFC5280}}.
-
-This transaction claim is used to bind the content of the Evidence with the key(s) used to sign that Evidence. The importance
-of this binding is discussed in {{sec-verif-proc}}.
-
-This claim MUST be reported exactly once for each `SignerInfo` (see {{sec-cms-multiple-signers}}). Each included claim MUST refer
-to a different attestation key.
-
-When the Attestation Key is not certified by an X.509 certificate (see {{sec-cms-certificates}}), this claim is the only means by which
-the SubjectPublicKeyInfo of the Attestation Key is carried in the Evidence.
 
 ## Additional Element and Claim Types {#sec-additional-claim-types}
 
@@ -1268,7 +1243,7 @@ by the Verifier, the nonce is generally selected by the Verifier. If the Verifie
 prior to making the request. It is possible to devise schemes where a Presenter and a Verifier would agree to use a central "bell" as nonce,
 alleviating the need to transmit the nonce between the two parties prior to the generation of the Evidence.
 
-Finally, in the case where an Attester has multiple attestation keys, the Presenter needs to select the attestation key(s) that are required by the
+Finally, in the case where an Attester has multiple attestation keys, the Presenter needs to select the attestation key that is required by the
 Verifier.
 
 ## Generation of Evidence
@@ -1290,19 +1265,15 @@ in the request.
 
 The Attesting Environment collects the necessary information from the Target Environment and assembles the `PkixEvidence` structure.
 
-During the assembly of `PkixEvidence`, the Attesting Environment MUST:
-
-* include the nonce (if present) provided by the Presenter to the transaction element using the claim `claim-transaction-nonce`; and,
-
-* add a claim of type `claim-transaction-ak-spki` to the transaction element to represent each attestation key selected to sign the
-Evidence.
+During the assembly of `PkixEvidence`, the Attesting Environment MUST include the nonce (if present) provided by the Presenter
+in the transaction element using the claim `claim-transaction-nonce`.
 
 The DER encoding of `PkixEvidence` is placed in `encapContentInfo.eContent` of a `SignedData` with `eContentType` set to
-`id-ct-pkixEvidence`. For each selected attestation key, the Attesting Environment produces a `SignerInfo` according to Section 5.4 of
+`id-ct-pkixEvidence`. Using the selected attestation key, the Attesting Environment produces a single `SignerInfo` according to Section 5.4 of
 {{RFC5652}} and the profile in {{sec-cms-profile}}, with a `sid` identifying the attestation key and the required signed attributes.
 
-Finally, the `SignedData` is wrapped in a `ContentInfo`. When the attestation keys are certified, the Attesting Environment includes
-the AK certificates in `SignedData.certificates`, and MAY add intermediate certificates required by the Verifier to ascertain the validity of the provided signatures.
+Finally, the `SignedData` is wrapped in a `ContentInfo`. When the attestation key is certified, the Attesting Environment includes
+the AK certificate in `SignedData.certificates`, and MAY add intermediate certificates required by the Verifier to ascertain the validity of the provided signature.
 
 ## Verification by Presenter {#sec-req-verification}
 
@@ -1332,9 +1303,9 @@ This sub-section describes the considerations to be taken by the Verifier when h
 
 The Verifier MUST validate the received `ContentInfo` against the profile in {{sec-cms-profile}}, including DER encoding,
 the outer and encapsulated content types, the presence of `eContent`, the permitted certificate choices, the version fields,
-and the presence of at least one `SignerInfo`. Evidence that does not conform to the profile MUST be rejected.
+and the presence of exactly one `SignerInfo` (but see {{sec-cms-multiple-signers}}). Evidence that does not conform to the profile MUST be rejected.
 
-For each `SignerInfo` it evaluates, the Verifier MUST:
+For the `SignerInfo`, the Verifier MUST:
 
 1. Check that `signedAttrs` contains exactly one `content-type` attribute with the value `id-ct-pkixEvidence`,
    and exactly one `message-digest` attribute whose value matches the digest of the `eContent` octets, computed using
@@ -1345,11 +1316,9 @@ For each `SignerInfo` it evaluates, the Verifier MUST:
    * If `sid` identifies a certificate included in `SignedData.certificates`, use the subject public key of that certificate.
      If a `signing-certificate-v2` attribute is present, the Verifier MUST check it according to {{RFC5035}}.
 
-   * Otherwise, `sid` is a `subjectKeyIdentifier` and the Verifier MUST obtain the corresponding public key by some
-     implementation-specific or out-of-band mechanism. A public key carried in an `ak-spki` claim MAY be used to verify the
-     signature, but a public key included in the Evidence cannot establish its own trustworthiness: the Verifier MUST
-     establish trust in that key by other means, such as a trust anchor configured as a raw public key.
-     If no trusted key can be obtained, the `SignerInfo` fails verification.
+   * Otherwise, `sid` is a `subjectKeyIdentifier` and the Verifier MUST obtain the corresponding public key, and
+     establish trust in it, by some implementation-specific or out-of-band mechanism, such as a trust anchor configured
+     as a raw public key. If no trusted key can be obtained, the `SignerInfo` fails verification.
 
 3. Verify the signature over the DER-encoded signed attributes, as described in Section 5.6 of {{RFC5652}}.
 
@@ -1364,20 +1333,10 @@ For each `SignerInfo` it evaluates, the Verifier MUST:
 
 The certificate-based mode remains the preferred form in PKIX deployments because it provides both the public key and an X.509 identity.
 
-A Verifier MUST check every `SignerInfo` in the Evidence according to the steps above, and MUST reject the
-Evidence if any `SignerInfo` fails verification.
+The Verifier MUST reject the Evidence if the `SignerInfo` fails verification.
 
-All `SignerInfo` values MUST belong to the same Attester. When the Attestation Keys are certified, a Verifier MUST reject
-Evidence whose signing certificates do not all represent the same Attester identity as described in {{sec-cms-multiple-signers}}.
-When they are not certified, the Verifier SHOULD establish that the Attestation Keys belong to the same Attester by the same
-out-of-band means it uses to establish trust in those keys, and SHOULD reject the Evidence if it cannot.
-
-The Verifier MUST check the `transaction.ak-spki` claims against the `SignerInfo` values, and MUST reject the Evidence as
-malformed if any of the following is true:
-
-* the SubjectPublicKeyInfo of the Attestation Key of a `SignerInfo` does not match an `ak-spki` value; or,
-
-* the Evidence contains more `ak-spki` claims than `SignerInfo` values. This indicates that a `SignerInfo` has been removed.
+A Verifier that accepts Evidence containing multiple `SignerInfo` values, as permitted by {{sec-cms-multiple-signers}},
+processes them according to the specification that defines their semantics.
 
 Countersignatures, if present, are processed according to Verifier policy as described in {{sec-cms-countersignatures}}.
 
