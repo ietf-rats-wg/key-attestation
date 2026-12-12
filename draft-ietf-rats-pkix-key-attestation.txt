@@ -5,7 +5,7 @@
 RATS                                                         J.-P. Fiset
 Internet-Draft                                                  Crypto4A
 Intended status: Standards Track                            M. Ounsworth
-Expires: 13 June 2027                                     Cryptic Forest
+Expires: 15 June 2027                                     Cryptic Forest
                                                            H. Tschofenig
                                                                 UniBw M.
                                                              H. Birkholz
@@ -13,7 +13,7 @@ Expires: 13 June 2027                                     Cryptic Forest
                                                               M. Wiseman
                                                                         
                                                                 N. Smith
-                                                        10 December 2026
+                                                        12 December 2026
 
 
             Evidence Encoding for Hardware Security Modules
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 13 June 2027.
+   This Internet-Draft will expire on 15 June 2027.
 
 Copyright Notice
 
