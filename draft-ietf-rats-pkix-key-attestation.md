@@ -174,6 +174,31 @@ informative:
       - org: OASIS PKCS 11 TC
     date: 2022-08-11
     target: https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/cs01/pkcs11-spec-v3.1-cs01.html
+  Caliptra:
+    title: "Caliptra: A Datacenter System on a Chip (SoC) Root of Trust (RoT)"
+    author:
+      - org: CHIPS Alliance
+    target: https://github.com/chipsalliance/Caliptra/blob/main/doc/Caliptra.md
+  DICE.Attest:
+    title: "DICE Attestation Architecture, Version 1.1, Revision 18"
+    author:
+      - org: Trusted Computing Group
+    date: 2024-01-06
+    target: https://trustedcomputinggroup.org/wp-content/uploads/DICE-Attestation-Architecture-Version-1.1-Revision-18_pub.pdf
+  SPDM:
+    title: "Security Protocol and Data Model (SPDM) Specification, Version 1.4.0"
+    author:
+      - org: DMTF
+    date: 2025-05-15
+    seriesinfo:
+      DMTF: DSP0274
+    target: https://www.dmtf.org/sites/default/files/standards/documents/DSP0274_1.4.0.pdf
+  TPM2.0:
+    title: "Trusted Platform Module 2.0 Library Specification, Version 185"
+    author:
+      - org: Trusted Computing Group
+    date: 2026-03
+    target: https://trustedcomputinggroup.org/resource/tpm-library-specification/
 
 entity:
   SELF: "RFCthis"
@@ -1520,6 +1545,44 @@ such as the "nonce" claim of the "transaction" element, introduced in this speci
 Furthermore, the internal system clock of HSMs SHOULD NOT be relied on to enforce expiration policies.
 
 --- back
+
+# Carrying Evidence from a Hardware Root of Trust {#appendix-rot-evidence}
+
+This appendix is non-normative. Many HSMs are measured and booted by a
+separate hardware Root of Trust (RoT), such as Caliptra {{Caliptra}}, a
+TPM {{TPM2.0}}, or a DICE-based RoT {{DICE.Attest}}. That RoT produces its own
+Evidence in its own format, for example an EAT {{RFC9711}}, SPDM signed
+measurements {{SPDM}}, or a TPM quote. An Attester that wishes to carry
+this third-party Evidence inside the Evidence structure defined in this
+document can do so with the existing extension points. It does not need
+any change to this specification: the Attester defines its own object
+identifier, under an arc it controls or through registration, and
+places the RoT Evidence under that OID.
+
+There are two ways to do this: a new Element or a new Claim.
+When the RoT Evidence is complex, especially when requiring multiple pieces
+of data to be carried, it can be preferable to define a new Element type,
+identifier by a new OID, that appears in `reportedElements`
+alongside the Transaction, Platform and Key elements and holds the RoT
+Evidence as its claims. This suits cases where the RoT Evidence
+describes a distinct environment with several claims of its own.
+Alternatively, when the RoT Evidence is a single self-contained piece of
+data, or when it is tightly coupled to the platform, it can be preferable
+to define a new claim within the Platform element, also
+identified by a new OID, whose value carries the RoT Evidence. This
+suits cases where the RoT Evidence is a single opaque object about the
+same platform.
+
+Because the new element or claim sits inside `TbsEvidence`, the HSM's
+Attestation Key signature covers it. That signature shows only that the
+HSM included the RoT Evidence; the Verifier still needs to verify the
+RoT's own signature against a trust anchor for that RoT. The Attester
+may also need to bind the two, for example by chaining the`nonce`
+down into the RoT Evidence, so that the RoT Evidence cannot be replayed
+or paired with a different HSM. Verifiers that do not recognize the new
+OID will skip it, as described in Section 4.2, and appraise the
+remaining Evidence alone.
+
 
 # Samples
 
