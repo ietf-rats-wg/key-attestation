@@ -1060,7 +1060,7 @@ svg {
 </tr></thead>
 <tfoot><tr>
 <td class="left">Fiset, et al.</td>
-<td class="center">Expires 15 June 2027</td>
+<td class="center">Expires 21 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1073,12 +1073,12 @@ svg {
 <dd class="internet-draft">draft-ietf-rats-pkix-key-attestation-latest</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-12" class="published">12 December 2026</time>
+<time datetime="2026-12-18" class="published">18 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Standards Track</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2027-06-15">15 June 2027</time></dd>
+<dd class="expires"><time datetime="2027-06-21">21 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1153,7 +1153,7 @@ whether the storage properties of a key meet the requirements of a given certifi
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 15 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 21 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1217,13 +1217,10 @@ whether the storage properties of a key meet the requirements of a given certifi
             <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-information-model" class="internal xref">Information Model</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
-                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-element-type" class="internal xref">Element Type</a></p>
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-elements-and-element-types" class="internal xref">Elements and Element Types</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
-                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-element" class="internal xref">Element</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
-                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-claims-and-claim-types" class="internal xref">Claims and Claim Types</a></p>
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-claims-and-claim-types" class="internal xref">Claims and Claim Types</a></p>
 </li>
             </ul>
 </li>
@@ -1870,106 +1867,81 @@ of a Claim set.<a href="#section-4-5" class="pilcrow">¶</a></p>
 <a href="#name-relationship-between-elemen" class="selfRef">Relationship between Elements, Claims and their Types</a>
         </figcaption></figure>
 </div>
-<div id="element-type">
+<div id="elements-and-element-types">
 <section id="section-4.1">
-        <h3 id="name-element-type">
-<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-element-type" class="section-name selfRef">Element Type</a>
+        <h3 id="name-elements-and-element-types">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-elements-and-element-types" class="section-name selfRef">Elements and Element Types</a>
         </h3>
-<p id="section-4.1-1">An element is defined by its type. This specification defines three element types:<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-1">An element is a logical construct that refers to a physical or logical component of the Target Environment's state. In general, an
+element refers to a component recognized by users of the HSM, such as a user key or the platform itself.
+An element of a given element type and contains a collection of Claims. The element type
+describes the class of the element while the collection of Claims describes its state.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-2">An element <span class="bcp14">MUST</span> be reported at most once in an Evidence description. The Evidence description can
+have multiple elements of the same type (for example reporting multiple keys), but each
+element <span class="bcp14">MUST</span> relate to a different portion of the Target Environment.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
+<p id="section-4.1-3">This specification defines three element types:<a href="#section-4.1-3" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-4.1-2.1">
-            <p id="section-4.1-2.1.1">Platform : This element holds Claims that describe the state of the platform (or device)
+<li class="normal" id="section-4.1-4.1">
+            <p id="section-4.1-4.1.1">Platform : This element holds Claims that describe the state of the platform (or device)
 itself. Elements of this type hold Claims that are global
-in nature within the Target Environment.<a href="#section-4.1-2.1.1" class="pilcrow">¶</a></p>
+in nature within the Target Environment.<a href="#section-4.1-4.1.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.1-2.2">
-            <p id="section-4.1-2.2.1">Key : The elements of this type represent a cryptographic key protected within the
-Target Environment and hold Claims that describe that specific key.<a href="#section-4.1-2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-4.1-4.2">
+            <p id="section-4.1-4.2.1">Key : The elements of this type represent a cryptographic key protected within the
+Target Environment and hold Claims that describe that specific key.<a href="#section-4.1-4.2.1" class="pilcrow">¶</a></p>
 </li>
-          <li class="normal" id="section-4.1-2.3">
-            <p id="section-4.1-2.3.1">Transaction : This element is abstract in nature since it is associated with Claims
+          <li class="normal" id="section-4.1-4.3">
+            <p id="section-4.1-4.3.1">Transaction : This element is abstract in nature since it is associated with Claims
 that do not describe portions of the Target Environment. Instead, these Claims
-relate to the Evidence-generation transaction, such as a <code>nonce</code> to support freshness.<a href="#section-4.1-2.3.1" class="pilcrow">¶</a></p>
+relate to the Evidence-generation transaction, such as a <code>nonce</code> to support freshness.<a href="#section-4.1-4.3.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-4.1-3">Although this document defines a short list of element types, this list is extensible
-to allow implementers to report on elements found in their implementation and not
-covered by this specification. By using OIDs for specifying element types
-and Claim types, this format is inherently extensible.
+<p id="section-4.1-5">By using OIDs for specifying element types, this format is inherently extensible to allow implementers to report on
+elements found in their implementation and not covered by this specification.
 Implementers of this specification <span class="bcp14">MAY</span> define new custom or proprietary element types and
 place them alongside the standardized elements, or define new Claim types
-and place them inside standardized elements.<a href="#section-4.1-3" class="pilcrow">¶</a></p>
-<p id="section-4.1-4">The handling of unrecognized element types and Claim types can be specified by a profile of
+and place them inside standardized elements.<a href="#section-4.1-5" class="pilcrow">¶</a></p>
+<p id="section-4.1-6">The handling of unrecognized element types and Claim types can be specified by a profile of
 this specification, that is, a document that tailors this specification to a specific deployment
 or ecosystem. Unless such a profile specifies different handling, Verifiers <span class="bcp14">MUST</span> ignore
 unrecognized element types and Claim types and continue processing normally.
 In other words, if a given Evidence would have been acceptable without the
-unrecognized elements or Claims, then it is still acceptable with them.<a href="#section-4.1-4" class="pilcrow">¶</a></p>
-</section>
-</div>
-<div id="element">
-<section id="section-4.2">
-        <h3 id="name-element">
-<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-element" class="section-name selfRef">Element</a>
-        </h3>
-<p id="section-4.2-1">An element is a logical construct that refers to a portion of the Target Environment's state. It is
-addressable via an identifier such as a Universally Unique Identifier (UUID) or a handle (as expressed in <span>[<a href="#PKCS11" class="cite xref">PKCS11</a>]</span>). In general, an
-element refers to a component recognized by users of the HSM, such as a user key or the platform itself.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
-<p id="section-4.2-2">An element is composed of an element type and a collection of Claims. The element type
-describes the class of the element while the collection of Claims defines its state.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
-<p id="section-4.2-3">An element <span class="bcp14">MUST</span> be reported at most once in an Evidence description. The Evidence description can
-have multiple elements of the same type (for example reporting multiple keys), but each
-element <span class="bcp14">MUST</span> relate to a different portion of the Target Environment.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
-<p id="section-4.2-4">It is possible for two elements to be quite similar such as in a situation where a key is imported
-twice into an HSM. In this case, the two related elements could be associated with similar Claims. However, they
-are treated as different elements as they are reporting different portions of the Target Environment.<a href="#section-4.2-4" class="pilcrow">¶</a></p>
-<p id="section-4.2-5">The number of elements reported in an Evidence description, and their respective type, is
-left to the implementer. For a simple device where there is only one key, the list of
-reported elements could be fixed. For larger and more complex devices, the list of
-reported elements should be tailored to the intended use and authorized recipient of the Evidence.<a href="#section-4.2-5" class="pilcrow">¶</a></p>
-<p id="section-4.2-6">In particular, note that the <code>nonce</code> Claim contained within the transaction element is optional.
-It is therefore possible that the information about an extremely simple device that holds one static key
-is generated at manufacturing time and injected statically into the device instead of
-being generated on demand. This model would essentially
-off-board the Attesting Environment to be part of the manufacturing infrastructure. In the RATS
-Architecture, information provided this way is an Endorsement from the manufacturer and not
-Evidence generated by the HSM. This specification focuses on Evidence that is generated by the
-Attester for each request.<a href="#section-4.2-6" class="pilcrow">¶</a></p>
+unrecognized elements or Claims, then it is still acceptable with them.<a href="#section-4.1-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="claims-and-claim-types">
-<section id="section-4.3">
+<section id="section-4.2">
         <h3 id="name-claims-and-claim-types">
-<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-claims-and-claim-types" class="section-name selfRef">Claims and Claim Types</a>
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-claims-and-claim-types" class="section-name selfRef">Claims and Claim Types</a>
         </h3>
-<p id="section-4.3-1">Each Claim found in an element is composed of a Claim type and a value.
+<p id="section-4.2-1">Each Claim found in an element is composed of a Claim type and a value.
 Each Claim describes a portion of the state from the associated element. For example,
 a platform element could have a Claim which indicates the firmware version currently running.
 Another example is a key element with a Claim that reports whether the key is extractable
-or not.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
-<p id="section-4.3-2">A value provided by a Claim is to be interpreted within the context
-of its element and in relation to the Claim type.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
-<p id="section-4.3-3">A Claim type <span class="bcp14">MUST</span> be defined for a specific element type to reduce
+or not.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">A value provided by a Claim is to be interpreted within the context
+of its element and in relation to the Claim type.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.2-3">A Claim type <span class="bcp14">MUST</span> be defined for a specific element type to reduce
 confusion when it comes to interpretation of the value. In other words, a specific Claim type <span class="bcp14">MUST NOT</span> be used by multiple element types. For example, if a concept of "revision" is applicable to a platform
 and a key, the Claim for one element type (platform revision) should have a different identifier
-from the one for the other element type (key revision).<a href="#section-4.3-3" class="pilcrow">¶</a></p>
-<p id="section-4.3-4">The nature of the value (boolean, integer, string, bytes) and its format are dependent on the Claim type.<a href="#section-4.3-4" class="pilcrow">¶</a></p>
-<p id="section-4.3-5">This specification defines a limited set of Claim types. However, the list is extensible
+from the one for the other element type (key revision).<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+<p id="section-4.2-4">The nature of the value (boolean, integer, string, bytes) and its format are dependent on the Claim type.<a href="#section-4.2-4" class="pilcrow">¶</a></p>
+<p id="section-4.2-5">This specification defines a limited set of Claim types. However, the list is extensible
 through the IANA registration process or private OID allocation, enabling implementers to
-report additional Claims not covered by this specification.<a href="#section-4.3-5" class="pilcrow">¶</a></p>
-<p id="section-4.3-6">As for elements, the number of Claims reported within an element, and their respective type, is
-left to the implementer and should be tailored to the intended use and authorized recipient of the Evidence.<a href="#section-4.3-6" class="pilcrow">¶</a></p>
-<p id="section-4.3-7">Some Claim types permit multiple Claims of that type within an element. Others do not. For example, for a
+report additional Claims not covered by this specification.<a href="#section-4.2-5" class="pilcrow">¶</a></p>
+<p id="section-4.2-6">As for elements, the number of Claims reported within an element, and their respective type, is
+left to the implementer and should be tailored to the intended use and authorized recipient of the Evidence.<a href="#section-4.2-6" class="pilcrow">¶</a></p>
+<p id="section-4.2-7">Some Claim types permit multiple Claims of that type within an element. Others do not. For example, for a
 platform element, there can only be one "firmware version" Claim. Therefore, the associated Claim
 <span class="bcp14">MUST NOT</span> be repeated as it may lead to confusion. Other Claim definitions can allow
 multiple independent values. Therefore, the definition of a Claim specifies whether or not multiple copies of that
-Claim are allowed within an element's Claim set.<a href="#section-4.3-7" class="pilcrow">¶</a></p>
-<p id="section-4.3-8">If a Verifier detects, within a single element, multiple copies of a Claim type that should not
+Claim are allowed within an element's Claim set.<a href="#section-4.2-7" class="pilcrow">¶</a></p>
+<p id="section-4.2-8">If a Verifier detects, within a single element, multiple copies of a Claim type that should not
 be repeated, it <span class="bcp14">MUST</span> reject the Evidence as malformed. Since a Verifier ignores
-unrecognized Claim types by default, it is possible that a potential rejection is missed.<a href="#section-4.3-8" class="pilcrow">¶</a></p>
-<p id="section-4.3-9">If a Verifier encounters, within the context of an element, a repeated Claim for a type where
+unrecognized Claim types by default, it is possible that a potential rejection is missed.<a href="#section-4.2-8" class="pilcrow">¶</a></p>
+<p id="section-4.2-9">If a Verifier encounters, within the context of an element, a repeated Claim for a type where
 it is allowed, it <span class="bcp14">MUST</span> treat each one as an independent Claim and <span class="bcp14">MUST NOT</span>
-consider later ones to overwrite the previous one.<a href="#section-4.3-9" class="pilcrow">¶</a></p>
+consider later ones to overwrite the previous one.<a href="#section-4.2-9" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
