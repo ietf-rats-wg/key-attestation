@@ -99,9 +99,10 @@ normative:
     target: https://www.itu.int/rec/T-REC-X.690
 
 informative:
+  RFC5612:
   RFC5752:
   RFC6024:
-  RFC9019:
+  RFC7800:
   I-D.ietf-lamps-csr-attestation:
   I-D.ounsworth-rats-privacy-framework:
   CNSA2.0:
@@ -167,13 +168,13 @@ informative:
     date: 2022-11
     target: https://www.commoncriteriaportal.org/files/ccfiles/CC2022PART5R1.pdf
   PKCS11:
-    title: "PKCS #11 Specification Version 3.1"
+    title: "PKCS #11 Specification Version 3.2"
     author:
       - name: Dieter Bong
-      - name: Tony Cox
+      - name: Greg Scott
       - org: OASIS PKCS 11 TC
-    date: 2022-08-11
-    target: https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.1/cs01/pkcs11-spec-v3.1-cs01.html
+    date: 2026-06-03
+    target: https://docs.oasis-open.org/pkcs11/pkcs11-spec/v3.2/os/pkcs11-spec-v3.2-os.html
   Caliptra:
     title: "Caliptra: A Datacenter System on a Chip (SoC) Root of Trust (RoT)"
     author:
@@ -205,35 +206,35 @@ entity:
 
 --- abstract
 
-This document specifies a vendor-agnostic format for Evidence produced and verified within a PKIX context.
-The Evidence produced this way includes claims collected about a cryptographic module, such as a Hardware Security
+This document specifies a vendor-agnostic format for Evidence produced and verified within a Public Key Infrastructure using X.509 (PKIX) context.
+The Evidence produced this way includes Claims collected about a cryptographic module, such as a Hardware Security
 Module (HSM),
 and elements found within it such as cryptographic keys.
 
 One scenario envisaged is that the state information about the cryptographic module can be securely presented
 to a remote operator or auditor in a vendor-agnostic verifiable format.
 A more complex scenario would be to submit this Evidence to a Certification Authority to aid in determining
-whether the storage properties of this key meet the requirements of a given certificate profile.
+whether the storage properties of a key meet the requirements of a given certificate profile.
 
 --- middle
 
 # Introduction
 
-This document specifies a vendor-neutral Evidence format for remote attestation in PKIX-based environments, with a focus on hardware security modules (HSMs)
+This document specifies a vendor-agnostic Evidence format for remote attestation in PKIX-based environments, with a focus on Hardware Security Modules (HSMs)
 and cryptographic keys managed by such devices. The format enables an Attester to convey measured platform and key properties to a Verifier and, ultimately,
 to a Relying Party in a form that integrates with existing X.509-based trust infrastructures.
 
 Concretely, this specification defines:
 
-* a new CMS content type, `id-ct-pkixEvidence`, and a profile of CMS `SignedData` {{RFC5652}} that carries it, signed by an Attestation Key and optionally countersigned;
+* A new Cryptographic Message Syntax (CMS) content type, `id-ct-pkixEvidence`, and a profile of CMS `SignedData` {{RFC5652}} that carries it, signed by an Attestation Key (AK) and optionally countersigned.
 
-* an element-and-claim data model organized around transaction, platform, and key elements, identified by OIDs;
+* A data model of elements and Claims organized around transaction, platform, and key elements, identified by Object Identifiers (OIDs).
 
-* encoding and signature-verification processing rules for PKIX Evidence.
+* Encoding and signature-verification processing rules for PKIX Evidence.
 
-The design is intentionally PKIX-native. ASN.1 and DER are used to align with existing certificate tooling, certification authority workflows, and HSM implementations where non-ASN.1 formats are less common.
+The design is intentionally PKIX-native. Abstract Syntax Notation One (ASN.1) and the Distinguished Encoding Rules (DER) are used to align with existing certificate tooling, Certification Authority (CA) workflows, and HSM implementations where non-ASN.1 formats are less common.
 
-This document does not define a transport protocol for carrying Evidence, does not define Verifier appraisal policy, and
+This document does not define a transport protocol for carrying Evidence, does not define the Verifier's Appraisal Policy for Evidence, and
 does not standardize device-internal authentication/authorization mechanisms. It defines the data model and cryptographic container
 so that such mechanisms can be applied consistently across deployments.
 
@@ -250,14 +251,14 @@ auditing procedures. For example, there are devices that are certified to work i
 versions of the firmware are loaded or only if user keys are protected with specific policies.
 
 The Evidence format offered by this specification allows a platform to report its firmware level along with
-other collected claims necessary in critical deployments.
+other collected Claims necessary in critical deployments.
 
 
 ## Key import and HSM clustering
 
 Consider that an HSM is being added to a logical HSM cluster. Part of the onboarding process involves
 the newly-added HSM providing Evidence of its running state, for example that it is a genuine device from
-the same manufacturer as the existing clustered HSMs, firmware patch level, FIPS mode, etc.
+the same manufacturer as the existing clustered HSMs, its firmware patch level, and its Federal Information Processing Standards (FIPS) mode.
 It could also be required to provide information about any system-level keys required to establish
 secure cluster communication. In this scenario, the Verifier and Relying Party will typically be other HSMs in the cluster
 deciding whether or not to admit the new HSM.
@@ -276,10 +277,10 @@ an HSM is acting as Verifier and Relying Party.
 
 ## Attesting subject of a certificate issuance
 
-Prior to a Certification Authority (CA) issuing a certificate on behalf of a subject, a number of procedures
+Prior to a CA issuing a certificate on behalf of a subject, a number of procedures
 are required to verify that the subject of the certificate is associated with the key that is certified.
 In some cases, such as issuing a code signing certificate {{CNSA2.0}} {{CSBR}}, a CA must ensure that
-the subject key is located in a Hardware Security Module (HSM).
+the subject key is located in an HSM.
 
 The Evidence format offered by this specification is designed to carry the information necessary for a CA to
 assess the location of the subject key along with a number of commonly-required attributes. More specifically, a CA could
@@ -287,9 +288,8 @@ determine which HSM was used to generate the subject key, whether this device ad
 to certain jurisdiction policies (such as FIPS mode) and the constraints applied to the key (such as whether it is extractable).
 The use of Evidence in a certification request is specified in {{I-D.ietf-lamps-csr-attestation}}.
 
-For relatively simple HSM devices, storage properties such as "extractable" may always be false for all keys
-since the devices are not capable of key export and so the Evidence could be essentially a hard-coded template asserting these
-immutable attributes. However, more complex HSM devices require a more elaborate Evidence format that encompasses the
+For relatively simple HSM devices, storage properties such as `extractable` may always be false for all keys
+since the devices are not capable of key export. In this case, the corresponding Claims always carry the same values. However, more complex HSM devices require a more elaborate Evidence format that encompasses the
 mutability of these attributes.
 
 Also, a client requesting a key attestation might wish to scope down the content of the produced Evidence as
@@ -301,12 +301,12 @@ Not reducing the scope of the generated Evidence could, in some scenarios, const
 
 {::boilerplate bcp14-tagged}
 
-This specification uses a necessary mixture of PKI terminology and RATS Architecture definitions
+This specification uses a necessary mixture of Public Key Infrastructure (PKI) terminology and RATS Architecture definitions
 in order to map concepts between the two domains.
 
 The reader is assumed to be familiar with the vocabulary and concepts
 defined in the RATS Architecture ({{RFC9334}}) such as Attester,
-Relying Party, Verifier.
+Relying Party, and Verifier.
 
 The reader is assumed to be familiar with common vocabulary and concepts
 defined in {{RFC5280}} such as certificate, signature, attribute, verification and validation.
@@ -324,63 +324,67 @@ The following terms are used in this document:
 
 Attestation Key (AK):
 : Cryptographic key controlled solely by the Attester and used only for the purpose
-of producing Evidence. In other words, it is used to digitally sign the claims collected by
-the Attester.
+of producing Evidence. In other words, it is used to digitally sign the Claims collected by
+the Attester. See also Section 12.1 of {{RFC9334}}.
 
 Attester:
-: The term Attester respects the definition offered in {{RFC9334}}. In this specification, it
-is also interchangeable with "platform" or "HSM".
+: The term Attester is used as defined in {{RFC9334}}. In this specification, the terms
+Attester, platform and HSM are used interchangeably.
 
 Attesting Environment:
-: As defined in {{RFC9334}}, the Attesting Environment collects the information to be represented
+: As described in Section 3.1 of {{RFC9334}}, the Attesting Environment collects the information to be represented
 in Claims. In practical terms, an implementation may be designed with services to perform this function.
 To remain consistent with the RATS Architecture, the term "Attesting Environment" is used throughout
 this specification.
 
 Evidence:
-: The term Evidence respects the definition offered in {{RFC9334}}. In this specification, it
-refers to claims, encoded according to the format defined within this document, and signed using
-an Attestation Key.
+: The term Evidence is used as defined in {{RFC9334}}. In this specification, it
+refers to Claims, encoded according to the format defined within this document, and signed using
+an AK.
 
 Hardware Security Module (HSM):
 : A physical computing device that safeguards and manages secrets, such as cryptographic keys,
 and performs cryptographic operations based on those secrets.
 This specification takes a broad definition of what counts as an HSM to include smartcards,
-USB tokens, TPMs, cryptographic co-processors (PCI cards) and "enterprise-grade" or "cloud-service grade" HSMs
-(possibly rack mounted). In this specification, it is interchangeable with "platform" or "Attester".
+USB tokens, TPMs, cryptographic co-processors (Peripheral Component Interconnect cards) and "enterprise-grade" or "cloud-service grade" HSMs
+(possibly rack mounted). A similarly generic use of the term can be found in {{I-D.ietf-lamps-csr-attestation}}.
 
 Key Attestation:
-: Process of producing Evidence containing claims pertaining to user keys found within an HSM. In
-general, the claims include enough information about a user key and its hosting platform to allow
+: Process of producing Evidence containing Claims pertaining to user keys found within an HSM. In
+general, the Claims include enough information about a user key and its hosting platform to allow
 a Relying Party to make judicious decisions about the key, such as whether to issue a certificate for the key.
+
+PKIX:
+: Public Key Infrastructure based on X.509 certificates. Refers to the framework of technology, policies and
+procedures used to manage and distribute digital certificates based on {{RFC5280}} and related specifications.
 
 RATS:
 : Remote ATtestation procedureS. Refers to a working group within IETF and all the documents developed
 under this umbrella of efforts. This specification is developed using concepts developed in RATS but more
 particularly refers to the RATS Architecture as introduced in {{RFC9334}}.
 
-PKIX:
-: Public Key Infrastructure based on X.509 certificates. Refers to the framework of technology, policies and
-procedures used to manage and distribute digital certificates based on {{RFC5280}} and related specifications.
-
 Platform:
-: The module or device that embodies the Attester. In this specification, it is interchangeable with
-"Attester" or "HSM".
+: The module or device that embodies the Attester.
 
 Platform Attestation:
-: Process of producing Evidence containing claims pertaining to measured values associated with the platform itself. In general, the claims include
+: Process of producing Evidence containing Claims pertaining to measured values associated with the platform itself. In general, the Claims include
 enough information about the platform to allow a Relying Party to make judicious decisions about the
 platform, such as those carried out during audit reviews.
 
 Presenter:
 : Role that facilitates communication between the Attester and the Verifier. The
 Presenter initiates the operation of generating Evidence at the Attester and
-passes the generated Evidence to the Verifier. The interface by which the Presenter
-initiates Evidence generation is outside the scope of this specification.
+passes the generated Evidence to the Verifier. This role is introduced by this
+document. It is not defined in {{RFC9334}} and is unrelated to the term Presenter in {{RFC7800}}.
+
+Target Environment:
+: As described in Section 3.1 of {{RFC9334}}, the Target Environment is the environment from which the
+Attesting Environment collects Claims. In this specification, it comprises the state of the HSM that
+is observed by the Attesting Environment, such as the platform and the user keys it hosts.
 
 Trust Anchor:
-: As defined in {{RFC6024}} and {{RFC9019}}, a Trust Anchor
-"represents an authoritative element via a public key and
+: As defined in {{RFC6024}}, a Trust Anchor
+"represents an authoritative entity via a public key and
 associated data. The public key is used to verify digital
 signatures, and the associated data is used to constrain the types
 of information for which the trust anchor is authoritative." The
@@ -389,39 +393,36 @@ structure, as appropriate.
 
 Trusted Platform Module (TPM):
 : A tamper-resistant processor generally located on a computer's motherboard used to enhance attestation
-functions for the hosting platform as defined by the Trusted Computing Group. TPMs are very specialized Hardware Security Modules and generally use
-other protocols (than the one presented in this specification) to transmit Evidence.
+functions for the hosting platform as defined by the Trusted Computing Group. TPMs are very specialized HSMs and generally use
+other Evidence formats than the one presented in this specification.
 
 User Key:
-: A user key consists of a key hosted by an HSM (the platform) and intended to be used by a client
+: A user key is a key hosted by an HSM (the platform) and intended to be used by a client
 of the HSM. Other terms used for a user key are "application key", "client key" or "operational key".
-The access and operations on a user key are controlled by the HSM.
+Access to and operations on a user key are controlled by the HSM.
 
 ## Claims and measurements in generated Evidence
 
-The RATS Architecture {{RFC9334}} states that Evidence is made up of claims and that a claim is "a piece of
+The RATS Architecture {{RFC9334}} states that Evidence is made up of Claims and that a Claim is "a piece of
 asserted information, often in the form of a name/value pair". The RATS Architecture also mentions
 the concept of "measurements" that "can describe a variety of attributes of system components, such
 as hardware, firmware, BIOS, software, etc., and how they are hardened."
 
-Some HSMs have a large amount of memory and can therefore contain a substantial amount of elements that
+Some HSMs have a large amount of memory and can therefore contain a substantial number of elements that
 can be observed independently by the Attesting Environment. Each of those elements, in turn, can contain a
 number of measurable attributes.
 
 A certain level of complexity arises as multiple elements of the same class can be reported simultaneously in generated
-Evidence. In this case, multiple similar claims are reported simultaneously but associated with different elements.
+Evidence. In this case, multiple similar Claims are reported simultaneously but associated with different elements.
 
 For example, two independent user keys could be reported simultaneously in Evidence. Each key is associated with a
-SPKI (SubjectPublicKeyInfo). The measured values for the SPKI of the respective keys are different.
+SubjectPublicKeyInfo (SPKI). The measured values for the SPKI of the respective keys are different.
 
-To that end, in this specification, the claims are organized as collections where each claim is the association of
-a claim type with the measured value. The collections, in turn, are organized by "elements". An element represents a
+To that end, in this specification, the Claims are organized as collections where each Claim is the association of
+a Claim type with the measured value. The collections, in turn, are organized by "elements". An element represents a
 logical portion of the Target Environment that is observed by the Attesting Environment.
 
-Thus, an element is associated with a collection of claims. Each claim is the association of a claim type
-with a measured value.
-
-The grouping of claims into elements facilitates the comprehension of a large addressable space into
+The grouping of Claims into elements divides a large addressable space into
 portions recognizable by the user. More importantly, it curtails the produced Evidence to portions of the
 Target Environment that relate to the needs of the Verifier. See {{sec-cons-privacy}}.
 
@@ -429,28 +430,28 @@ Target Environment that relate to the needs of the Verifier. See {{sec-cons-priv
 ## Attestation Key Certificate Chain {#sec-ak-chain}
 
 The data format in this specification represents Evidence and
-requires third-party endorsement in order to establish trust. Part of this
-endorsement is a trust anchor that chains to the HSM's attestation key (AK)
-which signs the Evidence. In practice the trust anchor usually is a
+requires a third-party Endorsement in order to establish trust. Part of this
+Endorsement is the AK certificate, which chains to a Trust Anchor. The AK
+signs the Evidence. In practice the Trust Anchor usually is a
 manufacturing CA belonging to the device vendor which proves
-that the device is genuine and not counterfeit. The trust anchor can also belong
+that the device is genuine and not counterfeit. The Trust Anchor can also belong
 to the device operator as would be the case when the AK certificate is replaced
 as part of onboarding the device into a new operational environment.
 
 The AK certificate associated with the AK that signs the Evidence has the following constraints:
 
-* the certificate MUST include the Extended Key Usage (EKU) certificate extension; containing `id-kp-attestationKey`, as defined in this specification; and,
+* The certificate MUST include the Extended Key Usage (EKU) certificate extension containing `id-kp-attestationKey`, as defined in this specification.
 
-* the `KeyUsage` extension (KU) MUST have the `digitalSignature` bit set.
+* The `KeyUsage` extension MUST have the `digitalSignature` bit set.
 
 An EKU that includes only a single KeyPurposeId of `id-kp-attestationKey` SHOULD be marked as `critical`.
-The reasoning here is that the usage of a true attestation key is constrained by the security module it's
-contained by. Presenting non-attestation data for validation by this AK public key should ALWAYS fail.
+The reasoning here is that the usage of a true AK is constrained by the security module that
+contains it. Presenting non-attestation data for validation by this AK public key should always fail.
 
 An EKU that includes a KeyPurposeId of `id-kp-attestationKey` along with other attestation-related
-KeyPurposeId SHOULD NOT be marked as critical.
+KeyPurposeIds SHOULD NOT be marked as critical.
 
-These constraints apply to the certificate of the Attestation Key that produces the `SignerInfo` in the `SignedData`
+These constraints apply to the certificate of the AK that produces the `SignerInfo` in the `SignedData`
 (see {{sec-cms-profile}}). They do not apply to the certificates of countersigners
 (see {{sec-cms-countersignatures}}), which are not Attesters.
 
@@ -491,28 +492,28 @@ required to launch the process of creating the Evidence and capturing it to forw
      |                |------------>|            |
      +----------------+ Evidence(5) +------------+
 ~~~
-{: #fig-presenter title="Presenter Role"}
+{: #fig-presenter title="Evidence Generation and Conveyance via the Presenter"}
 
 
-The process of generating Evidence generally starts at the Verifier with the generation of a nonce. The nonce is used to ensure freshness
-of the Evidence and this quality is guaranteed by the Verifier. Therefore, if a nonce is used, it must be provided to the Presenter by
-the Verifier (1).
+The process of generating Evidence generally starts with a nonce, which is used to ensure the freshness of the Evidence
+(see Section 10.2 of {{RFC9334}}). If a nonce is used, it is provided to the Presenter (1). {{fig-presenter}} shows the Verifier
+as the source of the nonce. This specification does not constrain which entity generates the nonce (see {{sec-nonce}}).
 
 An Attestation Request (request) is assembled by the Presenter and submitted to the HSM (2). The Attesting Environment parses the request and
 collects the appropriate measurements from the Target Environment (3).
 
-In the previous figure, the HSM is represented as being composed of an Attesting Environment and a Target Environment. This representation is offered
-as a simplified view and implementations are not required to adhere to this separation of concerns.
-
 The Attesting Environment produces Evidence based on the collected information and returns it to the Presenter for distribution (4). Finally, the
 Presenter forwards the Evidence to the Verifier (5).
 
-The aim of the figure is to depict the position of the Presenter as an intermediate role between the Attester and the Verifier.
-The role of "Presenter" is privileged as it controls the claims included in the Evidence being generated by the Attester. However, the role is not "trusted" as
+In {{fig-presenter}}, the HSM is represented as being composed of an Attesting Environment and a Target Environment. This representation is offered
+as a simplified view and implementations are not required to adhere to this separation of concerns.
+
+{{fig-presenter}} depicts the position of the Presenter as an intermediate role between the Attester and the Verifier.
+The role of "Presenter" is privileged as it controls the Claims included in the Evidence being generated by the Attester. However, the role is not "trusted" as
 the Verifier does not have to take into account the participation of the Presenter as part of the function of appraising the Evidence.
 
-The Attestation Request is a message used by the Presenter to specify the elements and the associated claims that are included by the Attester in the
-generated Evidence. The nonce specified by the Verifier MUST be included in the Attestation Request for the Attester to include in the Evidence.
+The Attestation Request is a message used by the Presenter to specify the elements and the associated Claims that are included by the Attester in the
+generated Evidence. If a nonce is supplied, it MUST be included in the Attestation Request for the Attester to include in the Evidence.
 
 The nature and format of the Attestation Request is not dictated by this specification.
 
@@ -525,118 +526,119 @@ The Evidence format is composed of two main sections:
 * A signature section where a digital signature is offered to prove the origin of the
   Evidence description and maintain its integrity.
 
-The signature section is realized using CMS `SignedData`, as described in the data model. The remainder of this section
+The signature section is realized using CMS `SignedData`, as described in {{sec-data-model}}. The remainder of this section
 deals with the way the information is organized to form the Evidence description.
 
 The Evidence description is associated with elements to help with the organization and comprehension
 of the information. Elements are portions of the Target Environment observed by the Attesting
-Environment. Each element, in turn, is associated with a collection of claims that describes the attributes
+Environment. Each element, in turn, is associated with a collection of Claims that describes the attributes
 of the element.
 
 Therefore, the Evidence description is composed of a set of elements and each element is composed
-of a claim set.
+of a Claim set.
 
-## Element
+{{fig-info-model}} summarizes the relationships between the Evidence description, elements, Claims and their types.
 
-An element is a logical construct that refers to a portion of the Target Environment's state. It is
-addressable via an identifier such as a UUID or a handle (as expressed in {{PKCS11}}). In general, an
+~~~ aasvg
+
++----------------------+
+| Evidence description |
+| (PkixEvidence)       |
++----------+-----------+
+           | 1
+           | contains
+           | 1..n
++----------+-----------+                        +----------------------+
+| Element              | 0..n  is of type   1   | Element Type         |
+| (ReportedElement)    +------------------------+ (OID)                |
++----------+-----------+                        +----------+-----------+
+           | 1                                             | 1
+           | contains                                      | is defined for
+           | 1..n                                          | 0..n
++----------+-----------+                        +----------+-----------+
+| Claim                | 0..n  is of type   1   | Claim Type           |
+| (ReportedClaim)      +------------------------+ (OID, value syntax   |
+| value                |                        | and multiplicity)    |
++----------------------+                        +----------------------+
+~~~
+{: #fig-info-model title="Relationship between Elements, Claims and their Types"}
+
+## Elements and Element Types
+
+An element is a logical construct that refers to a physical or logical component of the Target Environment's state. In general, an
 element refers to a component recognized by users of the HSM, such as a user key or the platform itself.
-
-An element is composed of an element type and a collection of claims. The element type
-describes the class of the element while the collection of claims defines its state.
+An element of a given element type and contains a collection of Claims. The element type
+describes the class of the element while the collection of Claims describes its state.
 
 An element MUST be reported at most once in an Evidence description. The Evidence description can
 have multiple elements of the same type (for example reporting multiple keys), but each
-element MUST relate to different portions of the Target Environment.
+element MUST relate to a different portion of the Target Environment.
 
-It is possible for two elements to be quite similar such as in a situation where a key is imported
-twice in an HSM. In this case, the two related elements could be associated with similar claims. However, they
-are treated as different elements as they are reporting different portions of the Target Environment.
+This specification defines three element types:
 
-The number of elements reported in an Evidence description, and their respective type, is
-left to the implementer. For a simple device where there is only one key, the list of
-reported elements could be fixed. For larger and more complex devices, the list of
-reported elements should be tailored to the intended use and authorized recipient of the Evidence.
-
-In particular, note that the `nonce` claim contained with the Transaction element is optional,
-and therefore it is possible that an extremely simple device that holds one static key
-could have its Evidence generated at manufacturing time and injected
-statically into the device instead of
-being generated on-demand. This model would essentially
-off-board the Attesting Environment to be part of the manufacturing infrastructure. In the RATS
-Architecture, this configuration would refer to the information provided this way as an Endorsement
-provided by the manufacturer as opposed to Evidence generated by the HSM.
-
-
-## Element Type
-
-An element is defined by its type. This specification defines three element types:
-
-* Platform : This element holds claims that describe the state of the platform (or device)
-  itself. Elements of this type hold claims that are global
+* Platform : This element holds Claims that describe the state of the platform (or device)
+  itself. Elements of this type hold Claims that are global
   in nature within the Target Environment.
 
 * Key : The elements of this type represent a cryptographic key protected within the
-  Target Environment and hold claims that describe that specific key.
+  Target Environment and hold Claims that describe that specific key.
 
-* Transaction : This element is abstract in nature since it is associated with claims
-  that do not describe portions of the Target Environment. Instead, these claims
+* Transaction : This element is abstract in nature since it is associated with Claims
+  that do not describe portions of the Target Environment. Instead, these Claims
   relate to the Evidence-generation transaction, such as a `nonce` to support freshness.
 
-Although this document defines a short list of element types, this list is extensible
-to allow implementers to report on elements found in their implementation and not
-covered by this specification. By using Object Identifiers (OIDs) for specifying element types
-and claim types, this format is inherently extensible;
-implementers of this specification MAY define new custom or proprietary element types and
-place them alongside the standardized elements, or define new claim types
+By using OIDs for specifying element types, this format is inherently extensible to allow implementers to report on
+elements found in their implementation and not covered by this specification.
+Implementers of this specification MAY define new custom or proprietary element types and
+place them alongside the standardized elements, or define new Claim types
 and place them inside standardized elements.
 
-Verifiers SHOULD ignore and skip over
-unrecognized element or claim types and continue processing normally.
+The handling of unrecognized element types and Claim types can be specified by a profile of
+this specification, that is, a document that tailors this specification to a specific deployment
+or ecosystem. Unless such a profile specifies different handling, Verifiers MUST ignore
+unrecognized element types and Claim types and continue processing normally.
 In other words, if a given Evidence would have been acceptable without the
-unrecognized elements or claims, then it SHOULD still be acceptable with them.
+unrecognized elements or Claims, then it is still acceptable with them.
 
 
-## Claim Type
+## Claims and Claim Types
 
-Each claim found in an element is composed of a claim type and a value.
-Each claim describes a portion of the state from the associated element. For example,
-a platform element could have a claim which indicates the firmware version currently running.
-Another example is a key element with a claim that reports whether the key is extractable
+Each Claim found in an element is composed of a Claim type and a value.
+Each Claim describes a portion of the state from the associated element. For example,
+a platform element could have a Claim which indicates the firmware version currently running.
+Another example is a key element with a Claim that reports whether the key is extractable
 or not.
 
-A value provided by a claim is to be interpreted within the context
-of its element and in relation to the claim type.
+A value provided by a Claim is to be interpreted within the context
+of its element and in relation to the Claim type.
 
-A claim type MUST be defined for a specific element type to reduce
-confusion when it comes to interpretation of the value. In other words, a specific claim type MUST
+A Claim type MUST be defined for a specific element type to reduce
+confusion when it comes to interpretation of the value. In other words, a specific Claim type MUST
 NOT be used by multiple element types. For example, if a concept of "revision" is applicable to a platform
-and a key, the claim for one element type (platform revision) should have a different identifier
+and a key, the Claim for one element type (platform revision) should have a different identifier
 from the one for the other element type (key revision).
 
-The nature of the value (boolean, integer, string, bytes) and its format are dependent on the claim type.
+The nature of the value (boolean, integer, string, bytes) and its format are dependent on the Claim type.
 
-This specification defines a limited set of claim types. However, the list is extensible
+This specification defines a limited set of Claim types. However, the list is extensible
 through the IANA registration process or private OID allocation, enabling implementers to
-report additional claims not covered by this specification.
+report additional Claims not covered by this specification.
 
-The number of claims reported within an element, and their respective type, is
-left to the implementer. For a simple device, the reported list of claims for an element
-might be fixed. However, for larger and more complex devices, the list of reported claims
-should be tailored to the intended use and authorized recipient of the Evidence.
+As for elements, the number of Claims reported within an element, and their respective type, is
+left to the implementer and should be tailored to the intended use and authorized recipient of the Evidence.
 
-Claims of a particular type MAY be repeated within an element while others MUST NOT. For example, for a
-platform element, there can only be one "firmware version" claim. Therefore, the associated claim
-MUST NOT be repeated as it may lead to confusion. Other claim definitions can allow
-multiple independent values. Therefore, the definition of a claim specifies whether or not multiple copies of that
-claim are allowed within an element's claim set.
+Some Claim types permit multiple Claims of that type within an element. Others do not. For example, for a
+platform element, there can only be one "firmware version" Claim. Therefore, the associated Claim
+MUST NOT be repeated as it may lead to confusion. Other Claim definitions can allow
+multiple independent values. Therefore, the definition of a Claim specifies whether or not multiple copies of that
+Claim are allowed within an element's Claim set.
 
-If a Verifier detects, within a single element, multiple copies of a claim type that should not
-be repeated, it MUST reject the Evidence as malformed. Since a Verifier is encouraged to ignore
-unrecognized claim types, it is possible that a potential rejection is missed.
+If a Verifier detects, within a single element, multiple copies of a Claim type that should not
+be repeated, it MUST reject the Evidence as malformed. Since a Verifier ignores
+unrecognized Claim types by default, it is possible that a potential rejection is missed.
 
-If a Verifier encounters, within the context of an element, a repeated claim for a type where
-it is allowed, it MUST treat each one as an independent claim and MUST NOT
+If a Verifier encounters, within the context of an element, a repeated Claim for a type where
+it is allowed, it MUST treat each one as an independent Claim and MUST NOT
 consider later ones to overwrite the previous one.
 
 # Data Model {#sec-data-model}
@@ -645,10 +647,10 @@ This section describes the data model associated with generated Evidence. For ea
 deployment within the target ecosystem, ASN.1 definitions {{X680}} and DER encoding
 {{X690}} are used. A complete ASN.1 module is provided in {{sec-asn1-mod}}.
 
-Evidence is conveyed using the Cryptographic Message Syntax (CMS) {{RFC5652}}. The Evidence description
+Evidence is conveyed using CMS {{RFC5652}}. The Evidence description
 is defined as a new CMS content type, which is then signed using a profile of CMS `SignedData` (see {{sec-cms-profile}}).
 The CMS structures themselves, such as `ContentInfo`, `SignedData`, `EncapsulatedContentInfo` and `SignerInfo`, are used
-as defined in {{RFC5652}}; this document only specifies how their fields are populated.
+as defined in {{RFC5652}}. This document only specifies how their fields are populated.
 
 ## Evidence Content Type {#sec-cms-content}
 
@@ -673,23 +675,22 @@ For compliance with this specification, `PkixEvidence.version` MUST be `1`.
 Future specifications which make compatibility-breaking changes to `PkixEvidence` MUST increment the version number.
 
 The `content-type` signed attribute required by {{sec-cms-attributes}} places `id-ct-pkixEvidence` under the
-Attestation Key signature. This identifies the signed data as PKIX Evidence and prevents
+AK signature. This identifies the signed data as PKIX Evidence and prevents
 a signature produced under this specification from being reinterpreted as a signature over
 another kind of content, or vice versa.
 
 ## CMS SignedData Profile {#sec-cms-profile}
 
-This section provides a profile of CMS in which to carry `PkixEvidence`. The intention is to allow producers and consumers of this Evidence
-operating within constrained environments to implement only the small subset of CMS described here; i.e., it is an explicit design goal
-that producers and parsers do not require a full-featured CMS library. Producers MUST NOT use any CMS features that are
-not explicitly allowed by this profile. Parsers MAY reject any Evidence that does not conform to this profile, but also MAY
-silently ignore any unrecognized attributes and parse as if the profile was respected.
+This section provides a profile of CMS in which to carry `PkixEvidence`. The intention is to allow Attesters and Verifiers
+operating within constrained environments to implement only the small subset of CMS described here. It is an explicit design goal
+that Attesters and Verifiers do not require a full-featured CMS library. Attesters MUST NOT use any CMS features that are
+not explicitly allowed by this CMS profile. Unless a profile of this specification specifies different handling, Verifiers MUST reject
+Evidence that does not conform to this CMS profile (see {{sec-verif-proc}}).
 
-The CMS `ContentInfo` content type MUST always be present, and it MUST encapsulate the CMS `SignedData` content type.
-The `SignedData` content type MUST encapsulate the `PkixEvidence` content type defined in {{sec-cms-content}}.
-The complete `ContentInfo` MUST be DER encoded.
+Evidence is a CMS `ContentInfo` structure that encapsulates a `SignedData`, which in turn encapsulates
+the `PkixEvidence` content type defined in {{sec-cms-content}}. The encoding is specified in {{sec-encoding}}.
 
-The Evidence protection is summarized as follows (see {{RFC5652}} for the full syntax):
+The Evidence protection is summarized in {{fig-cms-structure}} (see {{RFC5652}} for the full syntax).
 
 ~~~
 ContentInfo {
@@ -721,6 +722,7 @@ EncapsulatedContentInfo {
   eContent             OCTET STRING -- Contains PkixEvidence
 }
 ~~~
+{: #fig-cms-structure title="Structure of CMS-Protected Evidence"}
 
 The following restrictions apply to the `ContentInfo`:
 
@@ -737,22 +739,24 @@ The following restrictions apply to the `SignedData`:
 * `encapContentInfo.eContentType` MUST be `id-ct-pkixEvidence`. `encapContentInfo.eContent` MUST be present and
   MUST contain exactly one DER-encoded `PkixEvidence`.
 
-* `certificates`, when present, MUST use only the `certificate` alternative of `CertificateChoices`; the
+* `certificates`, when present, MUST use only the `certificate` alternative of `CertificateChoices`. The
   `extendedCertificate`, `v1AttrCert`, `v2AttrCert` and `other` alternatives MUST NOT be used.
   See {{sec-cms-certificates}}.
 
 * `crls` MUST be absent. Verifiers obtain revocation information according to their own validation policy.
 
-* `signerInfos` MUST contain exactly one `SignerInfo`, which is the signature by the Attestation Key of the
-  Attester. See {{sec-cms-multiple-signers}} for the handling of multiple `SignerInfo` values by parsers.
+* `signerInfos` MUST contain exactly one `SignerInfo`, which is the signature by the AK of the
+  Attester. See {{sec-cms-multiple-signers}} for the handling of multiple `SignerInfo` values by Verifiers.
 
-There MUST NOT be any backwards compatibility with PKCS #7 as described in Section 5.2.1 of {{RFC5652}}.
+The `eContent` field MUST be encoded as specified in {{RFC5652}}, that is, as an OCTET STRING containing the DER-encoded `PkixEvidence`.
+The PKCS #7 compatible encoding discussed in Section 5.2.1 of {{RFC5652}} MUST NOT be generated. Verifiers MUST NOT apply the
+fallback decoding described there.
 
 Within the `SignerInfo`:
 
 * `version` MUST be 1 when `sid` uses `issuerAndSerialNumber` and MUST be 3 when `sid` uses `subjectKeyIdentifier`.
 
-* `sid` identifies the Attestation Key as described in {{sec-cms-certificates}}.
+* `sid` identifies the AK as described in {{sec-cms-certificates}}.
 
 * `signedAttrs` MUST be present, and MUST be as described in {{sec-cms-attributes}}.
 
@@ -760,67 +764,65 @@ Within the `SignerInfo`:
 
 ### Signer Identification and Certificates {#sec-cms-certificates}
 
-When the Attestation Key is certified by an X.509 certificate, `sid` MUST identify that AK certificate,
+When the AK is certified by an X.509 certificate, `sid` MUST identify that AK certificate,
 using either `issuerAndSerialNumber` or `subjectKeyIdentifier`, and that AK certificate MUST be included
 in `SignedData.certificates`. The AK certificate is subject to the constraints in {{sec-ak-chain}}.
 
 `SignedData.certificates` MAY also include intermediate CA certificates needed to build a
-certification path, as well as the certificates of countersigners. It is not required to include trust anchors,
-and including a certificate never establishes it as a trust anchor. Order is not significant.
+certification path, as well as the certificates of countersigners. It is not required to include Trust Anchors,
+and including a certificate never establishes it as a Trust Anchor. Order is not significant.
 
 In environments where X.509 certificates are not used, `sid` MUST use the `subjectKeyIdentifier` alternative,
-and `SignedData.certificates` MAY be absent. The key identifier is not constrained to specific details;
-it is an identifier that is shared between the Attester and the Verifier to establish which public key
+and `SignedData.certificates` MAY be absent. The key identifier is not constrained to specific details.
+It is an identifier that is shared between the Attester and the Verifier to establish which public key
 should be used to verify the signature.
 
 ### Signed Attributes {#sec-cms-attributes}
 
 The `SignerInfo.signedAttrs` MUST contain:
 
-* exactly one `content-type` attribute {{RFC5652}}, whose value is `id-ct-pkixEvidence`; and,
+* Exactly one `content-type` attribute {{RFC5652}}, whose value is `id-ct-pkixEvidence`.
 
-* exactly one `message-digest` attribute {{RFC5652}}.
+* Exactly one `message-digest` attribute {{RFC5652}}.
 
 When `sid` identifies a certificate, `signedAttrs` SHOULD contain exactly one `signing-certificate-v2`
 attribute {{RFC5035}}, whose first `ESSCertIDv2` identifies the AK certificate. This places the
 identity of the signer under the signature.
 
-`signedAttrs` MUST NOT contain a `signing-time` attribute as this data is included explicitly within the `PkixEvidence.transaction.timestamp`, as described in {{sec-cons-hsm-timestamps}}.
+`signedAttrs` MUST NOT contain a `signing-time` attribute. The time of Evidence generation is conveyed in the `timestamp` Claim of the transaction element (see {{sec-timestamp}}).
 
-Generators SHOULD NOT include any other signed attributes. Verifiers MAY ignore signed attributes that they do not recognize or MAY reject as malformed.
+Attesters SHOULD NOT include any other signed attributes. Verifiers MAY ignore signed attributes that they do not recognize or MAY reject as malformed.
 
 ### Multiple Signers {#sec-cms-multiple-signers}
 
-Producers conformant to this profile MUST NOT produce Evidence containing more than one `SignerInfo`.
+Attesters conformant to this profile MUST NOT produce Evidence containing more than one `SignerInfo`.
 Parties other than the Attester that wish to add a signature to Evidence countersign instead, as described in {{sec-cms-countersignatures}}.
 
-Parsers MAY accept Evidence containing multiple `SignerInfo` values where the semantics are defined elsewhere (for example and vs or mode,
-DN matching, any cross-binding signer attrs such as {{RFC5752}} etc). Otherwise, parsers MUST reject Evidence containing more than one `SignerInfo`.
+Verifiers MAY accept Evidence containing multiple `SignerInfo` values where the semantics are defined elsewhere. Examples of such semantics are
+whether all signatures or any one of them need to verify, how signers are matched by distinguished name, and the use of cross-binding
+signed attributes such as the one defined in {{RFC5752}}. Otherwise, Verifiers MUST reject Evidence containing more than one `SignerInfo`.
 
 ### Countersignatures {#sec-cms-countersignatures}
 
-A party other than the Attester, for example a third party Endorser, MAY
+A party other than the Attester, for example a third-party Endorser, MAY
 countersign a `SignerInfo` by adding a `countersignature` attribute (Section 11.4 of {{RFC5652}}) to that `SignerInfo`'s
 `unsignedAttrs`. A countersignature signs the `signature` value of the `SignerInfo` it is attached to, and therefore
-endorses that Attestation Key signature, rather than the Evidence directly.
+endorses that AK signature, rather than the Evidence directly.
 
-Countersigners are not Attesters, they are Endorsers. The AK certificate constraints of {{sec-ak-chain}} do not apply to
-countersigners. Other than allowing for their inclusion, this specification does not specify the processing rules for countersignatures.
-Implementations or specifications that make use of countersignatures SHOULD include a signed attr within the countersignature's
+Countersigners are not Attesters. They are Endorsers. Other than allowing for their inclusion, this specification does not specify the processing rules for countersignatures.
+Implementations or specifications that make use of countersignatures SHOULD include a signed attribute within the countersignature's
 `SignerInfo` that allows the Verifier to establish the type of countersignature and therefore the processing rules to apply.
 
 Verifiers that do not implement countersignatures MUST ignore `unsignedAttrs`.
 
+Since `unsignedAttrs` are not covered by the AK signature, the removal of a countersignature cannot be detected.
 
-Since `unsignedAttrs` are not covered by the Attestation Key signature, the removal of a countersignature cannot be detected.
-
-An intended use case for counter signatures is for HSMs within a cluster to assert that they contain the same key stored under the same properties. Another intended use case is for adding counter-signatures by auditing infrastructure, or to add additional endorsement information such as external endorsements of the HSM's certification status. HSM vendors MAY add proprietary attributes to the counter-signature SignerInfo to indicate a clustering relationship or carry additional endorsement information, which a generic parser MAY ignore.
+An intended use case for countersignatures is for HSMs within a cluster to assert that they contain the same key stored under the same properties. Another intended use case is for adding countersignatures by auditing infrastructure, or to add additional Endorsement information such as external Endorsements of the HSM's certification status. HSM vendors MAY add proprietary attributes to the countersignature SignerInfo to indicate a clustering relationship or carry additional Endorsement information, which a Verifier MAY ignore.
 
 ## Elements and Claims {#sec-elements-claims}
 
 As described in {{sec-info-model}}, the `PkixEvidence` is a collection of elements. Each element
-is associated with a type that defines its class. The element types are represented by object identifiers
-(OIDs). The following ASN.1 fragment defines the structures associated with elements:
+is associated with a type that defines its class. The element types are represented by OIDs. The following ASN.1 fragment defines the structures associated with elements:
 
 ~~~ asn.1
 ReportedElement ::= SEQUENCE {
@@ -838,9 +840,8 @@ id-evidence-element-key         OBJECT IDENTIFIER ::=
     { id-evidence-element 2 }
 ~~~
 
-In turn, elements are composed of a collection of claims. Each claim is composed of a type and a value.
-The claim types are represented by object identifiers (OIDs). The
-following ASN.1 fragment defines the structures associated with claims:
+The Claim types are also represented by OIDs. The
+following ASN.1 fragment defines the structures associated with Claims:
 
 ~~~ asn.1
 CLAIM ::= CLASS {
@@ -862,15 +863,15 @@ ClaimSet CLAIM ::= {
 }
 ~~~
 
-The `ClaimSet` object set in the complete ASN.1 module is extensible. This allows future or proprietary claim types to be encoded without changing the `ReportedClaim` syntax. A Verifier that does not recognize a claim type SHOULD ignore that claim as described in {{sec-info-model}}, unless local policy requires rejection. Every reported claim contains a value.
+The `ClaimSet` object set in the complete ASN.1 module is extensible. This allows future or proprietary Claim types to be encoded without changing the `ReportedClaim` syntax. The handling of unrecognized Claim types by a Verifier is described in {{sec-info-model}}. Every reported Claim contains a value.
 
-Each claim type SHOULD be associated with a single element type. Therefore, it is encouraged
-to define claim types grouped with their respective element type.
+Each Claim type MUST be associated with a single element type (see {{sec-info-model}}). Therefore, it is encouraged
+to define Claim types grouped with their respective element type.
 
-The nature of a claim value is dictated by the claim type. When a claim type is defined, the
+The nature of a Claim value is dictated by the Claim type. When a Claim type is defined, the
 definition must include the type of the value, its semantics and interpretation.
 
-The following ASN.1 fragment illustrates how a claim is associated with a type, in this case the
+The following ASN.1 fragment illustrates how a Claim is associated with a type, in this case the
 OID `id-evidence-claim-transaction-nonce` and the expected data format (OCTET STRING).
 
 ~~~ asn.1
@@ -883,23 +884,23 @@ claim-transaction-nonce CLAIM ::= {
 }
 ~~~
 
-The remainder of this section describes the element types and their associated claims.
+The remainder of this section describes the element types and their associated Claims.
 
 
 ## Platform Element
 
 A platform element reports information about the device where the Evidence is generated and is
-composed of a collection of claims that are global to the Target Environment.
+composed of a collection of Claims that are global to the Target Environment.
 It is associated with the type identifier `id-evidence-element-platform`.
 
 A platform element, if provided, MUST be included only once within the generated Evidence. If a
 Verifier encounters multiple elements of type `id-evidence-element-platform`, it MUST
 reject the Evidence as malformed.
 
-The following table lists the claims for a platform element (platform claims) defined
-within this specification. In cases where the claim is borrowed from another specification,
+{{tab-platform-claims}} lists the Claims for a platform element (platform Claims) defined
+within this specification. In cases where the Claim is borrowed from another specification,
 the "Reference" column refers to the specification where the semantics
-for the claim value can be found.
+for the Claim value can be found.
 
 | Claim Type      | Reference      | Multiple? | OID                                      |
 | ---             | ---            | ---       | ---                                      |
@@ -922,43 +923,45 @@ for the claim value can be found.
 | ccscheme        | {{CC2022P1}}   | No        | id-evidence-claim-platform-ccscheme      |
 | ccrequirement   | {{CC2022P1}}   | No        | id-evidence-claim-platform-ccrequirement |
 | cceallevel      | {{CC2022P5}}   | No        | id-evidence-claim-platform-cceallevel    |
+{: #tab-platform-claims title="Platform Claims"}
 
-Each claim defined in the table above is described in the following sub-sections.
+Each Claim listed in {{tab-platform-claims}} is described in the following sections.
 
 ### vendor
 
 A human-readable string that reports the name of the device's manufacturer. This field is for informational
 purposes only and should not be used in any automated mechanism to compare the Evidence. For the purposes of comparison,
-the claims `oemid` and `hwmodel` should be used.
+the Claims `oemid` and `hwmodel` should be used.
 
 If the device is submitted to FIPS validation, this string should correspond to the vendor field of the submission.
 
 ### oemid, hwmodel, hwversion, swname, swversion, dbgstat, uptime, bootcount
 
-These claims are defined in {{RFC9711}} and are reused in this specification for interoperability. Small
-descriptions are offered for each to ease the reading of this specification. In case of confusion between the
-description offered here and the one in {{RFC9711}}, the definition offered in the latter shall prevail.
+The semantics of these Claims are defined in {{RFC9711}} and are reused in this specification for interoperability.
+Their ASN.1 encoding is defined in this specification. Short
+descriptions are offered for each to ease the reading of this specification. In case of conflict between the
+description offered here and the semantics defined in {{RFC9711}}, the latter prevail.
 
-The claim "oemid" uniquely identifies the Original Equipment Manufacturer (OEM) of the HSM. This is a
-sequence of bytes and is not meant to be a human readable string.
+The Claim `oemid` uniquely identifies the Original Equipment Manufacturer (OEM) of the HSM. This is a
+sequence of bytes and is not meant to be a human-readable string.
 
-The claim "hwmodel" differentiates models, products, and variants manufactured by a particular OEM. A model
-must be unique within a given "oemid". This is a sequence of bytes and is not meant to be a human readable string.
+The Claim `hwmodel` differentiates models, products, and variants manufactured by a particular OEM. A model
+must be unique within a given `oemid`. This is a sequence of bytes and is not meant to be a human-readable string.
 
-The claim "hwversion" is a text string reporting the version of the hardware. This claim must be
-interpreted along with the claim "hwmodel".
+The Claim `hwversion` is a text string reporting the version of the hardware. This Claim must be
+interpreted along with the Claim `hwmodel`.
 
-The claim "swname" is a text string reporting the name of the firmware running on the platform.
+The Claim `swname` is a text string reporting the name of the firmware running on the platform.
 
-The claim "swversion" differentiates between the various revisions of a firmware offered for the platform. This
-is a string that is expected to be human readable.
+The Claim `swversion` differentiates between the various revisions of a firmware offered for the platform. This
+is a string that is expected to be human-readable.
 
-The claim "dbgstat" refers to the state of the debug facilities offered by the HSM. This is an integer
+The Claim `dbgstat` refers to the state of the debug facilities offered by the HSM. This is an integer
 value describing the current state as described in {{RFC9711}}.
 
-The claim "uptime" reports the number of seconds that have elapsed since the HSM was last booted.
+The Claim `uptime` reports the number of seconds that have elapsed since the HSM was last booted.
 
-The claim "bootcount" reports the number of times the HSM was booted.
+The Claim `bootcount` reports the number of times the HSM was booted.
 
 ### hwserial
 
@@ -967,7 +970,7 @@ on the case or on an applied sticker.
 
 ### fipsboot, fipsver, fipslevel and fipsmodule
 
-FIPS 140-3 CMVP validation places stringent requirements on the mode of operation of the device and the cryptography offered by the module,
+FIPS 140-3 Cryptographic Module Validation Program (CMVP) validation places stringent requirements on the mode of operation of the device and the cryptography offered by the module,
 including restricting cryptographic services to approved (or explicitly allowed) security functions, certain requirements on entropy sources, and extensive start-up self-tests.
 FIPS 140-3 offers compliance levels 1 through 4 with increasingly strict requirements. Many HSMs include a configuration setting that allows
 the device to be taken out of FIPS mode and thus enable additional functionality or performance, and some offer configuration settings to change between compliance levels.
@@ -976,26 +979,26 @@ the device to be taken out of FIPS mode and thus enable additional functionality
 refers to the "security level", both as defined in {{ISO19790}}. Guidance on how a module indicates that it is operating in the approved mode is provided in {{FIPS140-3-IG}}.
 The module name and overall security level of a validated module are documented in its Security Policy, whose content is specified in {{SP800-140B}}.
 
-The boolean claim `fipsboot` indicates whether the device is currently operating in FIPS mode. When the claim value is "true", the HSM is running in compliance with the
-FIPS 140 restrictions. If the value of this claim is "false", then the HSM is not
+The boolean Claim `fipsboot` indicates whether the device is currently operating in FIPS mode. When the Claim value is "true", the HSM is running in compliance with the
+FIPS 140 restrictions. If the value of this Claim is "false", then the HSM is not
 restricted to the behavior limited by compliance.
 
 A `fipsboot` value of "true" indicates that the module is in an approved mode of operation as described in its Security Policy.
 It is not, by itself, the per-service indicator required by {{ISO19790}} section 7.2.4.2. As clarified in {{FIPS140-3-IG}} IG 2.4.C,
 a module-level indicator satisfies that requirement only when the module, in that mode, prevents the use of any non-approved service.
 
-The textual claim `fipsver` indicates the version of the FIPS CMVP specification with which the device's operational mode is compliant. At the time of writing, the string "FIPS 140-3" SHOULD be used; devices operating under the legacy {{FIPS140-2}} specification MAY report "FIPS 140-2".
+The textual Claim `fipsver` indicates the version of the FIPS CMVP specification with which the device's operational mode is compliant. At the time of writing, the string "FIPS 140-3" SHOULD be used. Devices operating under the legacy {{FIPS140-2}} specification MAY report "FIPS 140-2".
 
-The integer claim `fipslevel` indicates the overall compliance level to which the device is currently operating and MUST only be 1, 2, 3, or 4. The `fipslevel` claim has no meaning if `fipsboot` is absent or `false`.
+The integer Claim `fipslevel` indicates the overall compliance level to which the device is currently operating and MUST only be 1, 2, 3, or 4. The `fipslevel` Claim has no meaning if `fipsboot` is absent or "false".
 
-The claim `fipsmodule` is a textual field used to represent the name of the module that was submitted to CMVP for validation. The information derived by combining this claim with the vendor name shall
+The Claim `fipsmodule` is a textual field used to represent the name of the module that was submitted to CMVP for validation. The information derived by combining this Claim with the vendor name shall
 be sufficient to find the associated records in the CMVP database.
 
-The FIPS status information found in Evidence indicates only the mode of operation of the device and is not authoritative of its validation status.
-This information is available in the NIST CMVP database of validated modules {{CMVP}} or by contacting the device vendor.
+The FIPS status information found in Evidence indicates only the mode of operation of the device and is not authoritative for its validation status.
+The validation status is available in the NIST CMVP database of validated modules {{CMVP}} or by contacting the device vendor.
 As an example, some devices may have the option to enable FIPS mode in configuration even if the vendor has not submitted this model for validation. As another example,
 a device may be running in a mode consistent with FIPS Level 3 but the device was only validated at Level 2.
-A Relying Party wishing to know the validation status of the device MUST couple the device state information contained in the Evidence with a valid FIPS CMVP certificate for the device.
+A Verifier wishing to know the validation status of the device MUST couple the device state information contained in the Evidence with a valid FIPS CMVP certificate for the device.
 
 ### ccmoduleid, ccboot, ccscheme, ccrequirement and cceallevel
 
@@ -1010,25 +1013,25 @@ or performance, and some offer configuration settings to change between complian
 In this section, the evaluation, validation or certification scheme is referred to simply as the "certification scheme", and the evaluation,
 validation or certification of a module is referred to simply as its "certification".
 
-The claim `ccmoduleid` is a textual field used to represent the name of the module that was submitted to the certification scheme for certification.
-The information derived by combining this claim with the vendor name shall be sufficient to manually find the associated records in the certification databases.
+The Claim `ccmoduleid` is a textual field used to represent the name of the module that was submitted to the certification scheme for certification.
+The information derived by combining this Claim with the vendor name shall be sufficient to manually find the associated records in the certification databases.
 
-The boolean claim `ccboot` indicates whether the device was booted in, and has been continuously operating in, the Common Criteria certified mode.
-Among other restrictions, this means that only the restricted algorithm set is available. When the claim value is "true", the HSM has been running in
-compliance with the claimed restrictions since its last boot. If the value of this claim is "false", then the HSM is not restricted to
-the behavior limited by Common Criteria compliance; the claims `ccscheme`, `ccrequirement` and `cceallevel` then have no meaning and SHOULD be omitted.
+The boolean Claim `ccboot` indicates whether the device was booted in, and has been continuously operating in, the Common Criteria certified mode.
+Among other restrictions, this means that only the restricted algorithm set is available. When the Claim value is "true", the HSM has been running in
+compliance with the claimed restrictions since its last boot. If the value of this Claim is "false", then the HSM is not restricted to
+the behavior limited by Common Criteria compliance. In that case, the Claims `ccscheme`, `ccrequirement` and `cceallevel` have no meaning and SHOULD be omitted.
 
-The textual claim `ccscheme` indicates the name and the version of the certification scheme specification with which the device's operational mode is compliant.
+The textual Claim `ccscheme` indicates the name and the version of the certification scheme specification with which the device's operational mode is compliant.
 At the time of writing, the strings "ISO15408 v3.1r5", "ISO15408:2022", "ISO15408:2026", "CCRA v3.1r5", "CCRA:2022" and "EUCC" are defined, but any other scheme
 can be named if the intended Verifier has knowledge about it.
 
-The textual claim `ccrequirement` indicates the name and the version of the requirements with which the device's operational mode is compliant. For the Common Criteria
+The textual Claim `ccrequirement` indicates the name and the version of the requirements with which the device's operational mode is compliant. For the Common Criteria
 schemes, a particular Protection Profile or a proprietary Security Target is the requirement to be satisfied. At the time of writing, when the value of `ccscheme`
 begins with "ISO15408", "CCRA" or "EUCC", the values "EN 419 221-5:2018", "EN 419 241-2:2019" and "SecurityTarget:STversion" (where "STversion" is replaced with the exact version of the Security Target
 of the device) are defined, but any other requirement, specification or standard can be named if the intended Verifier has knowledge about it.
 
-The textual claim `cceallevel` indicates the assurance level of the certification under which the device is currently operating. When the value of `ccscheme`
-begins with "ISO15408", "CCRA" or "EUCC", `cceallevel` describes the Evaluation Assurance Level achieved (see {{CC2022P5}}) and MUST use the following syntax, expressed in EBNF:
+The textual Claim `cceallevel` indicates the assurance level of the certification under which the device is currently operating. When the value of `ccscheme`
+begins with "ISO15408", "CCRA" or "EUCC", `cceallevel` describes the Evaluation Assurance Level achieved (see {{CC2022P5}}) and MUST use the following syntax, expressed in Extended Backus-Naur Form (EBNF):
 
 ~~~
 EAL_desc        = "EAL", Level, [ "+", SAR, { ",", SAR } ] ;
@@ -1052,16 +1055,16 @@ be multiple key elements found in Evidence, but each reported key element MUST
 describe a different key observed from the Target Environment. Two key elements may represent the same underlying cryptographic key
 (keys with the exact same value) but they must be different portions of the Target Environment.
 
-A key element is composed of a collection of claims relating to the cryptographic key. At
-minimum, a key element MUST report the claim "identifier" to uniquely identify this cryptographic
+A key element is composed of a collection of Claims relating to the cryptographic key. At
+minimum, a key element MUST report the Claim `identifier` to uniquely identify this cryptographic
 key from any others found in the same Target Environment.
 
 A Verifier that detects Evidence with multiple key elements referring to the
 same addressable key MUST reject the Evidence.
 
-The following table lists the claims for a key element defined
+{{tab-key-claims}} lists the Claims for a key element defined
 within this specification. The "Reference" column refers to the specification where the semantics
-for the claim can be found.
+for the Claim can be found.
 
 | Claim Type        | Reference   | Multiple? | OID                                     |
 | ---               | ---         | ---       | ---                                     |
@@ -1074,75 +1077,76 @@ for the claim can be found.
 | device-bound      | {{&SELF}}   | No        | id-evidence-claim-key-device-bound      |
 | expiry            | {{&SELF}}   | No        | id-evidence-claim-key-expiry            |
 | purpose           | {{&SELF}}   | No        | id-evidence-claim-key-purpose           |
+{: #tab-key-claims title="Key Claims"}
 
-An attestation key might be visible to a client of the device and be reported along with other cryptographic keys. Therefore,
-it is acceptable to include a key element providing claims about an attestation key like any other cryptographic key. An
-implementation MAY reject the generation of Evidence if it relates to an attestation key.
+An AK might be visible to a client of the device and be reported along with other cryptographic keys. Therefore,
+it is acceptable to include a key element providing Claims about an AK like any other cryptographic key. An
+implementation MAY refuse to generate Evidence that contains a key element describing an AK.
 
 ### identifier
 
 A human-readable string that uniquely identifies the cryptographic key. This value often contains
 a UUID but could also have a numeric value expressed as text or any other textual description.
 
-This claim MAY be repeated as some environments have more than one way to refer to a
+This Claim MAY be repeated as some environments have more than one way to refer to a
 cryptographic key.
 
 ### spki
 
-The value of this claim is the SubjectPublicKeyInfo (see {{RFC5280}}) associated with the cryptographic key.
+The value of this Claim is the SubjectPublicKeyInfo (see {{RFC5280}}) associated with the cryptographic key.
 
 ### extractable, sensitive, never-extractable, local
 
-These claims are defined as key attributes in {{PKCS11}} and reused in this specification for interoperability. Small
-descriptions are offered for each to ease the reading of this specification. In case of confusion between the
+These Claims are defined as key attributes in {{PKCS11}} and reused in this specification for interoperability. Short
+descriptions are offered for each to ease the reading of this specification. In case of conflict between the
 description offered here and the one in {{PKCS11}}, the definition offered in the latter shall prevail.
 
-The claim "extractable" indicates that the key can be exported from the HSM. Corresponds directly to the attribute CKA_EXTRACTABLE
-found in PKCS#11.
+The Claim `extractable` indicates that the key can be exported from the HSM. It corresponds directly to the attribute CKA_EXTRACTABLE
+found in PKCS #11.
 
-The claim "sensitive" indicates that the value of the key cannot leave the HSM in plaintext. Corresponds directly to the attribute CKA_SENSITIVE
-found in PKCS#11.
+The Claim `sensitive` indicates that the value of the key cannot leave the HSM in plaintext. It corresponds directly to the attribute CKA_SENSITIVE
+found in PKCS #11.
 
-The claim "never-extractable" indicates if the key was never extractable from the HSM throughout the life of the key. Corresponds
-directly to the attribute CKA_NEVER_EXTRACTABLE found in PKCS#11.
+The Claim `never-extractable` indicates whether the key has never been extractable from the HSM throughout the life of the key. It corresponds
+directly to the attribute CKA_NEVER_EXTRACTABLE found in PKCS #11.
 
-The claim "local" indicates whether the key was generated locally or imported. Corresponds directly to the attribute CKA_LOCAL
-found in PKCS#11.
+The Claim `local` indicates whether the key was generated locally or imported. It corresponds directly to the attribute CKA_LOCAL
+found in PKCS #11.
 
 ### device-bound
 
-The boolean claim `device-bound` indicates whether the key is unique to the device on which it is hosted. When the claim value is "true", the device asserts that:
+The boolean Claim `device-bound` indicates whether the key is unique to the device on which it is hosted. When the Claim value is "true", the device asserts that:
 
-* the key was generated on the device;
+* The key was generated on the device.
 
-* the key has never been exported from the device, in any form; and,
+* The key has never been exported from the device, in any form.
 
-* the device offers no means to export the key in the future. This includes, but is not limited to, export in plaintext, export wrapped by another key,
+* The device offers no means to export the key in the future. This includes, but is not limited to, export in plaintext, export wrapped by another key,
   backup, cloning, and migration to another device.
 
 The assertion applies to every means by which the key could leave the device, whether or not this specification
-defines a claim for it. In particular, a device that reports `device-bound` as "true" asserts that none of the following
+defines a Claim for it. In particular, a device that reports `device-bound` as "true" asserts that none of the following
 can reveal the key or let it be reconstructed outside the device:
 
-* vendor-specific or proprietary mechanisms, including mechanisms not defined by PKCS#11 or any other standard API;
+* Vendor-specific or proprietary mechanisms, including mechanisms not defined by PKCS #11 or any other standard API.
 
-* splitting the key into shares or components (for example, M-of-N secret sharing), even if no single share reveals the key;
+* Splitting the key into shares or components (for example, M-of-N secret sharing), even if no single share reveals the key.
 
-* administrative, maintenance, recovery or manufacturer interfaces, including interfaces available only to the vendor;
+* Administrative, maintenance, recovery or manufacturer interfaces, including interfaces available only to the vendor.
 
-* debug interfaces, diagnostic modes, firmware updates or changes to the device's configuration or operating mode; and,
+* Debug interfaces, diagnostic modes, firmware updates or changes to the device's configuration or operating mode.
 
-* exporting any value from which the key can be derived or recomputed outside the device.
+* Exporting any value from which the key can be derived or recomputed outside the device.
 
 A device that cannot make this assertion for all export mechanisms, including those it may enable in the future, MUST NOT report
 `device-bound` as "true".
 
-When the value of this claim is "false", the device makes no such assertion. A value of "false" does not by itself indicate that the key is extractable or
+When the value of this Claim is "false", the device makes no such assertion. A value of "false" does not by itself indicate that the key is extractable or
 was imported.
 
-A key for which `device-bound` is "true" can be understood as having attributes that the key claims "local", "extractable" and "never-extractable" express individually
+A key for which `device-bound` is "true" can be understood as having attributes that the key Claims `local`, `extractable` and `never-extractable` express individually
 with the values "true", "false" and "true" respectively, but with the additional guarantee that no configuration change or future operation can make the key
-leave the device. If a key element reports `device-bound` as "true" along with any of the claims "local", "extractable" or "never-extractable" with a contradicting value,
+leave the device. If a key element reports `device-bound` as "true" along with any of the Claims `local`, `extractable` or `never-extractable` with a contradicting value,
 a Verifier MUST reject the Evidence as malformed.
 
 ### expiry
@@ -1153,10 +1157,10 @@ Note that security considerations should be taken relating to HSMs and their int
 
 ### purpose
 
-Reports the key purposes, also referred to as key capabilities, associated with the subject key. Since multiple purposes can be associated with a single key,
-the value of this claim is a list of purposes, each reported as an object identifier (OID).
+Reports the key purposes, also referred to as key capabilities, associated with the key. Since multiple purposes can be associated with a single key,
+the value of this Claim is a list of purposes, each reported as an OID.
 
-The value of this claim is the DER encoding of the following structure:
+The value of this Claim is the DER encoding of the following structure:
 
 ~~~ asn.1
 
@@ -1169,10 +1173,10 @@ KeyPurposes ::= SEQUENCE OF OBJECT IDENTIFIER
 
 ~~~
 
-The following table describes the key purposes defined in this specification. The key purposes offered are based on key
-attributes provided by PKCS#11. Each purpose is assigned an object identifier (OID).
+{{tab-key-purposes}} describes the key purposes defined in this specification. The key purposes offered are based on key
+attributes provided by PKCS #11. Each purpose is assigned an OID.
 
-| Capability       | PKCS#11            | OID                                       |
+| Capability       | PKCS #11            | OID                                       |
 | ---              | ---                | ---                                       |
 | encrypt          | CKA_ENCRYPT        | id-evidence-key-capability-encrypt        |
 | decrypt          | CKA_DECRYPT        | id-evidence-key-capability-decrypt        |
@@ -1185,63 +1189,64 @@ attributes provided by PKCS#11. Each purpose is assigned an object identifier (O
 | derive           | CKA_DERIVE         | id-evidence-key-capability-derive         |
 | decapsulate      | CKA_DECAPSULATE    | id-evidence-key-capability-decapsulate    |
 | encapsulate      | CKA_ENCAPSULATE    | id-evidence-key-capability-encapsulate    |
+{: #tab-key-purposes title="Key Purposes"}
 
-The use of an object identifier to report a purpose allows third parties to extend this list to support
+The use of an OID to report a purpose allows third parties to extend this list to support
 implementations that have other key purposes.
 
 ## Transaction Element
 
 A transaction element is associated with the type `id-evidence-element-transaction`. This is
 an abstract element and does not relate to any state found in the Target Environment. Instead, it
-groups together claims that relate to the generation of the Evidence.
+groups together Claims that relate to the generation of the Evidence.
 
-For example, a Verifier can supply a `nonce` for the generation of Evidence. This
-`nonce` is included in the Evidence to support
-the freshness of the Evidence. The `nonce` is not related to any portion of the Target Environment
-and the transaction element is used to gather those values into claims.
+For example, a nonce supplied for the generation of Evidence is not related to any portion of the Target Environment.
+The transaction element is used to gather such values into Claims.
 
 A transaction element, if provided, MUST be included only once within the reported elements. If a
 Verifier detects multiple elements of type `id-evidence-element-transaction`, it MUST
 reject the Evidence.
 
-The following table lists the claims for a transaction element defined
+{{tab-transaction-claims}} lists the Claims for a transaction element defined
 within this specification. The "Reference" column refers to the specification where the semantics
-for the claim value can be found.
+for the Claim value can be found.
 
 
 | Claim Type      | Reference     | Multiple? | OID                                      |
 | ---             | ---           | ---       | ---                                      |
 | nonce           | {{RFC9711}}   | No        | id-evidence-claim-transaction-nonce      |
 | timestamp       | {{RFC9711}}   | No        | id-evidence-claim-transaction-timestamp  |
+{: #tab-transaction-claims title="Transaction Claims"}
 
-### nonce
+### nonce {#sec-nonce}
 
-The claim `nonce` is used to provide "freshness" quality as to the generated Evidence. If a nonce is used, it MUST be generated by the Verifier and
-conveyed to the Attester, possibly through a Presenter. The Attester MUST include the nonce unchanged in the generated Evidence. The mechanism by which
-the nonce is conveyed to the Attester is outside the scope of this specification.
+The Claim `nonce` is used to establish the freshness of the generated Evidence (see Section 10.2 of {{RFC9334}}). The nonce is supplied
+to the Attester from outside, possibly through a Presenter. This specification does not constrain which entity generates the nonce. In the
+RATS Architecture {{RFC9334}}, the nonce is typically generated by the Verifier. Depending on the deployment, it can also be generated by
+another entity, such as the Relying Party. If a nonce is supplied, the Attester MUST include it unchanged in the generated Evidence.
 
-This claim is similar to the "eat_nonce" as defined in {{RFC9711}}. According to that specification, this claim may be specified multiple times with
-different values. However, within the scope of this specification, the "nonce" value can be specified only once within a transaction.
+This Claim is similar to the `eat_nonce` Claim as defined in {{RFC9711}}. According to that specification, this Claim may be specified multiple times with
+different values. However, within the scope of this specification, the `nonce` value can be specified only once within a transaction.
 
-### timestamp
+### timestamp {#sec-timestamp}
 
 The time at which the Evidence was generated, according to the internal system clock of the Attesting Environment. This is similar to the
-"iat" claim in {{RFC9711}}.
+`iat` Claim in {{RFC9711}}.
 
 Note that security considerations should be taken relating to the evaluation of timestamps generated by HSMs. See {{sec-cons-hsm-timestamps}}.
 
 ## Additional Element and Claim Types {#sec-additional-claim-types}
 
-It is expected that HSM vendors will register additional Element and Claim types by assigning OIDs from their own proprietary OID arcs to hold data describing additional proprietary key properties.
+It is expected that HSM vendors will register additional element and Claim types by assigning OIDs from their own proprietary OID arcs to hold data describing additional proprietary key properties.
 
-When new element and claim types are used, documentation similar to the one produced in this specification SHOULD be distributed to
-explain the semantics of the claims and the frequency that values can be provided.
+When new element and Claim types are used, documentation similar to the one produced in this specification SHOULD be distributed to
+explain the semantics of the Claims and whether a Claim can appear more than once in an element.
 
 See {{sec-req-verification}} and {{sec-cons-verifier}} for handling of unrecognized custom types.
 
-## Encoding
+## Encoding {#sec-encoding}
 
-The Evidence `ContentInfo`, including the `PkixEvidence` carried within it, is to be DER encoded {{X690}}.
+The Evidence `ContentInfo`, including the `PkixEvidence` carried within it, MUST be DER encoded {{X690}}.
 
 If a textual representation is required, then the DER encoding MAY be subsequently encoded into Standard Base64 as defined in {{RFC4648}}.
 
@@ -1261,18 +1266,17 @@ of Evidence as defined in this specification. The architecture as shown in {{fig
 
 ## Initiation from Presenter
 
-The Presenter assembles a request to initiate the generation of Evidence by the Attester. This request selects the elements and the claims that
+The Presenter assembles a request to initiate the generation of Evidence by the Attester. This request selects the elements and the Claims that
 are to be included in the generated Evidence.
 
 Ultimately, the generated Evidence is consumed by the Verifier. Therefore, a certain level of coordination is required between the Presenter and
 the Verifier so that the generated Evidence includes the necessary information for the specific purpose.
 
-The nonce used during the generation of Evidence is used to determine the freshness of the included information. Since the freshness is guaranteed
-by the Verifier, the nonce is generally selected by the Verifier. If the Verifier generates the nonce, then it must be transmitted to the Presenter
-prior to making the request. It is possible to devise schemes where a Presenter and a Verifier would agree to use a central "bell" as nonce,
-alleviating the need to transmit the nonce between the two parties prior to the generation of the Evidence.
+If a nonce is used (see {{sec-nonce}}), it needs to be available to the Presenter prior to making the request. It is possible to devise
+schemes where a Presenter and a Verifier agree to use a centrally distributed value as nonce, such as an epoch ID (see Section 10.3 of {{RFC9334}}).
+This alleviates the need to transmit the nonce between the two parties prior to the generation of the Evidence.
 
-Finally, in the case where an Attester has multiple attestation keys, the Presenter needs to select the attestation key that is required by the
+Finally, in the case where an Attester has multiple AKs, the Presenter needs to select the AK that is required by the
 Verifier.
 
 ## Generation of Evidence
@@ -1282,44 +1286,44 @@ Upon receiving a request, the Attesting Environment verifies the validity of the
 * An Attesting Environment fails a request if it contains an unrecognized element. This is to ensure that all the semantics expected
 by the Presenter are fully understood by the Attesting Environment.
 
-* An Attesting Environment ignores unrecognized claim types for a specific element. In this situation, the Attesting Environment
-is expected not to include the claim as part of the response. This guidance is intended to increase the likelihood of interoperability between
+* An Attesting Environment ignores unrecognized Claim types for a specific element. In this situation, the Attesting Environment
+is expected not to include the Claim as part of the response. This guidance is intended to increase the likelihood of interoperability between
 tools of different vendors.
 
-* An Attesting Environment includes only elements and claims in the generated Evidence if these elements and claims were
+* An Attesting Environment includes in the generated Evidence only the elements and Claims that were
 specified as part of the request. This is to give control to the Presenter as to what information is disclosed by the Attesting Environment.
 
-* An Attesting Environment fails a request if the Presenter does not have the appropriate access rights to the elements or claims included
+* An Attesting Environment fails a request if the Presenter does not have the appropriate access rights to the elements or Claims included
 in the request.
 
 The Attesting Environment collects the necessary information from the Target Environment and assembles the `PkixEvidence` structure.
 
 During the assembly of `PkixEvidence`, the Attesting Environment MUST include the nonce (if present) provided by the Presenter
-in the transaction element using the claim `claim-transaction-nonce`.
+in the transaction element using the Claim `claim-transaction-nonce`.
 
 The DER encoding of `PkixEvidence` is placed in `encapContentInfo.eContent` of a `SignedData` with `eContentType` set to
-`id-ct-pkixEvidence`. Using the selected attestation key, the Attesting Environment produces a single `SignerInfo` according to Section 5.4 of
-{{RFC5652}} and the profile in {{sec-cms-profile}}, with a `sid` identifying the attestation key and the required signed attributes.
+`id-ct-pkixEvidence`. Using the selected AK, the Attesting Environment produces a single `SignerInfo` according to Sections 5.4 and 5.5 of
+{{RFC5652}} and the profile in {{sec-cms-profile}}, with a `sid` identifying the AK and the required signed attributes.
 
-Finally, the `SignedData` is wrapped in a `ContentInfo`. When the attestation key is certified, the Attesting Environment includes
+Finally, the `SignedData` is wrapped in a `ContentInfo`. When the AK is certified, the Attesting Environment includes
 the AK certificate in `SignedData.certificates`, and MAY add intermediate certificates required by the Verifier to ascertain the validity of the provided signature.
 
 ## Verification by Presenter {#sec-req-verification}
 
-This sub-section describes the considerations that are relevant when a Presenter receives Evidence from the Attester (the HSM)
+This section describes the considerations that are relevant when a Presenter receives Evidence from the Attester (the HSM)
 prior to distribution.
 
 A Presenter is expected to review the Evidence produced by an Attester for fitness prior to distribution.
 
 A Presenter is expected not to disclose Evidence if it contains information it
-cannot parse. This restriction applies to element types and claim types. This is
+cannot parse. This restriction applies to element types and Claim types. This is
 to ensure that the information provided by the Attester can be evaluated by the
 Presenter.
 
 A Presenter is expected not to disclose Evidence if it contains elements other than the ones that were requested of the Attester. This is to ensure that only the
 selected elements are exposed to the Verifier.
 
-A Presenter is expected not to disclose Evidence if it contains an element with a claim
+A Presenter is expected not to disclose Evidence if it contains an element with a Claim
 that was not requested of the Attester. This is to ensure that only the selected
 information is disclosed to the Verifier.
 
@@ -1328,11 +1332,11 @@ Further privacy concerns are discussed in {{sec-cons-privacy}}.
 
 ## Verification Procedures {#sec-verif-proc}
 
-This sub-section describes the considerations to be taken by the Verifier when handling Evidence generated under this specification.
+This section describes the considerations to be taken by the Verifier when handling Evidence generated under this specification.
 
 The Verifier MUST validate the received `ContentInfo` against the profile in {{sec-cms-profile}}, including DER encoding,
 the outer and encapsulated content types, the presence of `eContent`, the permitted certificate choices, the version fields,
-and the presence of exactly one `SignerInfo` (but see {{sec-cms-multiple-signers}}). Evidence that does not conform to the profile MUST be rejected.
+and the presence of exactly one `SignerInfo` (but see {{sec-cms-multiple-signers}}). Unless a profile of this specification specifies different handling, Evidence that does not conform to the CMS profile MUST be rejected.
 
 For the `SignerInfo`, the Verifier MUST:
 
@@ -1340,24 +1344,24 @@ For the `SignerInfo`, the Verifier MUST:
    and exactly one `message-digest` attribute whose value matches the digest of the `eContent` octets, computed using
    the `SignerInfo`'s `digestAlgorithm`.
 
-2. Obtain the public key of the Attestation Key:
+2. Obtain the public key of the AK:
 
    * If `sid` identifies a certificate included in `SignedData.certificates`, use the subject public key of that certificate.
      If a `signing-certificate-v2` attribute is present, the Verifier MUST check it according to {{RFC5035}}.
 
    * Otherwise, `sid` is a `subjectKeyIdentifier` and the Verifier MUST obtain the corresponding public key, and
-     establish trust in it, by some implementation-specific or out-of-band mechanism, such as a trust anchor configured
+     establish trust in it, by some implementation-specific or out-of-band mechanism, such as a Trust Anchor configured
      as a raw public key. If no trusted key can be obtained, the `SignerInfo` fails verification.
 
 3. Verify the signature over the DER-encoded signed attributes, as described in Section 5.6 of {{RFC5652}}.
 
 4. When a certificate is used, ensure that:
 
-   * the certificate contains the `KeyUsage` (KU) extension with the `digitalSignature` bit set;
+   * The certificate contains the `KeyUsage` extension with the `digitalSignature` bit set.
 
-   * the certificate contains the EKU extension that includes the `id-kp-attestationKey` usage; and,
+   * The certificate contains the EKU extension that includes the `id-kp-attestationKey` usage.
 
-   * a certification path can be validated from the certificate to a trust anchor, using `SignedData.certificates`
+   * A certification path can be validated from the certificate to a Trust Anchor, using `SignedData.certificates`
      to build the path as needed.
 
 The certificate-based mode remains the preferred form in PKIX deployments because it provides both the public key and an X.509 identity.
@@ -1369,11 +1373,13 @@ processes them according to the specification that defines their semantics.
 
 Countersignatures, if present, are processed according to Verifier policy as described in {{sec-cms-countersignatures}}.
 
-The Verifier MUST then parse `eContent` as exactly one DER-encoded `PkixEvidence` and process the elements and claims
+The Verifier MUST then parse `eContent` as exactly one DER-encoded `PkixEvidence` and process the elements and Claims
 as described in {{sec-data-model}}.
 
 
 # ASN.1 Module {#sec-asn1-mod}
+
+The following ASN.1 module imports definitions from {{RFC5912}} and {{RFC6268}}.
 
 ~~~ asn.1
 {::include-fold Pkix-Key-Attest-2025.asn}
@@ -1391,7 +1397,7 @@ description of "id-mod-pkix-evidence-2025". This should be allocated in the
 For the ASN.1 module found in {{sec-asn1-mod}}, IANA is requested to assign an
 object identifier for the extended key usage `id-kp-attestationKey` (TBDMOD2).
 This identifier should be allocated under the PKIX KP arc (1.3.6.1.5.5.7.3)
-with the description EKU for signing Evidence".
+with the description "EKU for signing Evidence".
 
 IANA is asked to define a new arc under "SMI Security for Mechanism Codes" (1.3.6.1.5.5) with the following
 details:
@@ -1411,7 +1417,7 @@ in the "SMI Security for S/MIME CMS Content Type" registry (1.2.840.113549.1.9.1
 
 * Description: id-ct-pkixEvidence
 
-* Prototyping value: prototype implementations may use `1.3.6.1.4.1.32473.100.9998`, which is on the documentation arc reserved in RFC5612.
+* Prototyping value: prototype implementations may use `1.3.6.1.4.1.32473.100.9998`, which is on the documentation arc reserved in {{RFC5612}}.
 
 * Reference: {{&SELF}}
 
@@ -1420,22 +1426,22 @@ in the "SMI Security for S/MIME CMS Content Type" registry (1.2.840.113549.1.9.1
 ## Policies relating to Verifier and Relying Party {#sec-cons-verifier}
 
 The generation of Evidence by an HSM is to provide sufficient information to
-a Verifier and, ultimately, a Relying Party to appraise the Target Environment (the HSM) and make
+a Verifier and, ultimately, a Relying Party to appraise the Attester (the HSM) and make
 decisions based on this appraisal.
 
-The Appraisal Policy associated with the Verifier influences the generation of the Attestation
+The Appraisal Policy for Evidence associated with the Verifier influences the generation of the Attestation
 Results. Those results, in turn, are consumed by the Relying Party to make decisions about
 the HSM, which might be based on a set of rules and policies. Therefore, the interpretation of
 the provided Evidence may greatly influence the outcome of some decisions.
 
-A Verifier MAY reject Evidence if it lacks the claims required per the Verifier's
-appraisal policy. For example, if a Relying Party mandates a FIPS 140 validated device,
-it SHOULD reject Evidence lacking sufficient information to verify the device's FIPS 140
+A Verifier MAY reject Evidence if it lacks the Claims required per the Verifier's
+Appraisal Policy for Evidence. For example, if a Relying Party mandates a FIPS 140 validated device,
+the Verifier SHOULD reject Evidence lacking sufficient information to verify the device's FIPS 140
 validation status.
 
-If a Verifier encounters a claim with an unrecognized claim type, it MAY ignore it and
-treat it as extraneous information. By ignoring a claim, the Verifier may accept Evidence
-that would be deemed malformed to a Verifier with different policies. However, this approach
+As described in {{sec-info-model}}, a Verifier by default ignores a Claim with an unrecognized Claim type and
+treats it as extraneous information. By ignoring a Claim, the Verifier may accept Evidence
+that would be deemed malformed by a Verifier with different policies. However, this approach
 fosters a higher likelihood of achieving interoperability.
 
 ## Simple to Implement {#sec-cons-simple}
@@ -1451,23 +1457,24 @@ within an HSM boundary -- that would be parsing Evidence
 produced by a different HSM -- implementers SHOULD opt for simple logic that rejects any
 data that does not match the expected format, instead of attempting to be flexible.
 
-In particular, the Attesting Environment SHOULD generate Evidence from scratch. The Attesting Environment MUST generate Evidence
+In particular, the Attesting Environment SHOULD generate Evidence anew for each request. When a nonce is supplied, at least the signature
+is necessarily produced for that request because it covers the nonce. The Attesting Environment MUST generate Evidence
 only from information and measurements that are directly observable by it.
 
-The CMS profile in {{sec-cms-profile}} is deliberately narrow so that generators can implement
-the minimal subset of CMS that it requires, without the need for a general-purpose CMS library,
-while Verifiers outside of an HSM boundary can use existing CMS implementations. Verifiers
-running within an HSM boundary MAY reject any CMS structure that falls outside this profile.
+The CMS profile in {{sec-cms-profile}} is deliberately narrow so that Attesters can implement
+the minimal subset of CMS that they require, without the need for a general-purpose CMS library,
+while Verifiers outside of an HSM boundary can use existing CMS implementations. CMS structures
+that fall outside this profile are rejected as described in {{sec-verif-proc}}.
 
 ## Drift from CMS
 
-The deliberately narrow and static CMS profile does present a security risk in that it will not allow for future security updates to CMS that fix vulnerabilities identified in the CMS specification. This is a deliberate choice that prioritizes interoperability over this aspect of security. The use case that motivates this decision is when a key is exported from one HSM to another and the exporting HSM requires attestation of the key-wrapping-key that it is exporting for. Consider a situation where an HSM is reaching end-of-life and production keys need to be extracted from it, if this HSM is not able to parse the key attestation of the newer HSM for which it is exporting, then the keys will become locked into that hardware, presenting an unacceptable risk to availability of those keys.
+The deliberately narrow and static CMS profile does present a security risk in that it will not allow for future security updates to CMS that fix vulnerabilities identified in the CMS specification. This is a deliberate choice that prioritizes interoperability over this aspect of security. The use case that motivates this decision is when a key is exported from one HSM to another and the exporting HSM requires attestation of the key-wrapping-key that it is exporting for. Consider a situation where an HSM is reaching end-of-life and production keys need to be extracted from it. If this HSM is not able to parse the Evidence of the newer HSM for which it is exporting, then the keys will become locked into that hardware, presenting an unacceptable risk to availability of those keys.
 
-Implementations are free to add new security-enhancing CMS features provided that they are backwards-compatible in the sense that they will be ignored by a legacy parser.
+Implementations are free to add new security-enhancing CMS features provided that they are backwards-compatible in the sense that they will be ignored by a legacy Verifier.
 
 ## Cross-Protocol Attacks {#sec-cons-cross-protocol}
 
-One of the primary purposes of an Attestation Key is to be a key that will only be used to sign Evidence and will never sign arbitrary content that could be made to look like Evidence. This is asserted by the CA via the `id-kp-attestationKey` EKU in the AK certificate.
+One of the primary purposes of an AK is to be a key that will only be used to sign Evidence and will never sign arbitrary content that could be made to look like Evidence. This is asserted by the CA via the `id-kp-attestationKey` EKU in the AK certificate.
 
 Therefore, when the AK is carried in a certificate, Verifiers MUST check for this EKU as described in {{sec-verif-proc}}. Additionally, an AK carrying this EKU that also signs
 arbitrary CMS `SignedData` is a security risk and should be flagged as a vulnerability to the operator or device manufacturer.
@@ -1478,22 +1485,20 @@ Some HSMs have the capacity of supporting cryptographic keys controlled by separ
 it is referred to as a multi-tenant configuration.
 
 For example, an enterprise-grade HSM in a large multi-tenant cloud service could host TLS keys fronting multiple unrelated web domains. Providing Evidence for
-claims of any one of the keys would involve a Presenter that could potentially access any of the hosted keys.
-In such a case, privacy violations could occur if the Presenter was to disclose information that does not relate to the subject key.
+Claims of any one of the keys would involve a Presenter that could potentially access any of the hosted keys.
+In such a case, privacy violations could occur if the Presenter was to disclose information that does not relate to the user key in question.
 
 Implementers SHOULD avoid over-disclosure of information by authenticating and authorizing the Presenter and by including only
-keys and portions of the Target Environment that this entity is authorized to access. The interface for selecting the elements and claims included in Evidence
-is outside the scope of this specification.
+keys and portions of the Target Environment that this entity is authorized to access.
 
 A Presenter SHOULD review Evidence before disclosure and SHOULD NOT disclose Evidence containing information that the intended Verifier is not authorized to receive.
-This specification does not provide Evidence encryption; deployments that require confidentiality MUST use an appropriate conveyance protocol or object-security mechanism.
+This specification does not provide Evidence encryption. Deployments that require confidentiality MUST use an appropriate conveyance protocol or object-security mechanism.
 
 {{I-D.ounsworth-rats-privacy-framework}} presents a framework for identifying points in an Evidence conveyance protocol where designers and implementers need to be conscious of privacy concerns.
-For the Evidence mechanism specified in this document, the primary privacy concern has to do with authenticating the Presenter against the HSM's local policies, and only releasing claims that they are authorized to view.
-The means by which a Presenter requests the generation of Evidence is not covered by this specification and is left to the implementers.
+For the Evidence mechanism specified in this document, the primary privacy concern has to do with authenticating the Presenter against the HSM's local policies, and only releasing Claims that it is authorized to view.
 
-Additionally, {{I-D.ounsworth-rats-privacy-framework}} calls for object-level evidence encryption (instead of relying solely on transport encryption), and corresponding validation
-of the provided Verifier encryption certificate against local policies. Such a mechanism is left out-of-scope in this specification since it is largely independent of the Evidence
+Additionally, {{I-D.ounsworth-rats-privacy-framework}} calls for object-level Evidence encryption (instead of relying solely on transport encryption), and corresponding validation
+of the provided Verifier encryption certificate against local policies. Such a mechanism is out of scope for this specification since it is largely independent of the Evidence
 formatting structures defined in this specification. Implementers are welcome to wrap the structures defined here in such an encryption layer either within the HSM or externally to the HSM
 at an entity such as the Presenter.
 
@@ -1502,7 +1507,7 @@ at an entity such as the Presenter.
 The Presenter represents a privileged role because it can learn about the existence of user keys and their protection properties, as well as details of the platform.
 It can also decide whether to disclose generated Evidence to a Verifier.
 
-For personal cryptographic tokens it might be appropriate for the local Evidence-generation interface to be unauthenticated. For enterprise and cloud-services grade HSMs,
+For personal cryptographic tokens it might be appropriate for the local Evidence-generation interface to be unauthenticated. For enterprise and cloud-service grade HSMs,
 the entity invoking that interface SHOULD be authenticated using the HSM's native authentication mechanism. The details of this interface are HSM-specific and outside the
 scope of this specification.
 
@@ -1512,20 +1517,20 @@ for which it has administrative visibility.
 
 ## Proof-of-Possession of User Keys
 
-With asymmetric keys within a Public Key Infrastructure (PKI) it is common to require a key holder to prove that they are in control of the private key by using it. This is
+With asymmetric keys within a PKI it is common to require a key holder to prove that they are in control of the private key by using it. This is
 called "proof-of-possession (PoP)". This specification intentionally does not provide a mechanism for PoP of user keys and relies on the Presenter, Verifier, and Relying Party
 trusting the Attester to correctly report the cryptographic keys that it is holding.
 
-It would be trivial to add a PoP Key claim that uses the attested user key to sign over, for example, the Transaction Element. However, this approach leads to undesired consequences, as explained
+It would be trivial to add a PoP Key Claim that uses the attested user key to sign over, for example, the transaction element. However, this approach leads to undesired consequences, as explained
 below.
 
-First, a user key intended for TLS, as an example, SHOULD only be used with the TLS protocol. Introducing a signature oracle whereby the TLS application key is used to sign Evidence could lead to cross-protocol attacks.
-In this example, an attacker could submit a "nonce" value which is in fact not random but is crafted in such a way as to appear as a valid message in some other protocol context or exploit some other weakness in the signature algorithm.
+First, a user key intended for TLS, as an example, should only be used with the TLS protocol. Introducing a signature oracle whereby the TLS user key is used to sign Evidence could lead to cross-protocol attacks.
+In this example, an attacker could submit a `nonce` value which is in fact not random but is crafted in such a way as to appear as a valid message in some other protocol context or exploit some other weakness in the signature algorithm.
 
-Second, the Presenter that initiates Evidence generation may have permission to list the relevant application keys but not permission to use them,
+Second, the Presenter that initiates Evidence generation may have permission to list the relevant user keys but not permission to use them,
 as in the case where the Presenter is an administrative UI displaying HSM status information to a system's administrator or auditor.
 
-Requiring the Attesting Environment to use the reported application keys to generate Evidence could, in some architectures, require the Attesting Environment to
+Requiring the Attesting Environment to use the reported user keys to generate Evidence could, in some architectures, require the Attesting Environment to
 resolve complex access control logic and handle complex error conditions, which violates the "simple to implement" design principle outlined in {{sec-cons-simple}}.
 More discussion on authenticating the Presenter can be found in {{sec-cons-auth-the-presenter}}.
 
@@ -1534,13 +1539,13 @@ More discussion on authenticating the Presenter can be found in {{sec-cons-auth-
 It is common for HSMs to have an inaccurate system clock. Most clocks have a natural drift and must be corrected periodically. HSMs, like any other devices,
 are subject to these issues.
 
-There are many situations where HSMs cannot naturally correct their internal system clocks. For example, consider an HSM hosting a trust anchor and usually kept offline
-and booted up infrequently in a network without a reliable time management service. Another example is a smart card which boots up only when held against an NFC reader.
+There are many situations where HSMs cannot naturally correct their internal system clocks. For example, consider an HSM hosting a Trust Anchor and usually kept offline
+and booted up infrequently in a network without a reliable time management service. Another example is a smart card which boots up only when held against a Near Field Communication (NFC) reader.
 
 When a timestamp generated from an HSM is evaluated, the expected behavior of the system clock SHOULD be considered.
 
 More specifically, the timestamp SHOULD NOT be relied on for establishing the freshness of the Evidence generated by an HSM. Instead, Verifiers SHOULD rely on other provisions
-such as the "nonce" claim of the "transaction" element, introduced in this specification.
+such as the `nonce` Claim of the transaction element, introduced in this specification.
 
 Furthermore, the internal system clock of HSMs SHOULD NOT be relied on to enforce expiration policies.
 
@@ -1601,9 +1606,9 @@ All signatures throughout the samples chain to the following root certificate:
 
 ## Simple Platform Evidence
 
-This example shows a minimal PKIX Evidence object with only transaction and platform elements and a single signature where the AK key is identified only by
-its SHA1 hash KeyID. In other words, this Evidence describes only the HSM itself (rather than application keys stored within it), and it assumes
-that the Verifier will be able to look up the AK key by its SHA1 hash.
+This example shows a minimal PKIX Evidence object with only transaction and platform elements and a single signature where the AK is identified only by
+its SHA-1 hash KeyID. In other words, this Evidence describes only the HSM itself (rather than user keys stored within it), and it assumes
+that the Verifier will be able to look up the AK by its SHA-1 hash.
 
 ~~~
 {::include sampledata/evidence1.pem}
@@ -1627,8 +1632,8 @@ For completeness of the sample, the following AK and Intermediate CA certificate
 
 ## Key Attestation Evidence
 
-This example shows a PKIX Evidence object that is attesting two different application keys held within the HSM.
-For the purposes of this example, the Platform Element is kept short.
+This example shows a PKIX Evidence object that is attesting two different user keys held within the HSM.
+For the purposes of this example, the platform element is kept short.
 This example embeds the AK and Intermediate CA certificates in the Evidence object. It chains to the same root as above.
 
 ~~~
