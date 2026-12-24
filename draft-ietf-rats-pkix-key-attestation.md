@@ -515,6 +515,7 @@ of a Claim set.
 {{fig-info-model}} summarizes the relationships between the Evidence description, elements, Claims and their types.
 
 ~~~ aasvg
+
 +----------------------+
 | Evidence description |
 | (PkixEvidence)       |
@@ -522,18 +523,18 @@ of a Claim set.
            | 1
            | contains
            | 1..n
-+----------+-----------+ 0..n      1 +---------------------+
-| Element              +-------------+ Element Type        |
-| (ReportedElement)    |  is of type | (OID)               |
-+----------+-----------+             +----------+----------+
-           | 1                                  | 1
-           | contains                           | is defined for
-           | 1..n                               | 0..n
-+----------+-----------+ 0..n      1 +----------+----------+
-| Claim                +-------------+ Claim Type          |
-| (ReportedClaim)      |  is of type | (OID, value syntax  |
-| value                |             |  and multiplicity)  |
-+----------------------+             +---------------------+
++----------+-----------+                        +----------------------+
+| Element              | 0..n  is of type   1   | Element Type         |
+| (ReportedElement)    +------------------------+ (OID)                |
++----------+-----------+                        +----------+-----------+
+           | 1                                             | 1
+           | contains                                      | is defined for
+           | 1..n                                          | 0..n
++----------+-----------+                        +----------+-----------+
+| Claim                | 0..n  is of type   1   | Claim Type           |
+| (ReportedClaim)      +------------------------+ (OID, value syntax   |
+| value                |                        | and multiplicity)    |
++----------------------+                        +----------------------+
 ~~~
 {: #fig-info-model title="Relationship between Elements, Claims and their Types"}
 
