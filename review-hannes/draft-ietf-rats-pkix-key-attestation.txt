@@ -145,10 +145,11 @@ Table of Contents
    10. References
      10.1.  Normative References
      10.2.  Informative References
-   Appendix A.  Samples
-     A.1.  Simple Platform Evidence
-     A.2.  Key Attestation Evidence
-   Appendix B.  Acknowledgements
+   Appendix A.  Carrying Evidence from a Hardware Root of Trust
+   Appendix B.  Samples
+     B.1.  Simple Platform Evidence
+     B.2.  Key Attestation Evidence
+   Appendix C.  Acknowledgements
    Authors' Addresses
 
 1.  Introduction
@@ -2450,6 +2451,11 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 
 10.2.  Informative References
 
+   [Caliptra] CHIPS Alliance, "Caliptra: A Datacenter System on a Chip
+              (SoC) Root of Trust (RoT)", n.d.,
+              <https://github.com/chipsalliance/Caliptra/blob/main/doc/
+              Caliptra.md>.
+
    [CC2022P1] Common Criteria, "Common Criteria for Information
               Technology Security Evaluation Part 1: Introduction and
               general model", November 2022,
@@ -2476,6 +2482,13 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
               and Management of Publicly-Trusted Code Signing
               Certificates Version 3.8", n.d., <https://cabforum.org/
               working-groups/code-signing/documents/>.
+
+   [DICE.Attest]
+              Trusted Computing Group, "DICE Attestation Architecture,
+              Version 1.1, Revision 18", 6 January 2024,
+              <https://trustedcomputinggroup.org/wp-content/uploads/
+              DICE-Attestation-Architecture-Version-1.1-Revision-
+              18_pub.pdf>.
 
    [FIPS140-2]
               NIST, Information Technology Laboratory, "Security
@@ -2547,7 +2560,55 @@ Digit           = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
               SP 800-140B Rev. 1, n.d.,
               <https://csrc.nist.gov/pubs/sp/800/140/b/r1/final>.
 
-Appendix A.  Samples
+   [SPDM]     DMTF, "Security Protocol and Data Model (SPDM)
+              Specification, Version 1.4.0", DMTF DSP0274, 15 May 2025,
+              <https://www.dmtf.org/sites/default/files/standards/
+              documents/DSP0274_1.4.0.pdf>.
+
+   [TPM2.0]   Trusted Computing Group, "Trusted Platform Module 2.0
+              Library Specification, Version 185", March 2026,
+              <https://trustedcomputinggroup.org/resource/tpm-library-
+              specification/>.
+
+Appendix A.  Carrying Evidence from a Hardware Root of Trust
+
+   This appendix is non-normative.  Many HSMs are measured and booted by
+   a separate hardware Root of Trust (RoT), such as Caliptra [Caliptra],
+   a TPM [TPM2.0], or a DICE-based RoT [DICE.Attest].  That RoT produces
+   its own Evidence in its own format, for example an EAT [RFC9711],
+   SPDM signed measurements [SPDM], or a TPM quote.  An Attester that
+   wishes to carry this third-party Evidence inside the Evidence
+   structure defined in this document can do so with the existing
+   extension points.  It does not need any change to this specification:
+   the Attester defines its own object identifier, under an arc it
+   controls or through registration, and places the RoT Evidence under
+   that OID.
+
+   There are two ways to do this: a new Element or a new Claim.  When
+   the RoT Evidence is complex, especially when requiring multiple
+   pieces of data to be carried, it can be preferable to define a new
+   Element type, identifier by a new OID, that appears in
+   reportedElements alongside the Transaction, Platform and Key elements
+   and holds the RoT Evidence as its claims.  This suits cases where the
+   RoT Evidence describes a distinct environment with several claims of
+   its own.  Alternatively, when the RoT Evidence is a single self-
+   contained piece of data, or when it is tightly coupled to the
+   platform, it can be preferable to define a new claim within the
+   Platform element, also identified by a new OID, whose value carries
+   the RoT Evidence.  This suits cases where the RoT Evidence is a
+   single opaque object about the same platform.
+
+   Because the new element or claim sits inside TbsEvidence, the HSM's
+   Attestation Key signature covers it.  That signature shows only that
+   the HSM included the RoT Evidence; the Verifier still needs to verify
+   the RoT's own signature against a trust anchor for that RoT.  The
+   Attester may also need to bind the two, for example by chaining
+   thenonce down into the RoT Evidence, so that the RoT Evidence cannot
+   be replayed or paired with a different HSM.  Verifiers that do not
+   recognize the new OID will skip it, as described in Section 4.2, and
+   appraise the remaining Evidence alone.
+
+Appendix B.  Samples
 
    A reference implementation of this specification can be found at
    https://github.com/ietf-rats-wg/key-attestation
@@ -2574,7 +2635,7 @@ Appendix A.  Samples
    qWI7VRoPR+IpmdnQyPHONvQ=
    -----END CERTIFICATE-----
 
-A.1.  Simple Platform Evidence
+B.1.  Simple Platform Evidence
 
    This example shows a minimal PKIX Evidence object with only
    transaction and platform elements and a single signature where the AK
@@ -2668,7 +2729,7 @@ A.1.  Simple Platform Evidence
    NM7+J8n2iEtXj+NxbKJk667JEw==
    -----END CERTIFICATE-----
 
-A.2.  Key Attestation Evidence
+B.2.  Key Attestation Evidence
 
    This example shows a PKIX Evidence object that is attesting two
    different user keys held within the HSM.  For the purposes of this
@@ -2761,7 +2822,7 @@ A.2.  Key Attestation Evidence
          AK Certificate : present
      Intermediate Certificates:  (1)
 
-Appendix B.  Acknowledgements
+Appendix C.  Acknowledgements
 
    This specification is the work of a design team created by the chairs
    of the RATS working group.  This specification has been developed
