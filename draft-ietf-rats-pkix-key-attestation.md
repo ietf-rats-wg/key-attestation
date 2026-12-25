@@ -1593,7 +1593,7 @@ remaining Evidence alone.
 
 The samples in this section are split into two groups: in-profile samples, which use only elements, claims, and SignerInfo attrs defined in this specification, and out-of-profile samples which exercise the extension points in this specification by using unregistered elements, claims, and attrs which a compliant and lenient parser should gracefully ignore and successfully parse.
 
-All samples in this section embed their AK and EK certificates within the Evidence and all AK and EK certs chain directly to this CA certificate. All certificates use ML-DSA-44, and all subject public keys being attested are P-256 keys.
+All samples in this section embed their AK and EK certificates within the Evidence and all AK and EK certs chain directly to this CA certificate. All certificates and all subject public keys being attested use ML-DSA-44.
 
 ca.crt:
 
@@ -1656,7 +1656,7 @@ Contains an element identified by the OID `1.3.6.1.4.1.32473.1` which contains a
 Contains a claim identified by the OID `1.3.6.1.4.1.32473.1` within a standard Platform element, and a claim identified by `1.3.6.1.4.1.32473.2` within a standard Key element. Expected result: should be parsed successfully, ignoring these claims, may be rejected.
 
 ~~~
-{::include sampledata/unregistered_element.pem}
+{::include sampledata/unregistered_claims.pem}
 ~~~
 
 ### Unregistered SignerInfo Attr
