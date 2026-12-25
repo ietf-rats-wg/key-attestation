@@ -1591,61 +1591,81 @@ remaining Evidence alone.
 
 # Samples
 
-A reference implementation of this specification can be found at https://github.com/ietf-rats-wg/key-attestation
+The samples in this section are split into two groups: in-profile samples, which use only elements, claims, and SignerInfo attrs defined in this specification, and out-of-profile samples which exercise the extension points in this specification by using unregistered elements, claims, and attrs which a compliant and lenient parser should gracefully ignore and successfully parse.
 
-It produces the following sample Evidence.
+All samples in this section embed their AK and EK certificates within the Evidence and all AK and EK certs chain directly to this CA certificate. All certificates use ML-DSA-44, and all subject public keys being attested are P-256 keys.
 
-Editor's note: the samples below still use the pre-CMS envelope and will be regenerated in the CMS format
-described in {{sec-cms-profile}}.
-
-All signatures throughout the samples chain to the following root certificate:
+ca.crt:
 
 ~~~
 {::include sampledata/ca.crt}
 ~~~
 
-## Simple Platform Evidence
+## In-Profile Samples
 
-This example shows a minimal PKIX Evidence object with only transaction and platform elements and a single signature where the AK is identified only by
-its SHA-1 hash KeyID. In other words, this Evidence describes only the HSM itself (rather than user keys stored within it), and it assumes
-that the Verifier will be able to look up the AK by its SHA-1 hash.
+The in-profile samples use only elements, Claims, and CMS SignerInfo attrs defined within this specification. They are:
 
-~~~
-{::include sampledata/evidence1.pem}
-~~~
+1. An attestation of a single subject key.
+2. An attestation of two subject keys.
+3. A countersigned attestation.
 
-Here is a pretty-print of the Evidence object:
+### Single Key
 
-~~~
-{::include sampledata/evidence1.pp}
-~~~
-
-
-For completeness of the sample, the following AK and Intermediate CA certificates are required for verification:
+Basic Evidence that contains a Platform, Transaction, and Key element.
 
 ~~~
-{::include sampledata/ak.crt}
-
-{::include sampledata/int.crt}
+{::include sampledata/single_key_attestation.pem}
 ~~~
 
+### Multi Key
 
-## Key Attestation Evidence
-
-This example shows a PKIX Evidence object that is attesting two different user keys held within the HSM.
-For the purposes of this example, the platform element is kept short.
-This example embeds the AK and Intermediate CA certificates in the Evidence object. It chains to the same root as above.
+Evidence that contains two Key elements attesting different subject keys.
 
 ~~~
-{::include sampledata/evidence2.pem}
+{::include sampledata/multi_key_attestation.pem}
 ~~~
 
-Here is a pretty-print of the Evidence object:
+### Countersigned
+
+Evidence that is countersigned by an Endorsement Key (EK).
 
 ~~~
-{::include sampledata/evidence2.pp}
+{::include sampledata/countersigned_attestation.pem}
 ~~~
 
+## Out-Of-Profile Samples
+
+The out-of-profile samples use the same base evidence as the single key sample above, but contain additional content which exercises the extension points in this specification and will appear unrecognized to a parser that has not been explicitly made aware of them, and that a compliant lenient parser should gracefully ignore. They are:
+
+1. Contains an unregistered element type.
+2. Contains an unregistered claim type within a standard element.
+3. Contains an unregistered SignerInfo signed attr.
+
+All unregistered elements, claims, and SignerInfo attrs use OIDs from the IANA OID arc `1.3.6.1.4.1.32473`, which is reserved for examples in RFCs. All unregistered claims carry an OCTET STRING value of `0xDEADBEEF`.
+
+### Unregistered Element
+
+Contains an element identified by the OID `1.3.6.1.4.1.32473.1` which contains a claim identified by the OID `1.3.6.1.4.1.32473.2`. Expected result: should be parsed successfully, ignoring this element, may be rejected.
+
+~~~
+{::include sampledata/unregistered_element.pem}
+~~~
+
+### Unregistered Claim
+
+Contains a claim identified by the OID `1.3.6.1.4.1.32473.1` within a standard Platform element, and a claim identified by `1.3.6.1.4.1.32473.2` within a standard Key element. Expected result: should be parsed successfully, ignoring these claims, may be rejected.
+
+~~~
+{::include sampledata/unregistered_element.pem}
+~~~
+
+### Unregistered SignerInfo Attr
+
+Contains a SignerInfo signed attr identified by the OID `1.3.6.1.4.1.32473.1` within an otherwise valid SignerInfo. Expected result: should be parsed successfully, ignoring this attr, may be rejected.
+
+~~~
+{::include sampledata/unregistered_signed_attr.pem}
+~~~
 
 # Acknowledgements
 
